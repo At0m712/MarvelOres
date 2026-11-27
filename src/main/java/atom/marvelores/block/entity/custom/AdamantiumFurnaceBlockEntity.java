@@ -1,10 +1,13 @@
 package atom.marvelores.block.entity.custom;
 
+import atom.marvelores.block.ModBlocks;
 import atom.marvelores.block.entity.ModBlockEntities;
+import atom.marvelores.item.ModItems;
 import atom.marvelores.recipe.ModRecipes;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.AbstractCookingRecipe;
 import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.RecipeType;
@@ -76,6 +79,16 @@ public class AdamantiumFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
 
     @Override
     protected ScreenHandler createScreenHandler(int syncId, PlayerInventory playerInventory) {
-        return new FurnaceScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+        return new FurnaceScreenHandler(syncId, playerInventory, this, this.propertyDelegate) {
+            @Override
+            protected boolean isSmeltable(ItemStack itemStack) {
+                return super.isSmeltable(itemStack)
+                        || itemStack.isOf(ModItems.RAW_ADAMANTIUM)
+                        || itemStack.isOf(ModBlocks.ADAMANTIUM_ORE.asItem())
+                        || itemStack.isOf(ModBlocks.ADAMANTIUM_DEEPSLATE_ORE.asItem())
+                        || itemStack.isOf(ModItems.RAW_URU)
+                        || itemStack.isOf(ModBlocks.URU_ORE.asItem());
+            }
+        };
     }
 }
