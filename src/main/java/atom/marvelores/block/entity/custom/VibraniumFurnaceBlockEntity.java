@@ -1,12 +1,15 @@
 package atom.marvelores.block.entity.custom;
 
+import atom.marvelores.block.ModBlocks;
 import atom.marvelores.block.entity.ModBlockEntities;
+import atom.marvelores.item.ModItems;
 import atom.marvelores.recipe.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.FurnaceMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,6 +70,14 @@ public class VibraniumFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory playerInventory) {
-        return new FurnaceMenu(containerId, playerInventory, this, this.dataAccess);
+        return new FurnaceMenu(containerId, playerInventory, this, this.dataAccess) {
+            @Override
+            protected boolean canSmelt(ItemStack stack) {
+                return super.canSmelt(stack)
+                        || stack.is(ModItems.RAW_ADAMANTIUM)
+                        || stack.is(ModBlocks.ADAMANTIUM_ORE.asItem())
+                        || stack.is(ModBlocks.ADAMANTIUM_DEEPSLATE_ORE.asItem());
+            }
+        };
     }
 }
