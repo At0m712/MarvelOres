@@ -1,8 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "adamantium",
   "key": {
-    "V": "marvelores:adamantium"
+    "V": {
+      "item": "marvelores:adamantium"
+    }
   },
   "pattern": [
     "   ",
@@ -10,6 +13,7 @@
     "V V"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:adamantium_boots"
   }
 }

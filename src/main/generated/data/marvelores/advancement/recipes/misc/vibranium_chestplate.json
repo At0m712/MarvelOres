@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:vibranium_chestplate"
+        "recipe": "marvelores:vibranium_chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

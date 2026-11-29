@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:vibranium"
+        "recipe": "marvelores:vibranium"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

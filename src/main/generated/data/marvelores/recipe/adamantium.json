@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "marvelores:adamantium_block"
+    {
+      "item": "marvelores:adamantium_block"
+    }
   ],
   "result": {
     "count": 9,

@@ -10,16 +10,16 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 
-public class IronManArmorModel extends HumanoidModel<HumanoidRenderState> {
+public class IronManArmorModel extends HumanoidModel<LivingEntity> {
     public static final ModelLayerLocation IRON_MAN_ARMOR = new ModelLayerLocation(
-            Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "iron_man_armor"), "main"
+            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "iron_man_armor"), "main"
     );
 
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             MarvelOres.MOD_ID, "textures/models/armor/iron_man_armor.png"
     );
 
@@ -54,7 +54,6 @@ public class IronManArmorModel extends HumanoidModel<HumanoidRenderState> {
         MeshDefinition meshDefinition = new MeshDefinition();
         PartDefinition root = meshDefinition.getRoot();
 
-        // 1. Casque
         PartDefinition head = root.addOrReplaceChild(
                 "head",
                 CubeListBuilder.create()
@@ -63,11 +62,7 @@ public class IronManArmorModel extends HumanoidModel<HumanoidRenderState> {
                 PartPose.offset(0.0F, 0.0F, 0.0F)
         );
 
-        head.addOrReplaceChild(
-                "hat",
-                CubeListBuilder.create(),
-                PartPose.ZERO
-        );
+        head.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
 
         head.addOrReplaceChild(
                 "helmet_crest",
@@ -85,7 +80,6 @@ public class IronManArmorModel extends HumanoidModel<HumanoidRenderState> {
                 PartPose.ZERO
         );
 
-        // 2. Torse
         PartDefinition body = root.addOrReplaceChild(
                 "body",
                 CubeListBuilder.create()
@@ -102,7 +96,6 @@ public class IronManArmorModel extends HumanoidModel<HumanoidRenderState> {
                 PartPose.ZERO
         );
 
-        // 3. Bras Droit & Gauche
         PartDefinition rightArm = root.addOrReplaceChild(
                 "right_arm",
                 CubeListBuilder.create()
@@ -151,7 +144,6 @@ public class IronManArmorModel extends HumanoidModel<HumanoidRenderState> {
                 PartPose.ZERO
         );
 
-        // 4. Jambes
         PartDefinition rightLeg = root.addOrReplaceChild(
                 "right_leg",
                 CubeListBuilder.create(),

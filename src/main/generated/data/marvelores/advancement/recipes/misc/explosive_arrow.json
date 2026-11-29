@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:explosive_arrow"
+        "recipe": "marvelores:explosive_arrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:titane_hoe"
+        "recipe": "marvelores:titane_hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

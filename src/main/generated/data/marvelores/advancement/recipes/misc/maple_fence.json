@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:maple_fence"
+        "recipe": "marvelores:maple_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

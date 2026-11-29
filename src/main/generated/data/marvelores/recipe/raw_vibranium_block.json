@@ -1,8 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "R": "marvelores:raw_vibranium"
+    "R": {
+      "item": "marvelores:raw_vibranium"
+    }
   },
   "pattern": [
     "RRR",
@@ -10,6 +13,7 @@
     "RRR"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:raw_vibranium_block"
   }
 }

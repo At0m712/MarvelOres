@@ -1,6 +1,7 @@
 {
   "values": [
     "marvelores:maple_fence",
+    "marvelores:maple_fence_gate",
     "marvelores:maple_button",
     "marvelores:maple_pressure_plate",
     "marvelores:maple_slab",
@@ -8,6 +9,8 @@
     "marvelores:maple_planks",
     "marvelores:maple_door",
     "marvelores:maple_wall",
-    "marvelores:maple_trapdoor"
+    "marvelores:maple_trapdoor",
+    "marvelores:maple_log",
+    "marvelores:maple_wood"
   ]
 }

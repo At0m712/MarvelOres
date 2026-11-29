@@ -3,71 +3,81 @@ package atom.marvelores.recipe.custom;
 import atom.marvelores.recipe.ModRecipes;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public record CrusherRecipe(Ingredient inputItem, ItemStackTemplate output) implements Recipe<CrusherRecipeInput> {
+public record CrusherRecipe(Ingredient inputItem, ItemStack output) implements Recipe<CrusherRecipeInput> {
     public static final MapCodec<CrusherRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    Ingredient.CODEC.fieldOf("ingredient").forGetter(CrusherRecipe::inputItem),
-                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(CrusherRecipe::output)
+                    Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(CrusherRecipe::inputItem),
+                    ItemStack.CODEC.fieldOf("result").forGetter(CrusherRecipe::output)
             ).apply(instance, CrusherRecipe::new));
+
     public static final StreamCodec<RegistryFriendlyByteBuf, CrusherRecipe> STREAM_CODEC =
             StreamCodec.composite(
                     Ingredient.CONTENTS_STREAM_CODEC,
                     CrusherRecipe::inputItem,
-
-                    ItemStackTemplate.STREAM_CODEC,
+                    ItemStack.STREAM_CODEC,
                     CrusherRecipe::output,
-
                     CrusherRecipe::new);
 
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        NonNullList<Ingredient> list = NonNullList.create();
+        list.add(this.inputItem);
+        return list;
+    }
 
     @Override
     public boolean matches(CrusherRecipeInput input, Level level) {
-        if(level.isClientSide()) {
+        if (level.isClientSide()) {
             return false;
         }
-
         return inputItem.test(input.getItem(0));
     }
 
     @Override
-    public ItemStack assemble(CrusherRecipeInput input) {
-        return output.create().copy();
+    public ItemStack assemble(CrusherRecipeInput input, HolderLookup.Provider registries) {
+        return output.copy();
     }
 
     @Override
-    public boolean showNotification() {
+    public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
     @Override
-    public String group() {
-        return "Crystallizing";
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return output;
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<CrusherRecipeInput>> getSerializer() {
+    public RecipeSerializer<?> getSerializer() {
         return ModRecipes.CRUSHER_SERIALIZER;
     }
 
     @Override
-    public RecipeType<? extends Recipe<CrusherRecipeInput>> getType() {
+    public RecipeType<?> getType() {
         return ModRecipes.CRUSHER_TYPE;
     }
 
-    @Override
-    public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
-    }
+    public static class Serializer implements RecipeSerializer<CrusherRecipe> {
+        @Override
+        public MapCodec<CrusherRecipe> codec() {
+            return CODEC;
+        }
 
-    @Override
-    public RecipeBookCategory recipeBookCategory() {
-        return RecipeBookCategories.CRAFTING_MISC;
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, CrusherRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
     }
 }

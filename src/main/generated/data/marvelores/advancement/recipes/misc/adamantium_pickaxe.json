@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:adamantium_pickaxe"
+        "recipe": "marvelores:adamantium_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

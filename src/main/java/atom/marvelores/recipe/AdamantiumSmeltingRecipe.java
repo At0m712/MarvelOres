@@ -1,38 +1,24 @@
 package atom.marvelores.recipe;
 
 import atom.marvelores.block.ModBlocks;
-import com.mojang.serialization.MapCodec;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class AdamantiumSmeltingRecipe extends AbstractCookingRecipe {
-    public static final MapCodec<AdamantiumSmeltingRecipe> MAP_CODEC = cookingMapCodec(AdamantiumSmeltingRecipe::new);
-    public static final StreamCodec<RegistryFriendlyByteBuf, AdamantiumSmeltingRecipe> STREAM_CODEC = cookingStreamCodec(AdamantiumSmeltingRecipe::new);
-
-    public AdamantiumSmeltingRecipe(Recipe.CommonInfo commonInfo, AbstractCookingRecipe.CookingBookInfo bookInfo, Ingredient ingredient, ItemStackTemplate result, float experience, int cookingTime) {
-        super(commonInfo, bookInfo, ingredient, result, experience, cookingTime);
+    public AdamantiumSmeltingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
+        super(ModRecipes.ADAMANTIUM_SMELTING_TYPE, group, category, ingredient, result, experience, cookingTime);
     }
 
     @Override
-    protected Item furnaceIcon() {
-        return ModBlocks.ADAMANTIUM_FURNACE.asItem();
+    public ItemStack getToastSymbol() {
+        return new ItemStack(ModBlocks.ADAMANTIUM_FURNACE);
     }
 
     @Override
-    public RecipeSerializer<AdamantiumSmeltingRecipe> getSerializer() {
+    public RecipeSerializer<?> getSerializer() {
         return ModRecipes.ADAMANTIUM_SMELTING_SERIALIZER;
-    }
-
-    @Override
-    public RecipeType<AdamantiumSmeltingRecipe> getType() {
-        return ModRecipes.ADAMANTIUM_SMELTING_TYPE;
-    }
-
-    @Override
-    public RecipeBookCategory recipeBookCategory() {
-        return RecipeBookCategories.FURNACE_MISC;
     }
 }

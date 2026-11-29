@@ -1,38 +1,24 @@
 package atom.marvelores.recipe;
 
 import atom.marvelores.block.ModBlocks;
-import com.mojang.serialization.MapCodec;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class VibraniumSmeltingRecipe extends AbstractCookingRecipe {
-    public static final MapCodec<VibraniumSmeltingRecipe> MAP_CODEC = cookingMapCodec(VibraniumSmeltingRecipe::new);
-    public static final StreamCodec<RegistryFriendlyByteBuf, VibraniumSmeltingRecipe> STREAM_CODEC = cookingStreamCodec(VibraniumSmeltingRecipe::new);
-
-    public VibraniumSmeltingRecipe(Recipe.CommonInfo commonInfo, AbstractCookingRecipe.CookingBookInfo bookInfo, Ingredient ingredient, ItemStackTemplate result, float experience, int cookingTime) {
-        super(commonInfo, bookInfo, ingredient, result, experience, cookingTime);
+    public VibraniumSmeltingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
+        super(ModRecipes.VIBRANIUM_SMELTING_TYPE, group, category, ingredient, result, experience, cookingTime);
     }
 
     @Override
-    protected Item furnaceIcon() {
-        return ModBlocks.VIBRANIUM_FURNACE.asItem();
+    public ItemStack getToastSymbol() {
+        return new ItemStack(ModBlocks.VIBRANIUM_FURNACE);
     }
 
     @Override
-    public RecipeSerializer<VibraniumSmeltingRecipe> getSerializer() {
+    public RecipeSerializer<?> getSerializer() {
         return ModRecipes.VIBRANIUM_SMELTING_SERIALIZER;
-    }
-
-    @Override
-    public RecipeType<VibraniumSmeltingRecipe> getType() {
-        return ModRecipes.VIBRANIUM_SMELTING_TYPE;
-    }
-
-    @Override
-    public RecipeBookCategory recipeBookCategory() {
-        return RecipeBookCategories.FURNACE_MISC;
     }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:maple_slab"
+        "recipe": "marvelores:maple_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

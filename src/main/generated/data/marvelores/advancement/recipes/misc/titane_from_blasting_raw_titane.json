@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:titane_from_blasting_raw_titane"
+        "recipe": "marvelores:titane_from_blasting_raw_titane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

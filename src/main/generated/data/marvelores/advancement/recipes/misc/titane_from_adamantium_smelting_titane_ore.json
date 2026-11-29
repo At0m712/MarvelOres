@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:titane_from_adamantium_smelting_titane_ore"
+        "recipe": "marvelores:titane_from_adamantium_smelting_titane_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

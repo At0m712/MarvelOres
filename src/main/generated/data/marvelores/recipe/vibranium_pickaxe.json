@@ -1,9 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "S": "marvelores:vibranium_stick",
-    "V": "marvelores:vibranium"
+    "S": {
+      "item": "marvelores:vibranium_stick"
+    },
+    "V": {
+      "item": "marvelores:vibranium"
+    }
   },
   "pattern": [
     "VVV",
@@ -11,6 +16,7 @@
     " S "
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:vibranium_pickaxe"
   }
 }

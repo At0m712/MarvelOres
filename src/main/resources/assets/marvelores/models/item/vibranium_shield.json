@@ -1,0 +1,11 @@
+{
+  "parent": "marvelores:item/vibranium_shield_3d",
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "marvelores:item/vibranium_shield_blocking"
+    }
+  ]
+}

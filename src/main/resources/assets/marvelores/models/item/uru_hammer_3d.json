@@ -407,9 +407,6 @@
     },
     "fixed": {
       "translation": [0, -4, 0]
-    },
-    "on_shelf": {
-      "translation": [0, -0.75, 0]
     }
   },
   "groups": [

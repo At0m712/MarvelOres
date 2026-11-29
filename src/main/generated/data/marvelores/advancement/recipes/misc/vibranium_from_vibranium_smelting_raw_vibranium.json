@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:vibranium_from_vibranium_smelting_raw_vibranium"
+        "recipe": "marvelores:vibranium_from_vibranium_smelting_raw_vibranium"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

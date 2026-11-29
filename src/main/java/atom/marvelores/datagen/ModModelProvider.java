@@ -1,31 +1,17 @@
 package atom.marvelores.datagen;
 
-import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
-import atom.marvelores.item.ModArmorMaterials;
 import atom.marvelores.item.ModItems;
-import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TexturedModel;
-import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.renderer.item.ClientItem;
-import net.minecraft.client.renderer.item.ConditionalItemModel;
-import net.minecraft.client.renderer.item.ItemModel;
-import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.random.WeightedList;
-
-import java.util.Map;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import net.minecraft.data.models.BlockModelGenerators;
+import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TexturedModel;
+import net.minecraft.world.item.ArmorItem;
 
 public class ModModelProvider extends FabricModelProvider {
-    public ModModelProvider(FabricPackOutput output) {
+    public ModModelProvider(FabricDataOutput output) {
         super(output);
     }
 
@@ -62,8 +48,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.woodProvider(ModBlocks.MAPLE_LOG).log(ModBlocks.MAPLE_LOG).wood(ModBlocks.MAPLE_WOOD);
 
         blockModelGenerators.createTrivialBlock(ModBlocks.MAPLE_LEAVES, TexturedModel.LEAVES);
-        blockModelGenerators.createPlantWithDefaultItem(ModBlocks.MAPLE_SAPLING, ModBlocks.POTTED_MAPLE_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
-
+        blockModelGenerators.createPlant(ModBlocks.MAPLE_SAPLING, ModBlocks.POTTED_MAPLE_SAPLING, BlockModelGenerators.TintState.NOT_TINTED);
     }
 
     @Override
@@ -75,7 +60,6 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.VIBRANIUM_STICK, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.EXPLOSIVE_ARROW, ModelTemplates.FLAT_ITEM);
-
         itemModelGenerators.generateFlatItem(ModItems.MAPLE_STICK, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.ADAMANTIUM, ModelTemplates.FLAT_ITEM);
@@ -95,9 +79,6 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.VIBRANIUM_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.VIBRANIUM_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 
-        itemModelGenerators.createFlatItemModel(ModItems.HAWKEYE_BOW, ModelTemplates.BOW);
-        itemModelGenerators.generateBow(ModItems.HAWKEYE_BOW);
-
         itemModelGenerators.generateFlatItem(ModItems.ADAMANTIUM_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ADAMANTIUM_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ADAMANTIUM_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -115,20 +96,19 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.URU_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.URU_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.VIBRANIUM_HELMET);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.VIBRANIUM_CHESTPLATE);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.VIBRANIUM_LEGGINGS);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.VIBRANIUM_BOOTS);
 
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.ADAMANTIUM_HELMET);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.ADAMANTIUM_CHESTPLATE);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.ADAMANTIUM_LEGGINGS);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.ADAMANTIUM_BOOTS);
 
-        itemModelGenerators.generateTrimmableArmorSet(ModItems.VIBRANIUM_HELMET, ModItems.VIBRANIUM_CHESTPLATE, ModItems.VIBRANIUM_LEGGINGS,
-                ModItems.VIBRANIUM_BOOTS, false, Map.of());
-
-        itemModelGenerators.generateTrimmableArmorSet(ModItems.ADAMANTIUM_HELMET, ModItems.ADAMANTIUM_CHESTPLATE, ModItems.ADAMANTIUM_LEGGINGS,
-                ModItems.ADAMANTIUM_BOOTS, false, Map.of());
-
-        itemModelGenerators.generateTrimmableArmorSet(ModItems.TITANE_HELMET, ModItems.TITANE_CHESTPLATE, ModItems.TITANE_LEGGINGS,
-                ModItems.TITANE_BOOTS, false, Map.of());
-
-        /*itemModelGenerators.generateFlatItemArmor(ModItems.URU_HELMET, ModArmorMaterials.URU_KEY, ItemModelGenerator.HELMET_TRIM_ID_PREFIX, false);
-        itemModelGenerators.generateFlatItemArmor(ModItems.URU_CHESTPLATE, ModArmorMaterials.URU_KEY, ItemModelGenerator.CHESTPLATE_TRIM_ID_PREFIX, false);
-        itemModelGenerators.generateFlatItemArmor(ModItems.URU_LEGGINGS, ModArmorMaterials.URU_KEY, ItemModelGenerator.LEGGINGS_TRIM_ID_PREFIX, false);
-        itemModelGenerators.generateFlatItemArmor(ModItems.URU_BOOTS, ModArmorMaterials.URU_KEY, ItemModelGenerator.BOOTS_TRIM_ID_PREFIX, false);*/
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.TITANE_HELMET);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.TITANE_CHESTPLATE);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.TITANE_LEGGINGS);
+        itemModelGenerators.generateArmorTrims((ArmorItem) ModItems.TITANE_BOOTS);
     }
 }

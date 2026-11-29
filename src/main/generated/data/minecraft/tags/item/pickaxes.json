@@ -1,5 +1,9 @@
 {
   "values": [
-    "marvelores:vibranium_pickaxe"
+    "marvelores:vibranium_pickaxe",
+    "marvelores:adamantium_pickaxe",
+    "marvelores:titane_pickaxe",
+    "marvelores:uru_pickaxe",
+    "marvelores:uru_hammer"
   ]
 }

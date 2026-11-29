@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "marvelores:titane_block"
+    {
+      "item": "marvelores:titane_block"
+    }
   ],
   "result": {
     "count": 9,

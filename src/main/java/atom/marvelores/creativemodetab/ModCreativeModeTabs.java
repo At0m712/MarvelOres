@@ -1,20 +1,20 @@
 package atom.marvelores.creativemodetab;
 
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
 import atom.marvelores.item.ModItems;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 public class ModCreativeModeTabs {
     public static final CreativeModeTab VIBRANIUM_ITEM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "_items"),
-            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.VIBRANIUM))
+            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "_items"),
+            FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.VIBRANIUM))
                     .title(Component.translatable("creativemodetab.marvelores.vibranium_items"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.VIBRANIUM);
@@ -28,14 +28,12 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ADAMANTIUM);
                         output.accept(ModItems.RAW_ADAMANTIUM);
 
-
                         output.accept(ModItems.VIBRANIUM_SWORD);
                         output.accept(ModItems.VIBRANIUM_PICKAXE);
                         output.accept(ModItems.VIBRANIUM_SHOVEL);
                         output.accept(ModItems.VIBRANIUM_AXE);
                         output.accept(ModItems.VIBRANIUM_HOE);
                         output.accept(ModItems.VIBRANIUM_SHIELD);
-                        output.accept(ModItems.VIBRANIUM_SPEAR);
 
                         output.accept(ModItems.HAWKEYE_BOW);
                         output.accept(ModItems.EXPLOSIVE_ARROW);
@@ -45,7 +43,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ADAMANTIUM_SHOVEL);
                         output.accept(ModItems.ADAMANTIUM_AXE);
                         output.accept(ModItems.ADAMANTIUM_HOE);
-
 
                         output.accept(ModItems.VIBRANIUM_HELMET);
                         output.accept(ModItems.VIBRANIUM_CHESTPLATE);
@@ -66,12 +63,10 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.TITANE_AXE);
                         output.accept(ModItems.TITANE_HOE);
 
-
                         output.accept(ModItems.TITANE_HELMET);
                         output.accept(ModItems.TITANE_CHESTPLATE);
                         output.accept(ModItems.TITANE_LEGGINGS);
                         output.accept(ModItems.TITANE_BOOTS);
-
 
                         output.accept(ModItems.URU);
                         output.accept(ModItems.RAW_URU);
@@ -83,21 +78,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.URU_HOE);
                         output.accept(ModItems.URU_HAMMER);
                         output.accept(ModItems.URU_DOUBLESWORD);
-                        output.accept(ModItems.URU_SPEAR);
-
-
-                        /* output.accept(ModItems.URU_HELMET);
-                        output.accept(ModItems.URU_CHESTPLATE);
-                        output.accept(ModItems.URU_LEGGINGS);
-                        output.accept(ModItems.URU_BOOTS); */
 
                         output.accept(ModItems.GOLD_PLATE);
-
                     }).build());
 
     public static final CreativeModeTab VIBRANIUM_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "vibranium_blocks"),
-            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.VIBRANIUM_BLOCK))
+            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "vibranium_blocks"),
+            FabricItemGroup.builder().icon(() -> new ItemStack(ModBlocks.VIBRANIUM_BLOCK))
                     .title(Component.translatable("creativemodetab.marvelores.vibranium_blocks"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModBlocks.VIBRANIUM_BLOCK);
@@ -134,12 +121,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.TITANE_ORE);
                         output.accept(ModBlocks.TITANE_DEEPSLATE_ORE);
 
-
                         output.accept(ModBlocks.URU_BLOCK);
                         output.accept(ModBlocks.URU_ORE);
-
                     }).build());
-
 
     public static void registerModCreativeModeTabs() {
         MarvelOres.LOGGER.info("Registering Creative Mode Tabs for " + MarvelOres.MOD_ID);

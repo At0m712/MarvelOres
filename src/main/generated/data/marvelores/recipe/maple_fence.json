@@ -1,8 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
-    "#": "marvelores:maple_stick",
-    "P": "marvelores:maple_planks"
+    "#": {
+      "item": "marvelores:maple_stick"
+    },
+    "P": {
+      "item": "marvelores:maple_planks"
+    }
   },
   "pattern": [
     "P#P",

@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "marvelores:vibranium_block"
+    {
+      "item": "marvelores:vibranium_block"
+    }
   ],
   "result": {
     "count": 9,

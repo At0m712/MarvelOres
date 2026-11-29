@@ -1,9 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "N": "minecraft:netherite_ingot",
-    "V": "marvelores:vibranium"
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "V": {
+      "item": "marvelores:vibranium"
+    }
   },
   "pattern": [
     "V V",
@@ -11,6 +16,7 @@
     "VVV"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:vibranium_chestplate"
   }
 }

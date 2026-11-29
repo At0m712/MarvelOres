@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:gold_plate_from_crushing"
+        "recipe": "marvelores:gold_plate_from_crushing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

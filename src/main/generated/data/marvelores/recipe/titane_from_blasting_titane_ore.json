@@ -1,10 +1,12 @@
 {
   "type": "minecraft:blasting",
-  "category": "blocks",
+  "category": "misc",
   "cookingtime": 100,
   "experience": 0.25,
   "group": "titane",
-  "ingredient": "marvelores:titane_ore",
+  "ingredient": {
+    "item": "marvelores:titane_ore"
+  },
   "result": {
     "id": "marvelores:titane"
   }

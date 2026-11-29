@@ -1,8 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "V": "marvelores:vibranium"
+    "V": {
+      "item": "marvelores:vibranium"
+    }
   },
   "pattern": [
     "   ",

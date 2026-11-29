@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:uru_from_adamantium_smelting_uru_ore"
+        "recipe": "marvelores:uru_from_adamantium_smelting_uru_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

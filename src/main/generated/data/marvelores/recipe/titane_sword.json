@@ -1,8 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
-    "S": "minecraft:stick",
-    "T": "marvelores:titane"
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "marvelores:titane"
+    }
   },
   "pattern": [
     " T ",
@@ -10,6 +15,7 @@
     " S "
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:titane_sword"
   }
 }

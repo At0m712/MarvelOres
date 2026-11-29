@@ -1,7 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
-    "#": "marvelores:uru"
+    "#": {
+      "item": "marvelores:uru"
+    }
   },
   "pattern": [
     "###",
@@ -9,6 +12,7 @@
     "###"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:uru_block"
   }
 }

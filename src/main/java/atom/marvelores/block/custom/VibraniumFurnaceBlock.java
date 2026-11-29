@@ -2,6 +2,7 @@ package atom.marvelores.block.custom;
 
 import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.block.entity.custom.VibraniumFurnaceBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,9 +22,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public class VibraniumFurnaceBlock extends AbstractFurnaceBlock {
+    public static final MapCodec<VibraniumFurnaceBlock> CODEC = simpleCodec(VibraniumFurnaceBlock::new);
 
     public VibraniumFurnaceBlock(BlockBehaviour.Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected MapCodec<? extends AbstractFurnaceBlock> codec() {
+        return CODEC;
     }
 
     @Nullable
@@ -59,7 +66,6 @@ public class VibraniumFurnaceBlock extends AbstractFurnaceBlock {
 
             Direction direction = state.getValue(FACING);
             Direction.Axis axis = direction.getAxis();
-            double g = 0.52;
             double h = random.nextDouble() * 0.6 - 0.3;
             double i = axis == Direction.Axis.X ? (double) direction.getStepX() * 0.52 : h;
             double j = random.nextDouble() * 6.0 / 16.0;

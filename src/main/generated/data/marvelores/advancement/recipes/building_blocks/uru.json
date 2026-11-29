@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:uru"
+        "recipe": "marvelores:uru"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

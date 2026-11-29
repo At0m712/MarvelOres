@@ -1754,10 +1754,6 @@
     },
     "fixed": {
       "translation": [0, 0, -0.5]
-    },
-    "on_shelf": {
-      "rotation": [0, 180, 0],
-      "translation": [0, 0, -2.5]
     }
   },
   "groups": [

@@ -2,7 +2,6 @@ package atom.marvelores.entity.custom;
 
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.item.ModItems;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -10,7 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -53,12 +52,10 @@ public class MjolnirProjectileEntity extends AbstractArrow {
                 Level level = this.level();
                 if (owner instanceof Player player && !level.isClientSide()) {
                     if (!player.getInventory().add(this.getPickupItem())) {
-                        if (level instanceof ServerLevel serverLevel) {
-                            this.spawnAtLocation(serverLevel, this.getPickupItem());
-                        }
+                        this.spawnAtLocation(this.getPickupItem());
                     }
                     level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                            SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 1.0f, 1.0f);
+                            SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
                     this.discard();
                     return;
                 }
@@ -78,9 +75,7 @@ public class MjolnirProjectileEntity extends AbstractArrow {
         }
         Level level = this.level();
         if (!level.isClientSide()) {
-            if (level instanceof ServerLevel serverLevel) {
-                entity.hurtServer(serverLevel, this.damageSources().thrown(this, this.getOwner()), 40.0f);
-            }
+            entity.hurt(this.damageSources().thrown(this, this.getOwner()), 40.0f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(),
                     SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1.0f, 1.0f);
             if (this.getOwner() != null) {

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:titane_axe"
+        "recipe": "marvelores:titane_axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

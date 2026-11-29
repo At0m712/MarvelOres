@@ -1,8 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
-    "B": "marvelores:vibranium_block",
-    "F": "minecraft:furnace"
+    "B": {
+      "item": "marvelores:vibranium_block"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
   },
   "pattern": [
     "BBB",
@@ -10,6 +15,7 @@
     "BBB"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:vibranium_furnace"
   }
 }

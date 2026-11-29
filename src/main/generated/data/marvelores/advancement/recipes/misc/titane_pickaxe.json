@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:titane_pickaxe"
+        "recipe": "marvelores:titane_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:adamantium_leggings"
+        "recipe": "marvelores:adamantium_leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

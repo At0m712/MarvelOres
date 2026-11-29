@@ -2,40 +2,55 @@ package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.util.ModTags;
+import net.minecraft.Util;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorMaterials;
-import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.crafting.Ingredient;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.function.Supplier;
 
 public class ModArmorMaterials {
-    public static final ResourceKey<? extends Registry<EquipmentAsset>> REGISTRY_KEY =
-            ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset"));
+    public static final Holder<ArmorMaterial> VIBRANIUM_ARMOR_MATERIAL = register("vibranium",
+            Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+                map.put(ArmorItem.Type.BOOTS, 4);
+                map.put(ArmorItem.Type.LEGGINGS, 7);
+                map.put(ArmorItem.Type.CHESTPLATE, 9);
+                map.put(ArmorItem.Type.HELMET, 3);
+                map.put(ArmorItem.Type.BODY, 12);
+            }), 20, 2.0F, 0.2F, () -> Ingredient.of(ModTags.Items.VIBRANIUM_REPAIR));
 
-    public static final ResourceKey<EquipmentAsset> VIBRANIUM_KEY = ResourceKey.create(REGISTRY_KEY, Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "vibranium"));
-    public static final ResourceKey<EquipmentAsset> ADAMANTIUM_KEY = ResourceKey.create(REGISTRY_KEY, Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "adamantium"));
-    public static final ResourceKey<EquipmentAsset> TITANE_KEY = ResourceKey.create(REGISTRY_KEY, Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "titane"));
+    public static final Holder<ArmorMaterial> ADAMANTIUM_ARMOR_MATERIAL = register("adamantium",
+            Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+                map.put(ArmorItem.Type.BOOTS, 4);
+                map.put(ArmorItem.Type.LEGGINGS, 7);
+                map.put(ArmorItem.Type.CHESTPLATE, 9);
+                map.put(ArmorItem.Type.HELMET, 3);
+                map.put(ArmorItem.Type.BODY, 12);
+            }), 23, 3.0F, 0.4F, () -> Ingredient.of(ModTags.Items.ADAMANTIUM_REPAIR));
 
-    public static final ArmorMaterial VIBRANIUM_ARMOR_MATERIAL = new ArmorMaterial(750,
-            ArmorMaterials.makeDefense(4, 7, 9, 3, 12),
-        20, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.0F, 0.2F, ModTags.Items.VIBRANIUM_REPAIR, VIBRANIUM_KEY);
+    public static final Holder<ArmorMaterial> TITANE_ARMOR_MATERIAL = register("titane",
+            Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+                map.put(ArmorItem.Type.BOOTS, 4);
+                map.put(ArmorItem.Type.LEGGINGS, 7);
+                map.put(ArmorItem.Type.CHESTPLATE, 9);
+                map.put(ArmorItem.Type.HELMET, 3);
+                map.put(ArmorItem.Type.BODY, 12);
+            }), 18, 1.0F, 0.0F, () -> Ingredient.of(ModTags.Items.TITANE_REPAIR));
 
-    public static final ArmorMaterial ADAMANTIUM_ARMOR_MATERIAL = new ArmorMaterial(750,
-            ArmorMaterials.makeDefense(4, 7, 9, 3, 12),
-            23, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.4F, ModTags.Items.ADAMANTIUM_REPAIR, ADAMANTIUM_KEY);
+    private static Holder<ArmorMaterial> register(String name, EnumMap<ArmorItem.Type, Integer> typeProtection,
+                                                  int enchantability, float toughness, float knockbackResistance,
+                                                  Supplier<Ingredient> ingredientItem) {
+        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, name);
+        List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(location));
 
-     public static final ArmorMaterial TITANE_ARMOR_MATERIAL = new ArmorMaterial(300,
-             ArmorMaterials.makeDefense(4, 7, 9, 3, 12),
-18, SoundEvents.ARMOR_EQUIP_NETHERITE,1.0F,0.0F, ModTags.Items.TITANE_REPAIR, TITANE_KEY);
-
-    /* public static final ArmorMaterial URU_ARMOR_MATERIAL = new ArmorMaterial(700, Util.make(new EnumMap<>(EquipmentType.class), map -> {
-        map.put(EquipmentType.BOOTS, 4);
-        map.put(EquipmentType.LEGGINGS, 7);
-        map.put(EquipmentType.CHESTPLATE, 9);
-        map.put(EquipmentType.HELMET, 3);
-        map.put(EquipmentType.BODY, 12);
-    }), 30, SoundEvents.ITEM_ARMOR_EQUIP_NETHERITE,4.0F,0.5F, ModTags.Items.URU_REPAIR, URU_KEY); */
-
+        return Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, location,
+                new ArmorMaterial(typeProtection, enchantability, SoundEvents.ARMOR_EQUIP_NETHERITE, ingredientItem, layers, toughness, knockbackResistance));
+    }
 }

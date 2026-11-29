@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:vibranium_from_vibranium_smelting_vibranium_deepslate_ore"
+        "recipe": "marvelores:vibranium_from_vibranium_smelting_vibranium_deepslate_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

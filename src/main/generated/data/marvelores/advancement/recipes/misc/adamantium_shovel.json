@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:adamantium_shovel"
+        "recipe": "marvelores:adamantium_shovel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

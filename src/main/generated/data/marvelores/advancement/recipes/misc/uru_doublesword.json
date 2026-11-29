@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:uru_doublesword"
+        "recipe": "marvelores:uru_doublesword"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,9 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "adamantium",
   "key": {
-    "S": "minecraft:stick",
-    "V": "marvelores:adamantium"
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "V": {
+      "item": "marvelores:adamantium"
+    }
   },
   "pattern": [
     "VV ",
@@ -11,6 +16,7 @@
     " S "
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:adamantium_hoe"
   }
 }

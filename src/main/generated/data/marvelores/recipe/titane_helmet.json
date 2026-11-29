@@ -1,8 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
-    "G": "marvelores:gold_plate",
-    "T": "marvelores:titane"
+    "G": {
+      "item": "marvelores:gold_plate"
+    },
+    "T": {
+      "item": "marvelores:titane"
+    }
   },
   "pattern": [
     "TGT",
@@ -10,6 +15,7 @@
     "   "
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:titane_helmet"
   }
 }

@@ -6,39 +6,38 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 
-
-public class StormBreakerItem extends Item {
-    public StormBreakerItem(ToolMaterial material, float attackDamage, float attackSpeed, Item.Properties properties) {
-        super(properties.axe(material, attackDamage, attackSpeed));
+public class StormBreakerItem extends AxeItem {
+    public StormBreakerItem(Tier material, Item.Properties properties) {
+        super(material, properties);
     }
 
     @Override
-    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (attacker.level() instanceof ServerLevel serverLevel) {
             for (int i = 0; i < 3; i++) {
-                EntityTypes.LIGHTNING_BOLT.spawn(
+                EntityType.LIGHTNING_BOLT.spawn(
                         serverLevel,
                         target.blockPosition(),
-                        EntitySpawnReason.TRIGGERED
+                        MobSpawnType.TRIGGERED
                 );
             }
         }
-        super.hurtEnemy(stack, target, attacker);
+        return super.hurtEnemy(stack, target, attacker);
     }
 
     @Override
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
         level.playSound(null, user.getX(), user.getY(), user.getZ(),
                 SoundEvents.MACE_SMASH_AIR, SoundSource.NEUTRAL,
@@ -55,6 +54,6 @@ public class StormBreakerItem extends Item {
             itemStack.shrink(1);
         }
 
-        return InteractionResult.SUCCESS;
+        return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
     }
 }

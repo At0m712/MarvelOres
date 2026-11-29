@@ -1,24 +1,21 @@
 package atom.marvelores.entity.client;
 
 import atom.marvelores.MarvelOres;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 
-public class MjolnirProjectileModel extends EntityModel<EntityRenderState> {
-    public static final ModelLayerLocation MJOLNIR = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "mjolnir"), "main");
+public class MjolnirProjectileModel extends EntityModel<Entity> {
+    public static final ModelLayerLocation MJOLNIR = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "mjolnir"), "main");
     private final ModelPart group;
 
     public MjolnirProjectileModel(ModelPart root) {
-        super(root);
         this.group = root.getChild("group");
     }
 
@@ -69,5 +66,14 @@ public class MjolnirProjectileModel extends EntityModel<EntityRenderState> {
                 .texOffs(8, 15).addBox(-4.0F, -9.9095F, 5.6468F, 8.0F, 1.4F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7854F, 0.0F, 0.0F));
 
         return LayerDefinition.create(meshDefinition, 32, 32);
+    }
+
+    @Override
+    public void setupAnim(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    }
+
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+        this.group.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
     }
 }

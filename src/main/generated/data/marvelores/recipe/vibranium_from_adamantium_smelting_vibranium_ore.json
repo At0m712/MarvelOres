@@ -1,9 +1,12 @@
 {
   "type": "marvelores:adamantium_smelting",
+  "category": "misc",
   "cookingtime": 75,
   "experience": 0.25,
   "group": "vibranium",
-  "ingredient": "marvelores:vibranium_ore",
+  "ingredient": {
+    "item": "marvelores:vibranium_ore"
+  },
   "result": {
     "id": "marvelores:vibranium"
   }

@@ -1,66 +1,33 @@
 package atom.marvelores.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class IronManArmorRenderer implements ArmorRenderer {
-    private final IronManArmorModel model;
-
-    public IronManArmorRenderer(IronManArmorModel model) {
-        this.model = model;
-    }
+    private IronManArmorModel model;
 
     @Override
-    public void render(
-            PoseStack poseStack,
-            SubmitNodeCollector submitNodeCollector,
-            ItemStack stack,
-            HumanoidRenderState humanoidRenderState,
-            EquipmentSlot slot,
-            int light,
-            HumanoidModel<HumanoidRenderState> contextModel
-    ) {
-        this.model.setupVisibility(slot);
-        ArmorRenderer.submitTransformCopyingModel(
-                contextModel,
-                humanoidRenderState,
-                this.model,
-                humanoidRenderState,
-                false,
-                submitNodeCollector,
-                poseStack,
-                net.minecraft.client.renderer.rendertype.RenderTypes.armorCutoutNoCull(IronManArmorModel.TEXTURE),
-                light,
-                OverlayTexture.NO_OVERLAY,
-                0
-        );
-
-        if (stack.hasFoil()) {
-            ArmorRenderer.submitTransformCopyingModel(
-                    contextModel,
-                    humanoidRenderState,
-                    this.model,
-                    humanoidRenderState,
-                    false,
-                    submitNodeCollector,
-                    poseStack,
-                    net.minecraft.client.renderer.rendertype.RenderTypes.armorCutoutNoCullGlint(IronManArmorModel.TEXTURE),
-                    light,
-                    OverlayTexture.NO_OVERLAY,
-                    0
-            );
+    public void render(PoseStack matrices, MultiBufferSource vertexConsumers, ItemStack stack, LivingEntity entity, EquipmentSlot slot, int light, HumanoidModel<LivingEntity> contextModel) {
+        if (this.model == null) {
+            this.model = new IronManArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(IronManArmorModel.IRON_MAN_ARMOR));
         }
-    }
-
-    @Override
-    public boolean shouldRenderDefaultHeadItem(LivingEntity entity, ItemStack stack) {
-        return false;
+        contextModel.copyPropertiesTo(this.model);
+        this.model.setupVisibility(slot);
+        VertexConsumer vertexConsumer = ItemRenderer.getArmorFoilBuffer(
+                vertexConsumers,
+                RenderType.armorCutoutNoCull(IronManArmorModel.TEXTURE),
+                stack.hasFoil()
+        );
+        this.model.renderToBuffer(matrices, vertexConsumer, light, OverlayTexture.NO_OVERLAY);
     }
 }

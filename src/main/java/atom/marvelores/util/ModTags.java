@@ -2,7 +2,7 @@ package atom.marvelores.util;
 
 import atom.marvelores.MarvelOres;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -16,7 +16,7 @@ public class ModTags {
         public static final TagKey<Block> INCORRECT_FOR_URU_TOOL = createTag("incorrect_for_uru_tool");
 
         private static TagKey<Block> createTag(String name) {
-            return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
+            return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
         }
     }
 
@@ -26,9 +26,8 @@ public class ModTags {
         public static final TagKey<Item> TITANE_REPAIR = createTag("titane_repair");
         public static final TagKey<Item> URU_REPAIR = createTag("uru_repair");
 
-
         private static TagKey<Item> createTag(String name) {
-            return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
+            return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
         }
     }
 }

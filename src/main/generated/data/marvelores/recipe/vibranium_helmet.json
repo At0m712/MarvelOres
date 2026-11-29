@@ -1,9 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "P": "marvelores:vibranium_powder",
-    "V": "marvelores:vibranium"
+    "P": {
+      "item": "marvelores:vibranium_powder"
+    },
+    "V": {
+      "item": "marvelores:vibranium"
+    }
   },
   "pattern": [
     "VPV",
@@ -11,6 +16,7 @@
     "   "
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:vibranium_helmet"
   }
 }

@@ -9,24 +9,21 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 
 public class MarvelOresDataGenerator implements DataGeneratorEntrypoint {
-	@Override
-	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
-		var pack = fabricDataGenerator.createPack();
+    @Override
+    public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
+        var pack = fabricDataGenerator.createPack();
 
-		pack.addProvider(ModBlockTagProvider::new);
-		pack.addProvider(ModBlockLootTableProvider::new);
-		pack.addProvider(ModItemTagProvider::new);
-		pack.addProvider(ModModelProvider::new);
-		pack.addProvider(ModRecipeProvider::new);
-		pack.addProvider(ModRegistryDataProvider::new);
-		pack.addProvider(ModEquipmentAssetProvider::new);
-	}
+        pack.addProvider(ModBlockTagProvider::new);
+        pack.addProvider(ModBlockLootTableProvider::new);
+        pack.addProvider(ModItemTagProvider::new);
+        pack.addProvider(ModModelProvider::new);
+        pack.addProvider(ModRecipeProvider::new);
+        pack.addProvider(ModRegistryDataProvider::new);
+    }
 
-	@Override
-	public void buildRegistry(RegistrySetBuilder registryBuilder) {
-
-		registryBuilder.add(Registries.FEATURE, ModFeatures::bootstrap);
-		registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
-	}
+    @Override
+    public void buildRegistry(RegistrySetBuilder registryBuilder) {
+        registryBuilder.add(Registries.CONFIGURED_FEATURE, ModFeatures::bootstrap);
+        registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
+    }
 }
-

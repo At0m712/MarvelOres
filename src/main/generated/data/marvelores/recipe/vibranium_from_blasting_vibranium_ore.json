@@ -1,10 +1,12 @@
 {
   "type": "minecraft:blasting",
-  "category": "blocks",
+  "category": "misc",
   "cookingtime": 100,
   "experience": 0.25,
   "group": "vibranium",
-  "ingredient": "marvelores:vibranium_ore",
+  "ingredient": {
+    "item": "marvelores:vibranium_ore"
+  },
   "result": {
     "id": "marvelores:vibranium"
   }

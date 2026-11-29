@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "marvelores:vibranium_from_adamantium_smelting_vibranium_ore"
+        "recipe": "marvelores:vibranium_from_adamantium_smelting_vibranium_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

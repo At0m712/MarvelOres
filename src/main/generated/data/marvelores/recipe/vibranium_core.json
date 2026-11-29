@@ -1,10 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "#": "marvelores:vibranium_block",
-    "/": "marvelores:vibranium_stick",
-    "V": "marvelores:vibranium"
+    "#": {
+      "item": "marvelores:vibranium_block"
+    },
+    "/": {
+      "item": "marvelores:vibranium_stick"
+    },
+    "V": {
+      "item": "marvelores:vibranium"
+    }
   },
   "pattern": [
     "/ /",
@@ -12,6 +19,7 @@
     "/ /"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:vibranium_core"
   }
 }

@@ -1,10 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "vibranium",
   "key": {
-    "#": "marvelores:vibranium_block",
-    "V": "marvelores:vibranium",
-    "X": "marvelores:vibranium_core"
+    "#": {
+      "item": "marvelores:vibranium_block"
+    },
+    "V": {
+      "item": "marvelores:vibranium"
+    },
+    "X": {
+      "item": "marvelores:vibranium_core"
+    }
   },
   "pattern": [
     "VVV",
@@ -12,6 +19,7 @@
     "VVV"
   ],
   "result": {
+    "count": 1,
     "id": "marvelores:crusher"
   }
 }
