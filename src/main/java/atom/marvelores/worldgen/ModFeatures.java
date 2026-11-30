@@ -39,28 +39,28 @@ public class ModFeatures {
         RuleTest endReplaceables = new BlockMatchTest(Blocks.END_STONE);
 
         register(context, OVERWORLD_VIBRANIUM_ORE_KEY, Feature.ORE, new OreConfiguration(
-                List.of(OreConfiguration.target(stoneReplaceables, ModBlocks.VIBRANIUM_ORE.defaultBlockState()),
-                        OreConfiguration.target(deepslateReplaceables, ModBlocks.VIBRANIUM_DEEPSLATE_ORE.defaultBlockState())),
+                List.of(OreConfiguration.target(stoneReplaceables, ModBlocks.VIBRANIUM_ORE.get().defaultBlockState()),
+                        OreConfiguration.target(deepslateReplaceables, ModBlocks.VIBRANIUM_DEEPSLATE_ORE.get().defaultBlockState())),
                 5));
 
         register(context, OVERWORLD_ADAMANTIUM_ORE_KEY, Feature.ORE, new OreConfiguration(
-                List.of(OreConfiguration.target(stoneReplaceables, ModBlocks.ADAMANTIUM_ORE.defaultBlockState()),
-                        OreConfiguration.target(deepslateReplaceables, ModBlocks.ADAMANTIUM_DEEPSLATE_ORE.defaultBlockState())),
+                List.of(OreConfiguration.target(stoneReplaceables, ModBlocks.ADAMANTIUM_ORE.get().defaultBlockState()),
+                        OreConfiguration.target(deepslateReplaceables, ModBlocks.ADAMANTIUM_DEEPSLATE_ORE.get().defaultBlockState())),
                 5));
 
         register(context, OVERWORLD_TITANE_ORE_KEY, Feature.ORE, new OreConfiguration(
-                List.of(OreConfiguration.target(stoneReplaceables, ModBlocks.TITANE_ORE.defaultBlockState()),
-                        OreConfiguration.target(deepslateReplaceables, ModBlocks.TITANE_DEEPSLATE_ORE.defaultBlockState())),
+                List.of(OreConfiguration.target(stoneReplaceables, ModBlocks.TITANE_ORE.get().defaultBlockState()),
+                        OreConfiguration.target(deepslateReplaceables, ModBlocks.TITANE_DEEPSLATE_ORE.get().defaultBlockState())),
                 5));
 
         register(context, END_URU_ORE_KEY, Feature.ORE, new OreConfiguration(
-                List.of(OreConfiguration.target(endReplaceables, ModBlocks.URU_ORE.defaultBlockState())),
+                List.of(OreConfiguration.target(endReplaceables, ModBlocks.URU_ORE.get().defaultBlockState())),
                 5));
 
         register(context, MAPLE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(ModBlocks.MAPLE_LOG),
+                BlockStateProvider.simple(ModBlocks.MAPLE_LOG.get()),
                 new StraightTrunkPlacer(7, 2, 0),
-                BlockStateProvider.simple(ModBlocks.MAPLE_LEAVES),
+                BlockStateProvider.simple(ModBlocks.MAPLE_LEAVES.get()),
                 new BlobFoliagePlacer(UniformInt.of(3, 4), ConstantInt.of(0), 6),
                 new TwoLayersFeatureSize(1, 0, 2)).dirt(BlockStateProvider.simple(Blocks.DIRT)).build());
     }

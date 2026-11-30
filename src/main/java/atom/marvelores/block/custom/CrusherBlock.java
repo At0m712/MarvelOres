@@ -83,7 +83,7 @@ public class CrusherBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof CrusherBlockEntity crusherBlockEntity) {
-                player.openMenu(crusherBlockEntity);
+                player.openMenu(crusherBlockEntity, pos);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
@@ -94,7 +94,7 @@ public class CrusherBlock extends BaseEntityBlock {
         if (level.isClientSide()) {
             return null;
         }
-        return createTickerHelper(blockEntityType, ModBlockEntities.CRUSHER_BE,
+        return createTickerHelper(blockEntityType, ModBlockEntities.CRUSHER_BE.get(),
                 (lvl, pos, st, be) -> be.tick(lvl, pos, st));
     }
 }

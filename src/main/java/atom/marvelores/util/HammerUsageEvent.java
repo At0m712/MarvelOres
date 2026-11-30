@@ -1,34 +1,35 @@
 package atom.marvelores.util;
 
+import atom.marvelores.MarvelOres;
 import atom.marvelores.item.custom.HammerItem;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.HashSet;
 import java.util.Set;
 
-public class HammerUsageEvent implements PlayerBlockBreakEvents.Before {
+@EventBusSubscriber(modid = MarvelOres.MOD_ID)
+public class HammerUsageEvent {
     private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
 
-    @Override
-    public boolean beforeBlockBreak(Level level, Player player, BlockPos pos,
-                                    BlockState state, @Nullable BlockEntity blockEntity) {
+    @SubscribeEvent
+    public static void onHammerUsage(BlockEvent.BreakEvent event) {
+        Player player = event.getPlayer();
         ItemStack mainHandItem = player.getMainHandItem();
 
         if (mainHandItem.getItem() instanceof HammerItem hammer && player instanceof ServerPlayer serverPlayer) {
-            if (HARVESTED_BLOCKS.contains(pos)) {
-                return true;
+            BlockPos initialBlockPos = event.getPos();
+            if (HARVESTED_BLOCKS.contains(initialBlockPos)) {
+                return;
             }
 
-            for (BlockPos position : HammerItem.getBlocksToBeDestroyed(1, pos, serverPlayer)) {
-                if (pos.equals(position) || !hammer.isCorrectToolForDrops(mainHandItem, level.getBlockState(position))) {
+            for (BlockPos position : HammerItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
+                if (initialBlockPos.equals(position) || !hammer.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(position))) {
                     continue;
                 }
 
@@ -37,7 +38,5 @@ public class HammerUsageEvent implements PlayerBlockBreakEvents.Before {
                 HARVESTED_BLOCKS.remove(position);
             }
         }
-
-        return true;
     }
 }

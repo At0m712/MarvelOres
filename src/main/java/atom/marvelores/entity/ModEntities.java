@@ -3,24 +3,27 @@ package atom.marvelores.entity;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.entity.custom.MjolnirProjectileEntity;
 import atom.marvelores.entity.custom.StormBreakerProjectileEntity;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 public class ModEntities {
-    public static final EntityType<MjolnirProjectileEntity> MJOLNIR = Registry.register(BuiltInRegistries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "uru_hammer"),
-            EntityType.Builder.<MjolnirProjectileEntity>of(MjolnirProjectileEntity::new, MobCategory.MISC)
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, MarvelOres.MOD_ID);
+
+    public static final Supplier<EntityType<MjolnirProjectileEntity>> MJOLNIR = ENTITY_TYPES.register("uru_hammer",
+            () -> EntityType.Builder.<MjolnirProjectileEntity>of(MjolnirProjectileEntity::new, MobCategory.MISC)
                     .sized(0.5f, 1.15f).build("uru_hammer"));
 
-    public static final EntityType<StormBreakerProjectileEntity> STORMBREAKER = Registry.register(BuiltInRegistries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "uru_axe"),
-            EntityType.Builder.<StormBreakerProjectileEntity>of(StormBreakerProjectileEntity::new, MobCategory.MISC)
+    public static final Supplier<EntityType<StormBreakerProjectileEntity>> STORMBREAKER = ENTITY_TYPES.register("uru_axe",
+            () -> EntityType.Builder.<StormBreakerProjectileEntity>of(StormBreakerProjectileEntity::new, MobCategory.MISC)
                     .sized(0.5f, 1.15f).build("uru_axe"));
 
-    public static void registerModEntities() {
-        MarvelOres.LOGGER.info("Registering Mod Entities for " + MarvelOres.MOD_ID);
+    public static void register(IEventBus eventBus) {
+        ENTITY_TYPES.register(eventBus);
     }
 }

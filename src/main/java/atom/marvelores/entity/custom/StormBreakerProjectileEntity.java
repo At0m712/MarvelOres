@@ -24,7 +24,7 @@ public class StormBreakerProjectileEntity extends AbstractArrow {
     }
 
     public StormBreakerProjectileEntity(Level level, LivingEntity player, ItemStack stack) {
-        super(ModEntities.STORMBREAKER, player, level, stack.copyWithCount(1), null);
+        super(ModEntities.STORMBREAKER.get(), player, level, stack.copyWithCount(1), null);
     }
 
     public ItemStack getItemStack() {
@@ -33,7 +33,7 @@ public class StormBreakerProjectileEntity extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(ModItems.URU_AXE);
+        return new ItemStack(ModItems.URU_AXE.get());
     }
 
     @Override

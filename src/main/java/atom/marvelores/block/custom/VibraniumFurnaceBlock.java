@@ -42,7 +42,7 @@ public class VibraniumFurnaceBlock extends AbstractFurnaceBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        return createFurnaceTicker(level, blockEntityType, ModBlockEntities.VIBRANIUM_FURNACE_BE);
+        return createFurnaceTicker(level, blockEntityType, ModBlockEntities.VIBRANIUM_FURNACE_BE.get());
     }
 
     @Override

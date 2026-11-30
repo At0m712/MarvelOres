@@ -7,7 +7,6 @@ import atom.marvelores.custom.menu.CrusherMenu;
 import atom.marvelores.recipe.ModRecipes;
 import atom.marvelores.recipe.custom.CrusherRecipe;
 import atom.marvelores.recipe.custom.CrusherRecipeInput;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -16,9 +15,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -32,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public class CrusherBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<BlockPos>, ImplementedInventory {
+public class CrusherBlockEntity extends BlockEntity implements MenuProvider, ImplementedInventory {
     public final NonNullList<ItemStack> inventory = NonNullList.withSize(2, ItemStack.EMPTY);
 
     private static final int INPUT_SLOT = 0;
@@ -43,7 +42,7 @@ public class CrusherBlockEntity extends BlockEntity implements ExtendedScreenHan
     private int maxProgress = 200;
 
     public CrusherBlockEntity(BlockPos worldPosition, BlockState blockState) {
-        super(ModBlockEntities.CRUSHER_BE, worldPosition, blockState);
+        super(ModBlockEntities.CRUSHER_BE.get(), worldPosition, blockState);
         this.data = new ContainerData() {
             @Override
             public int get(int dataId) {
@@ -95,11 +94,6 @@ public class CrusherBlockEntity extends BlockEntity implements ExtendedScreenHan
     }
 
     @Override
-    public BlockPos getScreenOpeningData(ServerPlayer player) {
-        return this.worldPosition;
-    }
-
-    @Override
     public Component getDisplayName() {
         return Component.translatable("block.marvelores.crusher");
     }
@@ -140,7 +134,7 @@ public class CrusherBlockEntity extends BlockEntity implements ExtendedScreenHan
 
     private Optional<RecipeHolder<CrusherRecipe>> getCurrentRecipe() {
         return this.level.getRecipeManager()
-                .getRecipeFor(ModRecipes.CRUSHER_TYPE, new CrusherRecipeInput(inventory.get(INPUT_SLOT)), level);
+                .getRecipeFor(ModRecipes.CRUSHER_TYPE.get(), new CrusherRecipeInput(inventory.get(INPUT_SLOT)), level);
     }
 
     private boolean canInsertAmountIntoOutputSlot(int count) {

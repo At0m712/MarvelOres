@@ -39,7 +39,7 @@ public class ModPlacedFeatures {
                 commonOrePlacement(2, HeightRangePlacement.triangle(VerticalAnchor.absolute(-80), VerticalAnchor.absolute(80))));
 
         register(context, MAPLE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.MAPLE_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), ModBlocks.MAPLE_SAPLING));
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), ModBlocks.MAPLE_SAPLING.get()));
     }
 
     private static List<PlacementModifier> orePlacement(PlacementModifier countPlacement, PlacementModifier heightRange) {

@@ -39,7 +39,7 @@ public class StormBreakerProjectileRenderer extends EntityRenderer<StormBreakerP
         poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
         poseStack.translate(0.0F, -0.6F, 0.0F);
 
-        ItemStack stack = new ItemStack(ModItems.URU_AXE);
+        ItemStack stack = new ItemStack(ModItems.URU_AXE.get());
         this.itemRenderer.renderStatic(stack, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, entity.level(), entity.getId());
 
         poseStack.popPose();

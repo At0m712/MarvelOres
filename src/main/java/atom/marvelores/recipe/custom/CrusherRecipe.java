@@ -61,12 +61,12 @@ public record CrusherRecipe(Ingredient inputItem, ItemStack output) implements R
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return ModRecipes.CRUSHER_SERIALIZER;
+        return ModRecipes.CRUSHER_SERIALIZER.get();
     }
 
     @Override
     public RecipeType<?> getType() {
-        return ModRecipes.CRUSHER_TYPE;
+        return ModRecipes.CRUSHER_TYPE.get();
     }
 
     public static class Serializer implements RecipeSerializer<CrusherRecipe> {

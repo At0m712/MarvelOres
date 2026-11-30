@@ -2,19 +2,21 @@ package atom.marvelores.custom;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.custom.menu.CrusherMenu;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModMenuTypes {
-    public static final MenuType<CrusherMenu> CRUSHER_MENU =
-            Registry.register(BuiltInRegistries.MENU, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "crusher_menu"),
-                    new ExtendedScreenHandlerType<>(CrusherMenu::new, BlockPos.STREAM_CODEC));
+    public static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, MarvelOres.MOD_ID);
 
-    public static void registerModMenuTypes() {
-        MarvelOres.LOGGER.info("Registering ModMenuTypes for " + MarvelOres.MOD_ID);
+    public static final DeferredHolder<MenuType<?>, MenuType<CrusherMenu>> CRUSHER_MENU =
+            MENUS.register("crusher_menu", () -> IMenuTypeExtension.create((windowId, inv, data) -> new CrusherMenu(windowId, inv, data.readBlockPos())));
+
+    public static void register(IEventBus eventBus) {
+        MENUS.register(eventBus);
     }
 }

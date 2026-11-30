@@ -24,7 +24,7 @@ public class MjolnirProjectileEntity extends AbstractArrow {
     }
 
     public MjolnirProjectileEntity(Level level, LivingEntity player, ItemStack stack) {
-        super(ModEntities.MJOLNIR, player, level, stack.copyWithCount(1), null);
+        super(ModEntities.MJOLNIR.get(), player, level, stack.copyWithCount(1), null);
     }
 
     public ItemStack getItemStack() {
@@ -33,7 +33,7 @@ public class MjolnirProjectileEntity extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(ModItems.URU_HAMMER);
+        return new ItemStack(ModItems.URU_HAMMER.get());
     }
 
     @Override

@@ -35,7 +35,7 @@ public class MjolnirProjectileRenderer extends EntityRenderer<MjolnirProjectileE
         poseStack.mulPose(Axis.ZP.rotationDegrees(xRot - 90.0F));
         poseStack.translate(0.0F, -0.45F, 0.0F);
 
-        ItemStack stack = new ItemStack(ModItems.URU_HAMMER);
+        ItemStack stack = new ItemStack(ModItems.URU_HAMMER.get());
         this.itemRenderer.renderStatic(stack, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, entity.level(), entity.getId());
 
         poseStack.popPose();

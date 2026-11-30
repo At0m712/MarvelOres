@@ -23,7 +23,7 @@ public class CrusherMenu extends AbstractContainerMenu {
     }
 
     public CrusherMenu(int pContainerId, Inventory inv, BlockEntity entity, ContainerData data) {
-        super(ModMenuTypes.CRUSHER_MENU, pContainerId);
+        super(ModMenuTypes.CRUSHER_MENU.get(), pContainerId);
         blockEntity = ((CrusherBlockEntity) entity);
         this.data = data;
         this.inventory = blockEntity;

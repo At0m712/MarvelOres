@@ -9,16 +9,16 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class AdamantiumSmeltingRecipe extends AbstractCookingRecipe {
     public AdamantiumSmeltingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
-        super(ModRecipes.ADAMANTIUM_SMELTING_TYPE, group, category, ingredient, result, experience, cookingTime);
+        super(ModRecipes.ADAMANTIUM_SMELTING_TYPE.get(), group, category, ingredient, result, experience, cookingTime);
     }
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(ModBlocks.ADAMANTIUM_FURNACE);
+        return new ItemStack(ModBlocks.ADAMANTIUM_FURNACE.get());
     }
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return ModRecipes.ADAMANTIUM_SMELTING_SERIALIZER;
+        return ModRecipes.ADAMANTIUM_SMELTING_SERIALIZER.get();
     }
 }

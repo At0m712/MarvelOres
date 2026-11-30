@@ -5,36 +5,40 @@ import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.creativemodetab.ModCreativeModeTabs;
 import atom.marvelores.custom.ModMenuTypes;
 import atom.marvelores.entity.ModEntities;
+import atom.marvelores.item.ModArmorMaterials;
 import atom.marvelores.item.ModItems;
 import atom.marvelores.recipe.ModRecipes;
-import atom.marvelores.util.HammerUsageEvent;
-import atom.marvelores.worldgen.gen.ModWorldGeneration;
-import net.fabricmc.api.ModInitializer;
-
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class MarvelOres implements ModInitializer {
-	public static final String MOD_ID = "marvelores";
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+@Mod(MarvelOres.MOD_ID)
+public class MarvelOres {
+    public static final String MOD_ID = "marvelores";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
-		ModCreativeModeTabs.registerModCreativeModeTabs();
+    public MarvelOres(IEventBus modEventBus) {
+        ModArmorMaterials.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
+        ModCreativeModeTabs.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
+        ModRecipes.register(modEventBus);
+        ModEntities.register(modEventBus);
 
-		ModItems.registerModItems();
-		ModBlocks.registerModBlocks();
+        modEventBus.addListener(this::addCreative);
+    }
 
-		ModWorldGeneration.generateModWorldGen();
-
-		ModBlockEntities.registerBlockEntities();
-
-		ModMenuTypes.registerModMenuTypes();
-		ModRecipes.registerModRecipes();
-
-		ModEntities.registerModEntities();
-
-		PlayerBlockBreakEvents.BEFORE.register(new HammerUsageEvent());
-	}
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.VIBRANIUM);
+            event.accept(ModItems.RAW_VIBRANIUM);
+            event.accept(ModItems.ADAMANTIUM);
+            event.accept(ModItems.RAW_ADAMANTIUM);
+        }
+    }
 }

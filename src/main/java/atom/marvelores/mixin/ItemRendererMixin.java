@@ -32,13 +32,13 @@ public abstract class ItemRendererMixin {
     public BakedModel marvelores$swap3dModels(BakedModel bakedModel, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) ItemDisplayContext displayContext) {
         if (displayContext != ItemDisplayContext.GUI) {
             if (stack.is(ModItems.URU_HAMMER)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_hammer_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_hammer_3d")));
             }
             if (stack.is(ModItems.URU_AXE)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_axe_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_axe_3d")));
             }
             if (stack.is(ModItems.URU_DOUBLESWORD)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d")));
             }
         }
         return bakedModel;

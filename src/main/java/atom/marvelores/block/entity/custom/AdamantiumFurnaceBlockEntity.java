@@ -22,15 +22,15 @@ public class AdamantiumFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
 
     @SuppressWarnings("unchecked")
     public AdamantiumFurnaceBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.ADAMANTIUM_FURNACE_BE, pos, state, ModRecipes.ADAMANTIUM_SMELTING_TYPE);
+        super(ModBlockEntities.ADAMANTIUM_FURNACE_BE.get(), pos, state, ModRecipes.ADAMANTIUM_SMELTING_TYPE.get());
         RecipeManager.CachedCheck<SingleRecipeInput, AbstractCookingRecipe> getter = (input, level) -> {
             Optional<? extends RecipeHolder<? extends AbstractCookingRecipe>> match =
-                    level.getRecipeManager().getRecipeFor(ModRecipes.ADAMANTIUM_SMELTING_TYPE, input, level);
+                    level.getRecipeManager().getRecipeFor(ModRecipes.ADAMANTIUM_SMELTING_TYPE.get(), input, level);
             if (match.isPresent()) {
                 return (Optional<RecipeHolder<AbstractCookingRecipe>>) (Optional<?>) match;
             }
 
-            match = level.getRecipeManager().getRecipeFor(ModRecipes.VIBRANIUM_SMELTING_TYPE, input, level);
+            match = level.getRecipeManager().getRecipeFor(ModRecipes.VIBRANIUM_SMELTING_TYPE.get(), input, level);
             if (match.isPresent()) {
                 return (Optional<RecipeHolder<AbstractCookingRecipe>>) (Optional<?>) match;
             }
