@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "vibranium",
+  "ingredients": [
+    {
+      "item": "marvelores:raw_vibranium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "marvelores:raw_vibranium"
+  }
+}

@@ -6,14 +6,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashSet;
 import java.util.Set;
 
-@EventBusSubscriber(modid = MarvelOres.MOD_ID)
+@Mod.EventBusSubscriber(modid = MarvelOres.MOD_ID)
 public class HammerUsageEvent {
     private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
 

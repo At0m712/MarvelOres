@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "marvelores:titane"
+    }
+  },
+  "pattern": [
+    "TT ",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:titane_hoe"
+  }
+}

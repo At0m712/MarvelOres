@@ -2,6 +2,7 @@ package atom.marvelores.entity.custom;
 
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.item.ModItems;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,27 +19,43 @@ import net.minecraft.world.phys.Vec3;
 
 public class MjolnirProjectileEntity extends AbstractArrow {
     private boolean isReturning = false;
+    private ItemStack itemStack = new ItemStack(ModItems.URU_HAMMER.get());
 
     public MjolnirProjectileEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
         super(entityType, level);
     }
 
     public MjolnirProjectileEntity(Level level, LivingEntity player, ItemStack stack) {
-        super(ModEntities.MJOLNIR.get(), player, level, stack.copyWithCount(1), null);
+        super(ModEntities.MJOLNIR.get(), player, level);
+        this.itemStack = stack.copyWithCount(1);
     }
 
     public ItemStack getItemStack() {
-        return this.getPickupItemStackOrigin();
+        return this.itemStack;
     }
 
     @Override
-    protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(ModItems.URU_HAMMER.get());
+    protected ItemStack getPickupItem() {
+        return this.itemStack.copy();
     }
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.MACE_SMASH_GROUND;
+        return SoundEvents.ANVIL_LAND;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.put("MjolnirItem", this.itemStack.save(new CompoundTag()));
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("MjolnirItem", 10)) {
+            this.itemStack = ItemStack.of(tag.getCompound("MjolnirItem"));
+        }
     }
 
     @Override
@@ -55,7 +72,7 @@ public class MjolnirProjectileEntity extends AbstractArrow {
                         this.spawnAtLocation(this.getPickupItem());
                     }
                     level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                            SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
+                            SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 1.0f, 1.0f);
                     this.discard();
                     return;
                 }
@@ -77,7 +94,7 @@ public class MjolnirProjectileEntity extends AbstractArrow {
         if (!level.isClientSide()) {
             entity.hurt(this.damageSources().thrown(this, this.getOwner()), 40.0f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1.0f, 1.0f);
+                    SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0f, 1.0f);
             if (this.getOwner() != null) {
                 this.isReturning = true;
                 level.playSound(null, this.getX(), this.getY(), this.getZ(),

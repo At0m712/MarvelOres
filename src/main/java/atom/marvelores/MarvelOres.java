@@ -5,13 +5,13 @@ import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.creativemodetab.ModCreativeModeTabs;
 import atom.marvelores.custom.ModMenuTypes;
 import atom.marvelores.entity.ModEntities;
-import atom.marvelores.item.ModArmorMaterials;
 import atom.marvelores.item.ModItems;
 import atom.marvelores.recipe.ModRecipes;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,8 +20,9 @@ public class MarvelOres {
     public static final String MOD_ID = "marvelores";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public MarvelOres(IEventBus modEventBus) {
-        ModArmorMaterials.register(modEventBus);
+    public MarvelOres() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);

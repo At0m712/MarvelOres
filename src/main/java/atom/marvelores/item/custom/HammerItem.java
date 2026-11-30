@@ -26,8 +26,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HammerItem extends PickaxeItem {
-    public HammerItem(Tier material, Item.Properties properties) {
-        super(material, properties);
+    public HammerItem(Tier material, int attackDamageModifier, float attackSpeedModifier, Item.Properties properties) {
+        super(material, attackDamageModifier, attackSpeedModifier, properties);
     }
 
     public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos initalBlockPos, ServerPlayer player) {
@@ -82,7 +82,7 @@ public class HammerItem extends PickaxeItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
         level.playSound(null, user.getX(), user.getY(), user.getZ(),
-                SoundEvents.MACE_SMASH_AIR, SoundSource.NEUTRAL,
+                SoundEvents.TRIDENT_THROW, SoundSource.NEUTRAL,
                 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f + 0.8f));
 
         if (!level.isClientSide()) {
@@ -92,7 +92,6 @@ public class HammerItem extends PickaxeItem {
         }
 
         user.awardStat(Stats.ITEM_USED.get(this));
-        ItemStack heldCopy = itemStack.copy();
         if (!user.getAbilities().instabuild) {
             itemStack.shrink(1);
         }

@@ -16,7 +16,7 @@ public class ModTags {
         public static final TagKey<Block> INCORRECT_FOR_URU_TOOL = createTag("incorrect_for_uru_tool");
 
         private static TagKey<Block> createTag(String name) {
-            return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
+            return TagKey.create(Registries.BLOCK, new ResourceLocation(MarvelOres.MOD_ID, name));
         }
     }
 
@@ -27,7 +27,7 @@ public class ModTags {
         public static final TagKey<Item> URU_REPAIR = createTag("uru_repair");
 
         private static TagKey<Item> createTag(String name) {
-            return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
+            return TagKey.create(Registries.ITEM, new ResourceLocation(MarvelOres.MOD_ID, name));
         }
     }
 }

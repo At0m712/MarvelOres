@@ -16,10 +16,10 @@ import net.minecraft.world.entity.LivingEntity;
 
 public class IronManArmorModel extends HumanoidModel<LivingEntity> {
     public static final ModelLayerLocation IRON_MAN_ARMOR = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "iron_man_armor"), "main"
+            new ResourceLocation(MarvelOres.MOD_ID, "iron_man_armor"), "main"
     );
 
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    public static final ResourceLocation TEXTURE = new ResourceLocation(
             MarvelOres.MOD_ID, "textures/models/armor/iron_man_armor.png"
     );
 

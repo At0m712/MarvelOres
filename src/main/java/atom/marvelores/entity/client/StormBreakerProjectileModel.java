@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 public class StormBreakerProjectileModel extends EntityModel<Entity> {
-    public static final ModelLayerLocation STORMBREAKER = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "stormbreaker"), "main");
+    public static final ModelLayerLocation STORMBREAKER = new ModelLayerLocation(new ResourceLocation(MarvelOres.MOD_ID, "stormbreaker"), "main");
     private final ModelPart group;
 
     public StormBreakerProjectileModel(ModelPart root) {
@@ -37,7 +37,7 @@ public class StormBreakerProjectileModel extends EntityModel<Entity> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-        this.group.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+        this.group.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

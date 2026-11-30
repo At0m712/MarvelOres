@@ -7,7 +7,6 @@ import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
 
 public class ExplosiveArrowItem extends ArrowItem {
     public ExplosiveArrowItem(Item.Properties properties) {
@@ -15,7 +14,7 @@ public class ExplosiveArrowItem extends ArrowItem {
     }
 
     @Override
-    public AbstractArrow createArrow(Level level, ItemStack itemStack, LivingEntity owner, @Nullable ItemStack firedFromWeapon) {
-        return new ExplosiveArrowEntity(level, owner, itemStack, firedFromWeapon);
+    public AbstractArrow createArrow(Level level, ItemStack itemStack, LivingEntity owner) {
+        return new ExplosiveArrowEntity(level, owner);
     }
 }

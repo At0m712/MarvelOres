@@ -1,33 +1,32 @@
 package atom.marvelores.recipe.custom;
 
 import atom.marvelores.recipe.ModRecipes;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.HolderLookup;
+import com.google.gson.JsonObject;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public record CrusherRecipe(Ingredient inputItem, ItemStack output) implements Recipe<CrusherRecipeInput> {
-    public static final MapCodec<CrusherRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                    Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(CrusherRecipe::inputItem),
-                    ItemStack.CODEC.fieldOf("result").forGetter(CrusherRecipe::output)
-            ).apply(instance, CrusherRecipe::new));
+public class CrusherRecipe implements Recipe<SimpleContainer> {
+    private final ResourceLocation id;
+    private final Ingredient inputItem;
+    private final ItemStack output;
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, CrusherRecipe> STREAM_CODEC =
-            StreamCodec.composite(
-                    Ingredient.CONTENTS_STREAM_CODEC,
-                    CrusherRecipe::inputItem,
-                    ItemStack.STREAM_CODEC,
-                    CrusherRecipe::output,
-                    CrusherRecipe::new);
+    public CrusherRecipe(ResourceLocation id, Ingredient inputItem, ItemStack output) {
+        this.id = id;
+        this.inputItem = inputItem;
+        this.output = output;
+    }
 
     @Override
     public NonNullList<Ingredient> getIngredients() {
@@ -37,15 +36,15 @@ public record CrusherRecipe(Ingredient inputItem, ItemStack output) implements R
     }
 
     @Override
-    public boolean matches(CrusherRecipeInput input, Level level) {
+    public boolean matches(SimpleContainer container, Level level) {
         if (level.isClientSide()) {
             return false;
         }
-        return inputItem.test(input.getItem(0));
+        return inputItem.test(container.getItem(0));
     }
 
     @Override
-    public ItemStack assemble(CrusherRecipeInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(SimpleContainer container, RegistryAccess registryAccess) {
         return output.copy();
     }
 
@@ -55,8 +54,13 @@ public record CrusherRecipe(Ingredient inputItem, ItemStack output) implements R
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return output;
+    public ItemStack getResultItem(RegistryAccess registryAccess) {
+        return output.copy();
+    }
+
+    @Override
+    public ResourceLocation getId() {
+        return id;
     }
 
     @Override
@@ -71,13 +75,23 @@ public record CrusherRecipe(Ingredient inputItem, ItemStack output) implements R
 
     public static class Serializer implements RecipeSerializer<CrusherRecipe> {
         @Override
-        public MapCodec<CrusherRecipe> codec() {
-            return CODEC;
+        public CrusherRecipe fromJson(ResourceLocation recipeId, JsonObject serializedRecipe) {
+            Ingredient input = Ingredient.fromJson(GsonHelper.getAsJsonObject(serializedRecipe, "ingredient"));
+            ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(serializedRecipe, "result"));
+            return new CrusherRecipe(recipeId, input, output);
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, CrusherRecipe> streamCodec() {
-            return STREAM_CODEC;
+        public @Nullable CrusherRecipe fromNetwork(ResourceLocation recipeId, FriendlyByteBuf buffer) {
+            Ingredient input = Ingredient.fromNetwork(buffer);
+            ItemStack output = buffer.readItem();
+            return new CrusherRecipe(recipeId, input, output);
+        }
+
+        @Override
+        public void toNetwork(FriendlyByteBuf buffer, CrusherRecipe recipe) {
+            recipe.inputItem.toNetwork(buffer);
+            buffer.writeItemStack(recipe.output, false);
         }
     }
 }

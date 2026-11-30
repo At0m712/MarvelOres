@@ -9,9 +9,9 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
     private static final ResourceLocation GUI_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "textures/gui/crusher/crusher_gui.png");
+            new ResourceLocation(MarvelOres.MOD_ID, "textures/gui/crusher/crusher_gui.png");
     private static final ResourceLocation ARROW_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "textures/gui/arrow_progress.png");
+            new ResourceLocation(MarvelOres.MOD_ID, "textures/gui/arrow_progress.png");
 
     public CrusherScreen(CrusherMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -34,6 +34,7 @@ public class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
     }

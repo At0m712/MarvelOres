@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 public class MjolnirProjectileModel extends EntityModel<Entity> {
-    public static final ModelLayerLocation MJOLNIR = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "mjolnir"), "main");
+    public static final ModelLayerLocation MJOLNIR = new ModelLayerLocation(new ResourceLocation(MarvelOres.MOD_ID, "mjolnir"), "main");
     private final ModelPart group;
 
     public MjolnirProjectileModel(ModelPart root) {
@@ -73,7 +73,7 @@ public class MjolnirProjectileModel extends EntityModel<Entity> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-        this.group.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+        this.group.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

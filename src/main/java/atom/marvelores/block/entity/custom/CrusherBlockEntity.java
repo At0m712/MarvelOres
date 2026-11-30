@@ -6,9 +6,7 @@ import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.custom.menu.CrusherMenu;
 import atom.marvelores.recipe.ModRecipes;
 import atom.marvelores.recipe.custom.CrusherRecipe;
-import atom.marvelores.recipe.custom.CrusherRecipeInput;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -18,12 +16,12 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -74,19 +72,19 @@ public class CrusherBlockEntity extends BlockEntity implements MenuProvider, Imp
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putInt("crusher.progress", progress);
         tag.putInt("crusher.max_progress", maxProgress);
-        ContainerHelper.saveAllItems(tag, inventory, registries);
+        ContainerHelper.saveAllItems(tag, inventory);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         progress = tag.getInt("crusher.progress");
         maxProgress = tag.contains("crusher.max_progress") ? tag.getInt("crusher.max_progress") : 200;
-        ContainerHelper.loadAllItems(tag, inventory, registries);
+        ContainerHelper.loadAllItems(tag, inventory);
     }
 
     public void drops() {
@@ -120,21 +118,25 @@ public class CrusherBlockEntity extends BlockEntity implements MenuProvider, Imp
     }
 
     private boolean hasRecipe() {
-        Optional<RecipeHolder<CrusherRecipe>> recipe = getCurrentRecipe();
+        Optional<CrusherRecipe> recipe = getCurrentRecipe();
         if (recipe.isEmpty()) {
             return false;
         }
 
-        ItemStack output = recipe.get().value().assemble(new CrusherRecipeInput(inventory.get(INPUT_SLOT)), level.registryAccess());
+        ItemStack output = recipe.get().getResultItem(level.registryAccess());
         boolean isItemOutputRight = canInsertItemIntoOutputSlot(output);
         boolean isAmountRight = canInsertAmountIntoOutputSlot(output.getCount());
 
         return isItemOutputRight && isAmountRight;
     }
 
-    private Optional<RecipeHolder<CrusherRecipe>> getCurrentRecipe() {
+    private Optional<CrusherRecipe> getCurrentRecipe() {
+        SimpleContainer inv = new SimpleContainer(this.inventory.size());
+        for (int i = 0; i < this.inventory.size(); i++) {
+            inv.setItem(i, this.inventory.get(i));
+        }
         return this.level.getRecipeManager()
-                .getRecipeFor(ModRecipes.CRUSHER_TYPE.get(), new CrusherRecipeInput(inventory.get(INPUT_SLOT)), level);
+                .getRecipeFor(ModRecipes.CRUSHER_TYPE.get(), inv, level);
     }
 
     private boolean canInsertAmountIntoOutputSlot(int count) {
@@ -149,8 +151,8 @@ public class CrusherBlockEntity extends BlockEntity implements MenuProvider, Imp
     }
 
     private void craftItem() {
-        Optional<RecipeHolder<CrusherRecipe>> recipe = getCurrentRecipe();
-        ItemStack output = recipe.get().value().assemble(new CrusherRecipeInput(inventory.get(INPUT_SLOT)), level.registryAccess());
+        Optional<CrusherRecipe> recipe = getCurrentRecipe();
+        ItemStack output = recipe.get().getResultItem(level.registryAccess());
 
         inventory.get(INPUT_SLOT).shrink(1);
         inventory.set(OUTPUT_SLOT, output.copyWithCount(inventory.get(OUTPUT_SLOT).getCount() + output.getCount()));
@@ -181,8 +183,8 @@ public class CrusherBlockEntity extends BlockEntity implements MenuProvider, Imp
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

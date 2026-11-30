@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "U": {
+      "item": "marvelores:uru"
+    }
+  },
+  "pattern": [
+    "UUU",
+    "USU",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:uru_hammer"
+  }
+}

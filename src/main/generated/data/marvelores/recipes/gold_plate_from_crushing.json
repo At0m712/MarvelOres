@@ -1,0 +1,10 @@
+{
+  "type": "marvelores:crushing",
+  "ingredient": {
+    "item": "minecraft:gold_ingot"
+  },
+  "result": {
+    "count": 1,
+    "item": "marvelores:gold_plate"
+  }
+}

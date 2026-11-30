@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "marvelores:adamantium_block"
+    },
+    "V": {
+      "item": "marvelores:vibranium_furnace"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AVA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:adamantium_furnace"
+  }
+}

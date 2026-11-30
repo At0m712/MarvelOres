@@ -7,6 +7,7 @@ import atom.marvelores.mixin.AbstractFurnaceBlockEntityAccessor;
 import atom.marvelores.recipe.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.FurnaceMenu;
@@ -23,25 +24,25 @@ public class AdamantiumFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
     @SuppressWarnings("unchecked")
     public AdamantiumFurnaceBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ADAMANTIUM_FURNACE_BE.get(), pos, state, ModRecipes.ADAMANTIUM_SMELTING_TYPE.get());
-        RecipeManager.CachedCheck<SingleRecipeInput, AbstractCookingRecipe> getter = (input, level) -> {
-            Optional<? extends RecipeHolder<? extends AbstractCookingRecipe>> match =
+        RecipeManager.CachedCheck<Container, AbstractCookingRecipe> getter = (input, level) -> {
+            Optional<? extends AbstractCookingRecipe> match =
                     level.getRecipeManager().getRecipeFor(ModRecipes.ADAMANTIUM_SMELTING_TYPE.get(), input, level);
             if (match.isPresent()) {
-                return (Optional<RecipeHolder<AbstractCookingRecipe>>) (Optional<?>) match;
+                return (Optional<AbstractCookingRecipe>) match;
             }
 
             match = level.getRecipeManager().getRecipeFor(ModRecipes.VIBRANIUM_SMELTING_TYPE.get(), input, level);
             if (match.isPresent()) {
-                return (Optional<RecipeHolder<AbstractCookingRecipe>>) (Optional<?>) match;
+                return (Optional<AbstractCookingRecipe>) match;
             }
 
             match = level.getRecipeManager().getRecipeFor(RecipeType.BLASTING, input, level);
             if (match.isPresent()) {
-                return (Optional<RecipeHolder<AbstractCookingRecipe>>) (Optional<?>) match;
+                return (Optional<AbstractCookingRecipe>) match;
             }
 
             match = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level);
-            return (Optional<RecipeHolder<AbstractCookingRecipe>>) (Optional<?>) match;
+            return (Optional<AbstractCookingRecipe>) match;
         };
         ((AbstractFurnaceBlockEntityAccessor) this).marvelores$setQuickCheck(getter);
     }
@@ -57,11 +58,11 @@ public class AdamantiumFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
             @Override
             protected boolean canSmelt(ItemStack stack) {
                 return super.canSmelt(stack)
-                        || stack.is(ModItems.RAW_ADAMANTIUM)
-                        || stack.is(ModBlocks.ADAMANTIUM_ORE.asItem())
-                        || stack.is(ModBlocks.ADAMANTIUM_DEEPSLATE_ORE.asItem())
-                        || stack.is(ModItems.RAW_URU)
-                        || stack.is(ModBlocks.URU_ORE.asItem());
+                        || stack.is(ModItems.RAW_ADAMANTIUM.get())
+                        || stack.is(ModBlocks.ADAMANTIUM_ORE.get().asItem())
+                        || stack.is(ModBlocks.ADAMANTIUM_DEEPSLATE_ORE.get().asItem())
+                        || stack.is(ModItems.RAW_URU.get())
+                        || stack.is(ModBlocks.URU_ORE.get().asItem());
             }
         };
     }

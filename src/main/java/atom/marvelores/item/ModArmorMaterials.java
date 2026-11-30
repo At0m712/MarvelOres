@@ -2,61 +2,81 @@ package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.util.ModTags;
-import net.minecraft.Util;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.EnumMap;
-import java.util.List;
 import java.util.function.Supplier;
 
-public class ModArmorMaterials {
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
-            DeferredRegister.create(Registries.ARMOR_MATERIAL, MarvelOres.MOD_ID);
+public enum ModArmorMaterials implements ArmorMaterial {
+    VIBRANIUM("vibranium", 750, new int[]{3, 9, 7, 4}, 20, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.0F, 0.2F,
+            () -> Ingredient.of(ModTags.Items.VIBRANIUM_REPAIR)),
+    ADAMANTIUM("adamantium", 750, new int[]{3, 9, 7, 4}, 23, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.4F,
+            () -> Ingredient.of(ModTags.Items.ADAMANTIUM_REPAIR)),
+    TITANE("iron_man", 300, new int[]{3, 9, 7, 4}, 18, SoundEvents.ARMOR_EQUIP_NETHERITE, 1.0F, 0.0F,
+            () -> Ingredient.of(ModTags.Items.TITANE_REPAIR));
 
-    public static final Holder<ArmorMaterial> VIBRANIUM_ARMOR_MATERIAL = register("vibranium", "vibranium",
-            Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                map.put(ArmorItem.Type.BOOTS, 4);
-                map.put(ArmorItem.Type.LEGGINGS, 7);
-                map.put(ArmorItem.Type.CHESTPLATE, 9);
-                map.put(ArmorItem.Type.HELMET, 3);
-                map.put(ArmorItem.Type.BODY, 12);
-            }), 20, 2.0F, 0.2F, () -> Ingredient.of(ModTags.Items.VIBRANIUM_REPAIR));
+    private static final int[] BASE_DURABILITY = {11, 16, 15, 13};
+    private final String name;
+    private final int durabilityMultiplier;
+    private final int[] protectionAmounts;
+    private final int enchantmentValue;
+    private final SoundEvent equipSound;
+    private final float toughness;
+    private final float knockbackResistance;
+    private final Supplier<Ingredient> repairIngredient;
 
-    public static final Holder<ArmorMaterial> ADAMANTIUM_ARMOR_MATERIAL = register("adamantium", "adamantium",
-            Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                map.put(ArmorItem.Type.BOOTS, 4);
-                map.put(ArmorItem.Type.LEGGINGS, 7);
-                map.put(ArmorItem.Type.CHESTPLATE, 9);
-                map.put(ArmorItem.Type.HELMET, 3);
-                map.put(ArmorItem.Type.BODY, 12);
-            }), 23, 3.0F, 0.4F, () -> Ingredient.of(ModTags.Items.ADAMANTIUM_REPAIR));
-
-    public static final Holder<ArmorMaterial> TITANE_ARMOR_MATERIAL = register("titane", "iron_man",
-            Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                map.put(ArmorItem.Type.BOOTS, 4);
-                map.put(ArmorItem.Type.LEGGINGS, 7);
-                map.put(ArmorItem.Type.CHESTPLATE, 9);
-                map.put(ArmorItem.Type.HELMET, 3);
-                map.put(ArmorItem.Type.BODY, 12);
-            }), 18, 1.0F, 0.0F, () -> Ingredient.of(ModTags.Items.TITANE_REPAIR));
-
-    private static Holder<ArmorMaterial> register(String name, String textureLayerName, EnumMap<ArmorItem.Type, Integer> typeProtection,
-                                                  int enchantability, float toughness, float knockbackResistance,
-                                                  Supplier<Ingredient> ingredientItem) {
-        List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, textureLayerName)));
-        return ARMOR_MATERIALS.register(name, () ->
-                new ArmorMaterial(typeProtection, enchantability, SoundEvents.ARMOR_EQUIP_NETHERITE, ingredientItem, layers, toughness, knockbackResistance));
+    ModArmorMaterials(String name, int durabilityMultiplier, int[] protectionAmounts, int enchantmentValue,
+                      SoundEvent equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient) {
+        this.name = name;
+        this.durabilityMultiplier = durabilityMultiplier;
+        this.protectionAmounts = protectionAmounts;
+        this.enchantmentValue = enchantmentValue;
+        this.equipSound = equipSound;
+        this.toughness = toughness;
+        this.knockbackResistance = knockbackResistance;
+        this.repairIngredient = repairIngredient;
     }
 
-    public static void register(IEventBus eventBus) {
-        ARMOR_MATERIALS.register(eventBus);
+    @Override
+    public int getDurabilityForType(ArmorItem.Type type) {
+        return BASE_DURABILITY[type.ordinal()] * this.durabilityMultiplier;
+    }
+
+    @Override
+    public int getDefenseForType(ArmorItem.Type type) {
+        return this.protectionAmounts[type.ordinal()];
+    }
+
+    @Override
+    public int getEnchantmentValue() {
+        return this.enchantmentValue;
+    }
+
+    @Override
+    public SoundEvent getEquipSound() {
+        return this.equipSound;
+    }
+
+    @Override
+    public Ingredient getRepairIngredient() {
+        return this.repairIngredient.get();
+    }
+
+    @Override
+    public String getName() {
+        return MarvelOres.MOD_ID + ":" + this.name;
+    }
+
+    @Override
+    public float getToughness() {
+        return this.toughness;
+    }
+
+    @Override
+    public float getKnockbackResistance() {
+        return this.knockbackResistance;
     }
 }

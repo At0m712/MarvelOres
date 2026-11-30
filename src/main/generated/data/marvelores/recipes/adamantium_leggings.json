@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "adamantium",
+  "key": {
+    "V": {
+      "item": "marvelores:adamantium"
+    }
+  },
+  "pattern": [
+    "VVV",
+    "V V",
+    "V V"
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:adamantium_leggings"
+  }
+}

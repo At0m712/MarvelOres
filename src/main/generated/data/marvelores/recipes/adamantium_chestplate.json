@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "adamantium",
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "V": {
+      "item": "marvelores:adamantium"
+    }
+  },
+  "pattern": [
+    "V V",
+    "VNV",
+    "VVV"
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:adamantium_chestplate"
+  }
+}

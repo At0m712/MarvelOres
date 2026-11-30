@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "marvelores:maple_stick"
+    },
+    "P": {
+      "item": "marvelores:maple_planks"
+    }
+  },
+  "pattern": [
+    "#P#",
+    "#P#",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:maple_fence_gate"
+  }
+}

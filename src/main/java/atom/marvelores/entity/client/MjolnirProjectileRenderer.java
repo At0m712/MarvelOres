@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class MjolnirProjectileRenderer extends EntityRenderer<MjolnirProjectileEntity> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "textures/entity/mjolnir/uru_hammer_entity.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(MarvelOres.MOD_ID, "textures/entity/mjolnir/uru_hammer_entity.png");
     private final ItemRenderer itemRenderer;
 
     public MjolnirProjectileRenderer(EntityRendererProvider.Context ctx) {

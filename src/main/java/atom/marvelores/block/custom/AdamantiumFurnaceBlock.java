@@ -2,7 +2,6 @@ package atom.marvelores.block.custom;
 
 import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.block.entity.custom.AdamantiumFurnaceBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,15 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public class AdamantiumFurnaceBlock extends AbstractFurnaceBlock {
-    public static final MapCodec<AdamantiumFurnaceBlock> CODEC = simpleCodec(AdamantiumFurnaceBlock::new);
-
     public AdamantiumFurnaceBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractFurnaceBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

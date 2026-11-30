@@ -1,19 +1,19 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.147'
     id "me.modmuss50.mod-publish-plugin" version "2.0.0"
 }
 
-version = "${project.mod_version}-neoforge"
+version = "${project.mod_version}-forge"
 group = project.maven_group
 
 base {
-    archivesName = 'marvelores-neoforge'
+    archivesName = 'marvelores-forge'
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
@@ -26,26 +26,8 @@ sourceSets {
     }
 }
 
-processResources {
-    var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            neoforge_version       : neoforge_version,
-            version                : project.version
-    ]
-    inputs.properties replaceProperties
-
-    filesMatching('META-INF/neoforge.mods.toml') {
-        expand replaceProperties
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.release = 21
-}
-
-neoForge {
-    version = project.neoforge_version
+legacyForge {
+    version = project.forge_version
 
     runs {
         client {
@@ -63,9 +45,41 @@ neoForge {
     }
 }
 
+mixin {
+    add sourceSets.main, "marvelores.refmap.json"
+    config "marvelores.mixins.json"
+}
+
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+processResources {
+    var replaceProperties = [
+            minecraft_version : minecraft_version,
+            version           : project.version
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching('META-INF/mods.toml') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
 jar {
     def projectName = project.name
     inputs.property "projectName", projectName
+
+    manifest {
+        attributes([
+                "MixinConfigs": "marvelores.mixins.json"
+        ])
+    }
 
     from("LICENSE") {
         rename { "${it}_$projectName" }
@@ -73,11 +87,11 @@ jar {
 }
 
 publishMods {
-    file = jar.archiveFile
+    file = reobfJar.archiveFile
     changelog = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md")).asText.get()
     type = STABLE
-    version = "${project.mod_version}-neoforge"
-    modLoaders.add("neoforge")
+    version = "${project.mod_version}-forge"
+    modLoaders.add("forge")
 
     curseforge {
         displayName = file.map { it.asFile.name }
@@ -86,8 +100,8 @@ publishMods {
         changelogType = "markdown"
 
         minecraftVersionRange {
-            start = "1.21.1"
-            end = "1.21.1"
+            start = "1.20.1"
+            end = "1.20.1"
         }
 
         client = true
@@ -95,13 +109,13 @@ publishMods {
     }
 
     modrinth {
-        displayName = "marvelores ${project.mod_version}-neoforge"
+        displayName = "marvelores ${project.mod_version}-forge"
         projectId = project.modrinth_id
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 
         minecraftVersionRange {
-            start = "1.21.1"
-            end = "1.21.1"
+            start = "1.20.1"
+            end = "1.20.1"
         }
     }
 }

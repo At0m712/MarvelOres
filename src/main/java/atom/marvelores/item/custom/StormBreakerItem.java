@@ -18,8 +18,8 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 
 public class StormBreakerItem extends AxeItem {
-    public StormBreakerItem(Tier material, Item.Properties properties) {
-        super(material, properties);
+    public StormBreakerItem(Tier material, float attackDamageModifier, float attackSpeedModifier, Item.Properties properties) {
+        super(material, attackDamageModifier, attackSpeedModifier, properties);
     }
 
     @Override
@@ -40,7 +40,7 @@ public class StormBreakerItem extends AxeItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
         level.playSound(null, user.getX(), user.getY(), user.getZ(),
-                SoundEvents.MACE_SMASH_AIR, SoundSource.NEUTRAL,
+                SoundEvents.TRIDENT_THROW, SoundSource.NEUTRAL,
                 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f + 0.8f));
 
         if (!level.isClientSide()) {

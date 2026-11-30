@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "vibranium",
+  "key": {
+    "P": {
+      "item": "marvelores:vibranium_powder"
+    },
+    "V": {
+      "item": "marvelores:vibranium"
+    }
+  },
+  "pattern": [
+    "VPV",
+    "V V",
+    "V V"
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:vibranium_leggings"
+  }
+}

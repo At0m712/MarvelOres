@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "marvelores:gold_plate"
+    },
+    "T": {
+      "item": "marvelores:titane"
+    }
+  },
+  "pattern": [
+    "T T",
+    "TGT",
+    "GTG"
+  ],
+  "result": {
+    "count": 1,
+    "item": "marvelores:titane_chestplate"
+  }
+}

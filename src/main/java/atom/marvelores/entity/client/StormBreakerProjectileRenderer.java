@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class StormBreakerProjectileRenderer extends EntityRenderer<StormBreakerProjectileEntity> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "textures/entity/stormbreaker/uru_axe_entity.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(MarvelOres.MOD_ID, "textures/entity/stormbreaker/uru_axe_entity.png");
     private final ItemRenderer itemRenderer;
 
     public StormBreakerProjectileRenderer(EntityRendererProvider.Context ctx) {

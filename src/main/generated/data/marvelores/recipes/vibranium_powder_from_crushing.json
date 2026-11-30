@@ -1,0 +1,10 @@
+{
+  "type": "marvelores:crushing",
+  "ingredient": {
+    "item": "marvelores:vibranium"
+  },
+  "result": {
+    "count": 3,
+    "item": "marvelores:vibranium_powder"
+  }
+}

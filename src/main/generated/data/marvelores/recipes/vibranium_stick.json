@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "vibranium",
+  "key": {
+    "V": {
+      "item": "marvelores:vibranium"
+    }
+  },
+  "pattern": [
+    "   ",
+    " V ",
+    " V "
+  ],
+  "result": {
+    "count": 2,
+    "item": "marvelores:vibranium_stick"
+  }
+}

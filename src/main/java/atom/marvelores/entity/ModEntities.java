@@ -3,23 +3,22 @@ package atom.marvelores.entity;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.entity.custom.MjolnirProjectileEntity;
 import atom.marvelores.entity.custom.StormBreakerProjectileEntity;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.function.Supplier;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 public class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, MarvelOres.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MarvelOres.MOD_ID);
 
-    public static final Supplier<EntityType<MjolnirProjectileEntity>> MJOLNIR = ENTITY_TYPES.register("uru_hammer",
+    public static final RegistryObject<EntityType<MjolnirProjectileEntity>> MJOLNIR = ENTITY_TYPES.register("uru_hammer",
             () -> EntityType.Builder.<MjolnirProjectileEntity>of(MjolnirProjectileEntity::new, MobCategory.MISC)
                     .sized(0.5f, 1.15f).build("uru_hammer"));
 
-    public static final Supplier<EntityType<StormBreakerProjectileEntity>> STORMBREAKER = ENTITY_TYPES.register("uru_axe",
+    public static final RegistryObject<EntityType<StormBreakerProjectileEntity>> STORMBREAKER = ENTITY_TYPES.register("uru_axe",
             () -> EntityType.Builder.<StormBreakerProjectileEntity>of(StormBreakerProjectileEntity::new, MobCategory.MISC)
                     .sized(0.5f, 1.15f).build("uru_axe"));
 
