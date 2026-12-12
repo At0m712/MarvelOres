@@ -16,7 +16,9 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
@@ -61,10 +63,10 @@ public class ModFeatures {
 
         context.register(MAPLE_KEY, new TreeFeature.Builder(
                 BlockStateProvider.of(ModBlocks.MAPLE_LOG),
-                new StraightTrunkPlacer(7, 2, 0),
+                new FancyTrunkPlacer(5, 6, 0),
 
                 BlockStateProvider.of(ModBlocks.MAPLE_LEAVES),
-                new BlobFoliagePlacer(UniformInt.of(3,4), ConstantInt.of(0), 6),
+                new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(4), 5),
 
                 new TwoLayersFeatureSize(1, 0, 2),
                 BlockStateProvider.holderOf(Blocks.DIRT)).build());

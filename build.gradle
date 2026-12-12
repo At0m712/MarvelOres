@@ -103,7 +103,7 @@ publishing {
 			}
 
 			client = true
-			server = false
+			server = true
 			requires("fabric-api")
 		}
 

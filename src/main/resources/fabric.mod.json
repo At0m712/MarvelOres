@@ -8,8 +8,9 @@
 		"atom"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/At0m712/MarvelOres",
+		"sources": "https://github.com/At0m712/MarvelOres",
+		"issues": "https://github.com/At0m712/MarvelOres/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/marvelores/icon.png",

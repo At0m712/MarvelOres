@@ -1,6 +1,8 @@
 package atom.marvelores.datagen;
 
 import atom.marvelores.block.ModBlocks;
+import atom.marvelores.item.ModItems;
+import atom.marvelores.util.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -71,5 +73,12 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(BlockTags.FENCES).add(ModBlocks.getRK(ModBlocks.MAPLE_FENCE));
         tag(BlockTags.FENCE_GATES).add(ModBlocks.getRK(ModBlocks.MAPLE_FENCE_GATE));
+
+        tag(ModTags.Blocks.MAPLE_LOGS)
+                .add(ModBlocks.getRK(ModBlocks.MAPLE_LOG))
+                .add(ModBlocks.getRK(ModBlocks.MAPLE_WOOD));
+
+        tag(BlockTags.LOGS)
+                .addTag(ModTags.Blocks.MAPLE_LOGS);
     }
 }

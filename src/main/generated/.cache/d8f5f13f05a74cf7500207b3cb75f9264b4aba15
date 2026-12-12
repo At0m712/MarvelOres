@@ -1,5 +1,6 @@
 // 26.3	-999999999-01-01T00:00:00	MarvelOres/Tags for minecraft:item
 eb8309a2a5ee31dc35dc7f6364260edb518e0719 data/marvelores/tags/item/adamantium_repair.json
+84ce0eb9003537c1ae3a5e2535f59519b70b5da5 data/marvelores/tags/item/maple_logs.json
 cd9791d70a414d05e35e1db44ac5adb85fbcc268 data/marvelores/tags/item/titane_repair.json
 49ba9f593e5e89077ce0dca415bc4c976a6be3d5 data/marvelores/tags/item/uru_repair.json
 1ebb368d7faf319e55dffd99e6b6f476facd3ab3 data/marvelores/tags/item/vibranium_repair.json
@@ -12,6 +13,7 @@ d30850c1ba2b897ce5a09abfa245f69ce47f90b3 data/minecraft/tags/item/foot_armor.jso
 752e2884882f91c3c973ceea5d1d667c040455d0 data/minecraft/tags/item/hoes.json
 8037a4d695d8d9a24fd50dc942922d7cc709b991 data/minecraft/tags/item/leaves.json
 6540c4bb3271d2fa80422f25a80f697b7cf25266 data/minecraft/tags/item/leg_armor.json
+bbbbf2c4fad7a370e8fad9776032a7c5d35ea953 data/minecraft/tags/item/logs_that_burn.json
 18444f4fa9610a46a1a41c752cb5339243f568a4 data/minecraft/tags/item/pickaxes.json
 68accc4f4b5a8cebc4ab783976c70797882f92b6 data/minecraft/tags/item/planks.json
 85c599c003480972c443db0777f44af9b6440e0f data/minecraft/tags/item/saplings.json

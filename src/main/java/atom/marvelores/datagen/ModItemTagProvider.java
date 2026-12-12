@@ -55,6 +55,13 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         tag((ModTags.Items.URU_REPAIR))
                 .add(ModItems.getRK(ModItems.URU));
 
+        tag(ModTags.Items.MAPLE_LOGS)
+                .add(ModItems.getRK(ModBlocks.MAPLE_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.MAPLE_WOOD.asItem()));
+
+        tag(ItemTags.LOGS_THAT_BURN)
+                .addTag(ModTags.Items.MAPLE_LOGS);
+
         tag(ItemTags.PLANKS)
                 .add(ModItems.getRK(ModBlocks.MAPLE_PLANKS.asItem()));
 

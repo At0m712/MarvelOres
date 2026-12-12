@@ -15,6 +15,8 @@ public class ModTags {
         public static final TagKey<Block> INCORRECT_FOR_TITANE_TOOL = createTag("incorrect_for_titane_tool");
         public static final TagKey<Block> INCORRECT_FOR_URU_TOOL = createTag("incorrect_for_uru_tool");
 
+        public static final TagKey<Block> MAPLE_LOGS = createTag("maple_logs");
+
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, name));
         }
@@ -25,6 +27,8 @@ public class ModTags {
         public static final TagKey<Item> ADAMANTIUM_REPAIR = createTag("adamantium_repair");
         public static final TagKey<Item> TITANE_REPAIR = createTag("titane_repair");
         public static final TagKey<Item> URU_REPAIR = createTag("uru_repair");
+
+        public static final TagKey<Item> MAPLE_LOGS = createTag("maple_logs");
 
 
         private static TagKey<Item> createTag(String name) {
