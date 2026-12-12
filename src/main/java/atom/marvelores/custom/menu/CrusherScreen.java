@@ -1,8 +1,9 @@
 package atom.marvelores.custom.menu;
 import atom.marvelores.MarvelOres;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,13 +18,15 @@ public class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
         super(menu, inventory, title);
     }
 
+
+
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, 0, 0,
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, 0, 0,
                 imageWidth, imageHeight, 256, 256);
 
         renderProgressArrow(graphics, x, y);
@@ -31,7 +34,7 @@ public class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
 
     private void renderProgressArrow(GuiGraphicsExtractor guiGraphics, int x, int y) {
         if(menu.isCrafting()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ARROW_TEXTURE,
+            guiGraphics.blit(GuiPipeline.TEXTURED, ARROW_TEXTURE,
                     x + 73, y + 35,
                     0, 0,
                     menu.getScaledArrowProgress(), 16,

@@ -12,18 +12,21 @@ import atom.marvelores.entity.client.StormBreakerProjectileRenderer;
 import atom.marvelores.item.ModItems;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.core.WritableRegistry;
+
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class MarvelOresClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
-        MenuScreens.register(ModMenuTypes.CRUSHER_MENU, CrusherScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenuTypes.CRUSHER_MENU, CrusherScreen::new);
 
-        EntityRendererRegistry.register(ModEntities.MJOLNIR, MjolnirProjectileRenderer::new);
-        EntityRendererRegistry.register(ModEntities.STORMBREAKER, StormBreakerProjectileRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.MJOLNIR, MjolnirProjectileRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER,ModEntities.STORMBREAKER, StormBreakerProjectileRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(MjolnirProjectileModel.MJOLNIR, MjolnirProjectileModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(StormBreakerProjectileModel.STORMBREAKER, StormBreakerProjectileModel::getTexturedModelData);

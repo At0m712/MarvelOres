@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -29,7 +30,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -48,7 +49,7 @@ public class ModBlocks {
                     properties.strength(3f).requiresCorrectToolForDrops()));
 public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_deepslate_ore",
             properties -> new DropExperienceBlock(UniformInt.of(3, 6),
-                    properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    properties.strength(4f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
     public static final Block ADAMANTIUM_BLOCK = registerBlock("adamantium_block",
             properties -> new Block(properties.strength(4.5f)
@@ -60,7 +61,7 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
                     properties.strength(4f).requiresCorrectToolForDrops()));
     public static final Block ADAMANTIUM_DEEPSLATE_ORE = registerBlock("adamantium_deepslate_ore",
             properties -> new DropExperienceBlock(UniformInt.of(4, 6),
-                    properties.strength(4.5f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    properties.strength(4.5f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
     public static final Block TITANE_BLOCK = registerBlock("titane_block",
             properties -> new Block(properties.strength(4.5f)
@@ -72,7 +73,7 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
 
     public static final Block TITANE_DEEPSLATE_ORE = registerBlock("titane_deepslate_ore",
             properties -> new DropExperienceBlock(UniformInt.of(4, 6),
-                    properties.strength(4.5f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    properties.strength(4.5f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
 
     public static final Block URU_BLOCK = registerBlock("uru_block",
@@ -94,26 +95,26 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
 
     public static final Block MAPLE_LOG = registerBlock("maple_log",
             properties -> new RotatedPillarBlock(properties.strength(2f).instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.WOOD).ignitedByLava()));
+                    .sound(BlockSoundSets.WOOD).ignitedByLava()));
     public static final Block MAPLE_WOOD = registerBlock("maple_wood",
             properties -> new RotatedPillarBlock(properties.strength(2f).instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.WOOD).ignitedByLava()));
+                    .sound(BlockSoundSets.WOOD).ignitedByLava()));
 
 
     public static final Block MAPLE_PLANKS = registerBlock("maple_planks",
             properties -> new Block(properties
                     .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASS)
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()));
     public static final Block MAPLE_LEAVES = registerBlock("maple_leaves",
-            properties -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
-                    properties.mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.AZALEA_LEAVES)
+            properties -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CHERRY_LEAVES, Optional.empty(),
+                    properties.mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(BlockSoundSets.AZALEA_LEAVES)
                             .noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never)
                             .ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(Blocks::never)));
 
     public static final Block MAPLE_SAPLING = registerBlock("maple_sapling",
             properties -> new SaplingBlock(ModTreeGrowers.MAPLE, properties
                     .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak()
-                    .sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)));
+                    .sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
     public static final Block POTTED_MAPLE_SAPLING = registerBlockWithoutBlockItem("potted_maple_sapling",
             properties -> new FlowerPotBlock(MAPLE_SAPLING, properties
                     .instabreak().noOcclusion().pushReaction(PushReaction.POPPED)));
@@ -121,35 +122,35 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
     public static final Block MAPLE_STAIRS = registerBlock("maple_stairs",
             properties -> new StairBlock(ModBlocks.MAPLE_PLANKS.defaultBlockState(),
                     properties.strength(3f).instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
     public static final Block MAPLE_SLAB = registerBlock("maple_slab",
             properties -> new SlabBlock(properties.strength(3f).instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block MAPLE_BUTTON = registerBlock("maple_button",
-            properties -> new ButtonBlock(BlockSetType.OAK, 20,
+            properties -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 20,
                     properties.strength(3f).noCollision()));
     public static final Block MAPLE_PRESSURE_PLATE = registerBlock("maple_pressure_plate",
-            properties -> new PressurePlateBlock(BlockSetType.OAK,
+            properties -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD,
                     properties.mapColor(MapColor.COLOR_BLUE).forceSolidOn().instrument(NoteBlockInstrument.BASS)
                             .noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)));
 
     public static final Block MAPLE_FENCE = registerBlock("maple_fence",
             properties -> new FenceBlock(properties.strength(3f).instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
     public static final Block MAPLE_FENCE_GATE = registerBlock("maple_fence_gate",
             properties -> new FenceGateBlock(WoodType.OAK,
                     properties.strength(3f).instrument(NoteBlockInstrument.BASS)
-                            .sound(SoundType.WOOD)));
+                            .sound(BlockSoundSets.WOOD)));
     public static final Block MAPLE_WALL = registerBlock("maple_wall",
             properties -> new WallBlock(properties.strength(3f).instrument(NoteBlockInstrument.BASS)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block MAPLE_DOOR = registerBlock("maple_door",
-            properties -> new DoorBlock(BlockSetType.OAK, properties.strength(3f)
+            properties -> new DoorBlock(BlockSetType.DEFAULT_WOOD, properties.strength(3f)
                     .noOcclusion()));
     public static final Block MAPLE_TRAPDOOR = registerBlock("maple_trapdoor",
-            properties -> new TrapDoorBlock(BlockSetType.OAK, properties.strength(3f)
+            properties -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, properties.strength(3f)
                     .noOcclusion()));
 
     public static ResourceKey<Block> getRK(Block block) {

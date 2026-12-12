@@ -195,7 +195,7 @@ public class CrusherBlockEntity extends BlockEntity implements ExtendedMenuProvi
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
+
     public CompoundTag getUpdateTag(HolderLookup.Provider pRegistries) {
         return saveWithoutMetadata(pRegistries);
     }
