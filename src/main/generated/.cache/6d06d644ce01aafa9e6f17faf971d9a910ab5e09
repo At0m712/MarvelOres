@@ -1,5 +1,6 @@
 // 26.3	-999999999-01-01T00:00:00	MarvelOres/Tags for minecraft:block
 84ce0eb9003537c1ae3a5e2535f59519b70b5da5 data/marvelores/tags/block/maple_logs.json
+a12d3810197125926006cf1a118408d3665dbebd data/minecraft/tags/block/crops.json
 2fe1037117d645ce85388fa022ff85db50d391a5 data/minecraft/tags/block/fence_gates.json
 eef1517fb8fd870838c3b93671876dc4d3b05d33 data/minecraft/tags/block/fences.json
 bbbbf2c4fad7a370e8fad9776032a7c5d35ea953 data/minecraft/tags/block/logs.json

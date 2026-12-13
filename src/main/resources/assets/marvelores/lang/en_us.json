@@ -122,5 +122,9 @@
   "block.marvelores.uru_ore": "Uru Ore",
   "block.marvelores.uru_deepslate_ore": "Deepslate Uru Ore",
 
-  "item.marvelores.gold_plate": "Gold Plate"
+  "item.marvelores.gold_plate": "Gold Plate",
+
+  "item.marvelores.heartshapedsoup": "Heart-Shaped Soup",
+  "item.marvelores.heartshaped_seeds": "Heart-Shaped Seeds",
+  "item.marvelores.heartshaped_plant": "Heart-Shaped Plant"
 }

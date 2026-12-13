@@ -3,6 +3,7 @@ package atom.marvelores.block;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.custom.AdamantiumFurnaceBlock;
 import atom.marvelores.block.custom.CrusherBlock;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
 import atom.marvelores.block.custom.VibraniumFurnaceBlock;
 import atom.marvelores.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.Registry;
@@ -151,6 +152,10 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
     public static final Block MAPLE_TRAPDOOR = registerBlock("maple_trapdoor",
             properties -> new TrapDoorBlock(BlockSetType.OAK, properties.strength(3f)
                     .noOcclusion()));
+
+    public static final Block HEARTSHAPED_CROP = registerBlockWithoutBlockItem("heartshaped_crop",
+            properties -> new HeartshapedCropBlock(properties.noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+                    .pushReaction(PushReaction.POPPED)));
 
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();

@@ -1,9 +1,11 @@
 package atom.marvelores.datagen;
 
+import atom.marvelores.block.custom.HeartshapedCropBlock;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import atom.marvelores.block.ModBlocks;
 import atom.marvelores.item.ModItems;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -12,6 +14,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 
@@ -66,6 +69,10 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         add(ModBlocks.MAPLE_LEAVES, block -> createLeavesDrops(block, ModBlocks.MAPLE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(ModBlocks.MAPLE_SAPLING);
+
+        this.add(ModBlocks.HEARTSHAPED_CROP, this.createCropDrops(ModBlocks.HEARTSHAPED_CROP, ModItems.HEARTSHAPED_PLANT, ModItems.HEARTSHAPED_SEEDS,
+                MatchBlock.blockMatches(blocks, ModBlocks.HEARTSHAPED_CROP,
+                        StatePropertiesPredicate.Builder.properties().hasProperty(HeartshapedCropBlock.AGE, HeartshapedCropBlock.MAX_AGE))));
     }
 
     public LootTable.Builder createMultipleOreDrops(final Block block, Item item, int minDrops, int maxDrops) {

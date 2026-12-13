@@ -80,5 +80,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(BlockTags.LOGS)
                 .addTag(ModTags.Blocks.MAPLE_LOGS);
+
+        tag(BlockTags.CROPS)
+                .add(ModBlocks.getRK(ModBlocks.HEARTSHAPED_CROP));
     }
 }

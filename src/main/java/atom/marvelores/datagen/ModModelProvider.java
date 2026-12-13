@@ -1,5 +1,6 @@
 package atom.marvelores.datagen;
 
+import atom.marvelores.block.custom.HeartshapedCropBlock;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import atom.marvelores.MarvelOres;
@@ -64,6 +65,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialBlock(ModBlocks.MAPLE_LEAVES, TexturedModel.LEAVES);
         blockModelGenerators.createPlantWithDefaultItem(ModBlocks.MAPLE_SAPLING, ModBlocks.POTTED_MAPLE_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 
+        blockModelGenerators.createCropBlock(ModBlocks.HEARTSHAPED_CROP, HeartshapedCropBlock.AGE, 0, 1, 2, 3);
     }
 
     @Override
@@ -125,6 +127,10 @@ public class ModModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateTrimmableArmorSet(ModItems.TITANE_HELMET, ModItems.TITANE_CHESTPLATE, ModItems.TITANE_LEGGINGS,
                 ModItems.TITANE_BOOTS, false, Map.of());
+
+        itemModelGenerators.generateFlatItem(ModItems.HEARTSHAPEDSOUP, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.HEARTSHAPED_PLANT, ModelTemplates.FLAT_ITEM);
 
         /*itemModelGenerators.generateFlatItemArmor(ModItems.URU_HELMET, ModArmorMaterials.URU_KEY, ItemModelGenerator.HELMET_TRIM_ID_PREFIX, false);
         itemModelGenerators.generateFlatItemArmor(ModItems.URU_CHESTPLATE, ModArmorMaterials.URU_KEY, ItemModelGenerator.CHESTPLATE_TRIM_ID_PREFIX, false);
