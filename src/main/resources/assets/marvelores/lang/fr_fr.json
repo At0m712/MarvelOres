@@ -122,5 +122,9 @@
   "block.marvelores.uru_ore": "Minerai d'Uru",
   "block.marvelores.uru_deepslate_ore": "Minerai d'Uru des Abîmes",
 
-  "item.marvelores.gold_plate": "Plaque d'Or"
+  "item.marvelores.gold_plate": "Plaque d'Or",
+
+  "item.marvelores.heartshapedsoup": "Soupe d'herbe en forme de coeur",
+  "item.marvelores.heartshaped_seeds": "Graine d'herbe en forme de coeur",
+  "item.marvelores.heartshaped_plant": "Herbe en forme de coeur"
 }

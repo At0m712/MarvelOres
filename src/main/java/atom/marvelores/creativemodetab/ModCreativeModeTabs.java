@@ -93,6 +93,12 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.GOLD_PLATE);
 
+                        output.accept(ModItems.HEARTSHAPEDSOUP);
+                        output.accept(ModItems.HEARTSHAPED_PLANT);
+                        output.accept(ModItems.HEARTSHAPED_SEEDS);
+
+
+
                     }).build());
 
     public static final CreativeModeTab VIBRANIUM_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,

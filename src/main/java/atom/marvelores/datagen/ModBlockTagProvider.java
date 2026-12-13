@@ -81,9 +81,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         tag(BlockTags.LOGS)
                 .addTag(ModTags.Blocks.MAPLE_LOGS);
 
-        tag(ModTags.Blocks.INCORRECT_FOR_VIBRANIUM_TOOL);
-        tag(ModTags.Blocks.INCORRECT_FOR_TITANE_TOOL);
-        tag(ModTags.Blocks.INCORRECT_FOR_ADAMANTIUM_TOOL);
-        tag(ModTags.Blocks.INCORRECT_FOR_URU_TOOL);
+        tag(BlockTags.CROPS)
+                .add(ModBlocks.getRK(ModBlocks.HEARTSHAPED_CROP));
     }
 }

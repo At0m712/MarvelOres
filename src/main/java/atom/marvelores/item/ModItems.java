@@ -1,7 +1,8 @@
 package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
-
+import atom.marvelores.block.ModBlocks;
+import atom.marvelores.food.ModFoods;
 import atom.marvelores.item.custom.*;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -169,6 +170,14 @@ public class ModItems {
 
     public static final Item EXPLOSIVE_ARROW = registerItem("explosive_arrow",
             properties -> new ExplosiveArrowItem(properties.stacksTo(64)));
+
+    public static final Item HEARTSHAPEDSOUP = registerItem("heartshapedsoup", properties -> new Item(properties
+            .food(ModFoods.HEARTSHAPEDSOUP, ModFoods.HEARTSHAPEDSOUP_CONSUMABLE).stacksTo(8)));
+
+    public static final Item HEARTSHAPED_PLANT = registerItem("heartshaped_plant", Item::new);
+
+    public static final Item HEARTSHAPED_SEEDS = registerItem("heartshaped_seeds",
+            properties -> new BlockItem(ModBlocks.HEARTSHAPED_CROP, properties.useItemDescriptionPrefix()));
 
     public static ResourceKey<Item> getRK(Item item) {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();
