@@ -1,10 +1,7 @@
 package atom.marvelores.block;
 
 import atom.marvelores.MarvelOres;
-import atom.marvelores.block.custom.AdamantiumFurnaceBlock;
-import atom.marvelores.block.custom.CrusherBlock;
-import atom.marvelores.block.custom.HeartshapedCropBlock;
-import atom.marvelores.block.custom.VibraniumFurnaceBlock;
+import atom.marvelores.block.custom.*;
 import atom.marvelores.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -156,6 +153,9 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
     public static final Block HEARTSHAPED_CROP = registerBlockWithoutBlockItem("heartshaped_crop",
             properties -> new HeartshapedCropBlock(properties.noCollision().randomTicks().instabreak().sound(SoundType.CROP)
                     .pushReaction(PushReaction.POPPED)));
+
+    public static final Block TITAN_PORTAL = registerBlock("titan_portal",
+            properties -> new TitanPortalBlock(properties.strength(3f)));
 
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();

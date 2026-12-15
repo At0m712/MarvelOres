@@ -144,6 +144,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.URU_BLOCK);
                         output.accept(ModBlocks.URU_ORE);
 
+                        output.accept(ModBlocks.TITAN_PORTAL);
+
                     }).build());
 
 
