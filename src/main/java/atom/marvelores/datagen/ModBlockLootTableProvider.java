@@ -64,6 +64,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.MAPLE_FENCE);
         dropSelf(ModBlocks.MAPLE_FENCE_GATE);
 
+        dropSelf(ModBlocks.TITAN_PORTAL);
+
         add(ModBlocks.MAPLE_DOOR, this::createDoorTable);
         dropSelf(ModBlocks.MAPLE_TRAPDOOR);
 
