@@ -97,6 +97,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.HEARTSHAPED_PLANT);
                         output.accept(ModItems.HEARTSHAPED_SEEDS);
 
+                        output.accept(ModItems.THANOS_SPAWN_EGG);
+
 
 
                     }).build());

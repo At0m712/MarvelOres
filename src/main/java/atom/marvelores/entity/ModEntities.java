@@ -3,6 +3,7 @@ package atom.marvelores.entity;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.entity.custom.MjolnirProjectileEntity;
 import atom.marvelores.entity.custom.StormBreakerProjectileEntity;
+import atom.marvelores.entity.custom.ThanosEntity;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,9 @@ public class ModEntities {
     private static final ResourceKey<EntityType<?>> STORMBREAKER_KEY = ResourceKey.create(Registries.ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "uru_axe"));
 
+    public static final ResourceKey<EntityType<?>> THANOS_KEY = ResourceKey.create(Registries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "thanos"));
+
     public static final EntityType<MjolnirProjectileEntity> MJOLNIR = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "uru_hammer"),
             EntityType.Builder.<MjolnirProjectileEntity>of(MjolnirProjectileEntity::new, MobCategory.MISC)
@@ -27,6 +31,11 @@ public class ModEntities {
             Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "uru_axe"),
             EntityType.Builder.<StormBreakerProjectileEntity>of(StormBreakerProjectileEntity::new, MobCategory.MISC)
                     .sized(0.5f, 1.15f).build(STORMBREAKER_KEY));
+
+    public static final EntityType<ThanosEntity> THANOS = Registry.register(BuiltInRegistries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "thanos"),
+            EntityType.Builder.of(ThanosEntity::new, MobCategory.CREATURE).sized(0.75f, 0.5f).build(THANOS_KEY));
+
 
     public static void registerModEntities() {
         MarvelOres.LOGGER.info("Registering Mod Entities for " + MarvelOres.MOD_ID);
