@@ -12,7 +12,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
 
-
 public class ThanosModel extends EntityModel<ThanosRenderState> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
@@ -72,41 +71,41 @@ public class ThanosModel extends EntityModel<ThanosRenderState> {
                 PartPose.offset(0.0F, -4.0F, 0.0F)
         );
 
-        PartDefinition right_arm = torso.addOrReplaceChild("right_arm",
+        PartDefinition left_arm = torso.addOrReplaceChild("left_arm",
                 CubeListBuilder.create()
-                        .texOffs(0, 66).addBox(-4.0F, -2.75F, -5.5F, 7.0F, 6.0F, 11.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 66).addBox(-3.0F, -2.75F, -5.5F, 7.0F, 6.0F, 11.0F, new CubeDeformation(0.0F))
                         .texOffs(41, 66).addBox(-3.0F, 0.0F, -3.5F, 6.0F, 10.0F, 7.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(-12.5F, -12.0F, 0.0F)
+                PartPose.offset(12.5F, -12.0F, 0.0F)
         );
 
-        right_arm.addOrReplaceChild("right_forearm",
+        left_arm.addOrReplaceChild("left_forearm",
                 CubeListBuilder.create()
                         .texOffs(68, 66).addBox(-3.0F, 0.0F, -3.5F, 6.0F, 9.0F, 7.0F, new CubeDeformation(0.0F))
                         .texOffs(95, 66).addBox(-3.5F, 2.0F, -4.0F, 7.0F, 6.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 10.0F, 0.0F)
         );
 
-        PartDefinition left_arm = torso.addOrReplaceChild("left_arm",
+        PartDefinition right_arm = torso.addOrReplaceChild("right_arm",
                 CubeListBuilder.create()
-                        .texOffs(0, 66).mirror().addBox(-3.0F, -2.75F, -5.5F, 7.0F, 6.0F, 11.0F, new CubeDeformation(0.0F)).mirror(false)
+                        .texOffs(0, 66).mirror().addBox(-4.0F, -2.75F, -5.5F, 7.0F, 6.0F, 11.0F, new CubeDeformation(0.0F)).mirror(false)
                         .texOffs(33, 84).addBox(-3.0F, 0.0F, -3.5F, 6.0F, 10.0F, 7.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(12.5F, -12.0F, 0.0F)
+                PartPose.offset(-12.5F, -12.0F, 0.0F)
         );
 
-        PartDefinition left_forearm = left_arm.addOrReplaceChild("left_forearm",
+        PartDefinition right_forearm = right_arm.addOrReplaceChild("right_forearm",
                 CubeListBuilder.create()
                         .texOffs(60, 84).addBox(-3.0F, 0.0F, -3.5F, 6.0F, 9.0F, 7.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 10.0F, 0.0F)
         );
 
-        left_forearm.addOrReplaceChild("gauntlet",
+        right_forearm.addOrReplaceChild("gauntlet",
                 CubeListBuilder.create()
                         .texOffs(87, 84).addBox(-3.5F, -4.5F, -4.0F, 7.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
-                        .texOffs(118, 84).addBox(3.0F, 0.5F, -3.2F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
-                        .texOffs(118, 86).addBox(3.0F, 0.5F, -1.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
-                        .texOffs(118, 88).addBox(3.0F, 0.5F, 0.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
-                        .texOffs(118, 90).addBox(3.0F, 0.5F, 2.2F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
-                        .texOffs(118, 92).addBox(3.0F, -2.0F, -0.75F, 1.0F, 1.5F, 1.5F, new CubeDeformation(0.0F))
+                        .texOffs(118, 84).addBox(-4.0F, 0.5F, -3.2F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                        .texOffs(118, 86).addBox(-4.0F, 0.5F, -1.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                        .texOffs(118, 88).addBox(-4.0F, 0.5F, 0.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                        .texOffs(118, 90).addBox(-4.0F, 0.5F, 2.2F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                        .texOffs(118, 92).addBox(-4.0F, -2.0F, -0.75F, 1.0F, 1.5F, 1.5F, new CubeDeformation(0.0F))
                         .texOffs(118, 95).addBox(-0.5F, -0.5F, -4.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 7.0F, 0.0F)
         );
@@ -120,26 +119,31 @@ public class ThanosModel extends EntityModel<ThanosRenderState> {
         head.addOrReplaceChild("helmet",
                 CubeListBuilder.create()
                         .texOffs(62, 21).addBox(-5.5F, -6.0F, -5.5F, 11.0F, 5.0F, 11.0F, new CubeDeformation(0.0F))
-                        .texOffs(62, 38).addBox(-5.8F, -1.0F, -4.5F, 1.0F, 6.0F, 9.0F, new CubeDeformation(0.0F))
-                        .texOffs(85, 38).addBox(4.8F, -1.0F, -4.5F, 1.0F, 6.0F, 9.0F, new CubeDeformation(0.0F))
+                        .texOffs(62, 38).addBox(4.8F, -1.0F, -4.5F, 1.0F, 6.0F, 9.0F, new CubeDeformation(0.0F))
+                        .texOffs(85, 38).addBox(-5.8F, -1.0F, -4.5F, 1.0F, 6.0F, 9.0F, new CubeDeformation(0.0F))
                         .texOffs(101, 22).addBox(-5.5F, -1.0F, 3.5F, 11.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, -5.0F, 0.0F)
         );
 
-        thanos.addOrReplaceChild("right_leg",
+        thanos.addOrReplaceChild("left_leg",
                 CubeListBuilder.create()
                         .texOffs(0, 102).addBox(-3.5F, 0.0F, -3.5F, 7.0F, 16.0F, 7.0F, new CubeDeformation(0.0F))
                         .texOffs(29, 102).addBox(-4.0F, 1.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
                         .texOffs(29, 102).addBox(-4.0F, 10.0F, -4.0F, 8.0F, 6.25F, 8.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(-4.5F, -16.0F, 0.0F)
+                PartPose.offset(4.5F, -16.0F, 0.0F)
         );
 
-        thanos.addOrReplaceChild("left_leg",
+        thanos.addOrReplaceChild("right_leg",
                 CubeListBuilder.create()
                         .texOffs(62, 102).addBox(-3.5F, 0.0F, -3.5F, 7.0F, 16.0F, 7.0F, new CubeDeformation(0.0F))
                         .texOffs(91, 102).addBox(-4.0F, 1.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
                         .texOffs(29, 102).addBox(-4.0F, 10.0F, -4.0F, 8.0F, 6.25F, 8.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(4.5F, -16.0F, 0.0F)
+                PartPose.offset(-4.5F, -16.0F, 0.0F)
+        );
+
+        thanos.addOrReplaceChild("bone",
+                CubeListBuilder.create(),
+                PartPose.offset(0.0F, 0.0F, 0.0F)
         );
 
         return LayerDefinition.create(meshdefinition, 128, 128);

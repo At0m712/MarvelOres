@@ -34,7 +34,7 @@ public class ModEntities {
 
     public static final EntityType<ThanosEntity> THANOS = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "thanos"),
-            EntityType.Builder.of(ThanosEntity::new, MobCategory.CREATURE).sized(0.75f, 0.5f).build(THANOS_KEY));
+            EntityType.Builder.of(ThanosEntity::new, MobCategory.CREATURE).sized(1.75f, 2.8f).build(THANOS_KEY));
 
 
     public static void registerModEntities() {
