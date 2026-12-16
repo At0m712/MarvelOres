@@ -7,12 +7,14 @@ import atom.marvelores.custom.ModMenuTypes;
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.entity.custom.ThanosEntity;
 import atom.marvelores.item.ModItems;
+import atom.marvelores.loot.ModLootTableModifiers;
 import atom.marvelores.recipe.ModRecipes;
 import atom.marvelores.util.HammerUsageEvent;
 import atom.marvelores.worldgen.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,6 +40,8 @@ public class MarvelOres implements ModInitializer {
 		ModEntities.registerModEntities();
 
 		PlayerBlockBreakEvents.BEFORE.register(new HammerUsageEvent());
+
+		LootTableEvents.MODIFY.register(ModLootTableModifiers::modifyLootTables);
 
 		FabricDefaultAttributeRegistry.register(ModEntities.THANOS, ThanosEntity.createAttributes());
 	}
