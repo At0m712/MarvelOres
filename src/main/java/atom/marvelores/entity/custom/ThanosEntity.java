@@ -72,7 +72,6 @@ public class ThanosEntity extends Monster {
     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
         level.broadcastEntityEvent(this, (byte)4);
         this.playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 10.0F, this.getVoicePitch());
-        SonicBoom.setCooldown(this, 40);
         return super.doHurtTarget(level, target);
     }
 
