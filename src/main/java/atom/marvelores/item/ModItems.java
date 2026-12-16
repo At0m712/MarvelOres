@@ -2,6 +2,7 @@ package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
+import atom.marvelores.entity.ModEntities;
 import atom.marvelores.food.ModFoods;
 import atom.marvelores.item.custom.*;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -179,6 +180,10 @@ public class ModItems {
     public static final Item HEARTSHAPED_SEEDS = registerItem("heartshaped_seeds",
             properties -> new BlockItem(ModBlocks.HEARTSHAPED_CROP, properties.useItemDescriptionPrefix()));
 
+
+    public static final Item THANOS_SPAWN_EGG = registerItem("thanos_spawn_egg",
+            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.THANOS)));
+    
     public static ResourceKey<Item> getRK(Item item) {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();
     }
