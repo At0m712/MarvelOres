@@ -126,5 +126,8 @@
 
   "item.marvelores.heartshapedsoup": "Soupe d'herbe en forme de coeur",
   "item.marvelores.heartshaped_seeds": "Graine d'herbe en forme de coeur",
-  "item.marvelores.heartshaped_plant": "Herbe en forme de coeur"
+  "item.marvelores.heartshaped_plant": "Herbe en forme de coeur",
+
+  "block.marvelores.titan_portal": "Portail vers Titan",
+  "item.marvelores.thanos_spawn_egg": "Oeuf d'apparition de Thanos"
 }

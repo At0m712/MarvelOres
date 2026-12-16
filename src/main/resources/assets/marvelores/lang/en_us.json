@@ -126,5 +126,8 @@
 
   "item.marvelores.heartshapedsoup": "Heart-Shaped Soup",
   "item.marvelores.heartshaped_seeds": "Heart-Shaped Seeds",
-  "item.marvelores.heartshaped_plant": "Heart-Shaped Plant"
+  "item.marvelores.heartshaped_plant": "Heart-Shaped Plant",
+
+  "block.marvelores.titan_portal": "Portal to Titan",
+  "item.marvelores.thanos_spawn_egg": "Thanos Spawn Egg"
 }
