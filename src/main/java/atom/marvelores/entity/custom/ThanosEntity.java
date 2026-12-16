@@ -24,8 +24,11 @@ public class ThanosEntity extends Monster {
     public final AnimationState throwHelmetAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
+    private boolean hasThrowHelmet = false;
+
     public ThanosEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 1000;
     }
 
     @Override
@@ -70,6 +73,12 @@ public class ThanosEntity extends Monster {
         if(this.level().isClientSide()) {
             this.setupAnimationStates();
         }
+        if(!this.level().isClientSide()){
+            if (this.isPowered() && !this.hasThrowHelmet){
+
+                this.hasThrowHelmet = true;
+                this.level().broadcastEntityEvent(this, (byte)61);
+        }}
     }
 
     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
@@ -78,12 +87,16 @@ public class ThanosEntity extends Monster {
         return super.doHurtTarget(level, target);
     }
 
+
     public void handleEntityEvent(final @EntityEvent.Value byte id) {
         if (id == 4) {
             this.attack2AnimationState.start(this.tickCount);
         } else if (id == 62) {
             this.attack1AnimationState.start(this.tickCount);
-        } else {
+         }else if (id == 61) {
+            this.throwHelmetAnimationState.start(this.tickCount);
+        }
+        else {
             super.handleEntityEvent(id);
         }
     }
@@ -95,11 +108,17 @@ public class ThanosEntity extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.3D)
                 .add(Attributes.ATTACK_DAMAGE, 8d)
                 .add(Attributes.ATTACK_KNOCKBACK, 3d)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 5d)
                 .add(Attributes.FOLLOW_RANGE, 24D);
     }
 
     private final ServerBossEvent bossEvent =
             new ServerBossEvent(this.uuid, Component.literal("Thanos"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_12);
+
+
+    public boolean isPowered() {
+        return this.getHealth() <= this.getMaxHealth() / 2.0F;
+    }
 
     /* BOSS BAR */
     @Override

@@ -67,6 +67,7 @@ b5cc31318186173442193db646756655c3c8fee8 assets/marvelores/items/raw_titane.json
 9a938cb88b39f62e56df71a65fcb7d63eaf7c77f assets/marvelores/items/raw_uru.json
 308afbc3068c3c9146f4d87827b01520b9b5ff7a assets/marvelores/items/raw_vibranium.json
 ebe4cd52bf8e3f7cc8bc9a01949bc2e0d701d089 assets/marvelores/items/raw_vibranium_block.json
+c69e05070960bda8e248dcdcf3111157ccbedc10 assets/marvelores/items/thanos_spawn_egg.json
 6609e89b058727f7702d77517c951413ce0f9287 assets/marvelores/items/titan_portal.json
 d97a7e5f0abb518f5173a4d42206562f75751a21 assets/marvelores/items/titane.json
 b50801f26c21ea8bf9e518faf14efffe78b6a84f assets/marvelores/items/titane_axe.json
@@ -229,6 +230,7 @@ f35055f3e6c4b6d408ce0e80b195575432820319 assets/marvelores/models/item/raw_adama
 468824282707a63518de1ef8f84d95a8a4c53514 assets/marvelores/models/item/raw_titane.json
 3d7b3ac84e1385f938a99c68a79faed049765ee8 assets/marvelores/models/item/raw_uru.json
 9dc8a94e648ab64310c335b4043215328892a7dc assets/marvelores/models/item/raw_vibranium.json
+866d5bcba4b08a39372247d221895e24a8145d30 assets/marvelores/models/item/thanos_spawn_egg.json
 05c8689f9afb2f802080d1cb7b0fce4eb5207877 assets/marvelores/models/item/titane.json
 6de9b8c146d8823db4c508ce24c867d2dfe2ce4e assets/marvelores/models/item/titane_axe.json
 a5c013763b9dc526c116de179d0baa7f5a62f11d assets/marvelores/models/item/titane_boots.json
