@@ -99,6 +99,8 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.THANOS_SPAWN_EGG);
 
+                        output.accept(ModItems.THANOS_GAUNTLET);
+
 
 
                     }).build());

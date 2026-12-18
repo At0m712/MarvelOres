@@ -161,5 +161,7 @@ public class ThanosModel extends EntityModel<ThanosRenderState> {
         this.attack1Animation.apply(state.attack1AnimationState, state.ageInTicks);
         this.attack2Animation.apply(state.attack2AnimationState, state.ageInTicks);
         this.throwHelmetAnimation.apply(state.throwHelmetAnimationState, state.ageInTicks);
+
+        helmet.visible = state.hasHelmet;
     }
 }

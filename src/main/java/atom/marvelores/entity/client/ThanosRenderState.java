@@ -9,5 +9,5 @@ public class ThanosRenderState extends LivingEntityRenderState {
     public final AnimationState attack2AnimationState = new AnimationState();
     public final AnimationState throwHelmetAnimationState = new AnimationState();
 
-
+    public boolean hasHelmet = true;
 }
