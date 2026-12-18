@@ -183,7 +183,10 @@ public class ModItems {
 
     public static final Item THANOS_SPAWN_EGG = registerItem("thanos_spawn_egg",
             properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.THANOS)));
-    
+
+    public static final Item THANOS_GAUNTLET = registerItem("thanos_gauntlet",
+            properties -> new ThanosGauntletItem(ModToolMaterials.URU, 7, -1.4f, properties));
+
     public static ResourceKey<Item> getRK(Item item) {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();
     }

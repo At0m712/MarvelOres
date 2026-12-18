@@ -1,6 +1,9 @@
 package atom.marvelores.entity.custom;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,11 +27,32 @@ public class ThanosEntity extends Monster {
     public final AnimationState throwHelmetAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
-    private boolean hasThrowHelmet = false;
+
 
     public ThanosEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = 1000;
+    }
+    private static final EntityDataAccessor<Boolean> HAS_HELMET =
+            SynchedEntityData.defineId(ThanosEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private boolean isPlayingThrowHelmet = false;
+    private int throwHelmetTicks = 0;
+    private boolean hasThrowHelmet = false;
+
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(HAS_HELMET, true);
+    }
+
+    public boolean hasHelmet() {
+        return this.entityData.get(HAS_HELMET);
+    }
+
+    public void setHasHelmet(boolean hasHelmet) {
+        this.entityData.set(HAS_HELMET, hasHelmet);
     }
 
     @Override
@@ -75,10 +99,19 @@ public class ThanosEntity extends Monster {
         }
         if(!this.level().isClientSide()){
             if (this.isPowered() && !this.hasThrowHelmet){
-
                 this.hasThrowHelmet = true;
+                this.isPlayingThrowHelmet = true;
+                this.throwHelmetTicks = 0;
                 this.level().broadcastEntityEvent(this, (byte)61);
-        }}
+        }
+            if (this.isPlayingThrowHelmet) {
+                this.throwHelmetTicks++;
+                if (this.throwHelmetTicks == 20) {
+                    this.setHasHelmet(false);
+                    this.isPlayingThrowHelmet = false;
+                }
+            }
+        }
     }
 
     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
