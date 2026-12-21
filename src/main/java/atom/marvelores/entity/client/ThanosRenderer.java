@@ -30,5 +30,7 @@ public class ThanosRenderer extends MobRenderer<ThanosEntity, ThanosRenderState,
         state.attack1AnimationState.copyFrom(entity.attack1AnimationState);
         state.attack2AnimationState.copyFrom(entity.attack2AnimationState);
         state.throwHelmetAnimationState.copyFrom(entity.throwHelmetAnimationState);
+
+        state.hasHelmet = entity.hasHelmet();
     }
 }
