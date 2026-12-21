@@ -141,12 +141,12 @@ public class ThanosEntity extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.3D)
                 .add(Attributes.ATTACK_DAMAGE, 8d)
                 .add(Attributes.ATTACK_KNOCKBACK, 3d)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 5d)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1d)
                 .add(Attributes.FOLLOW_RANGE, 24D);
     }
 
     private final ServerBossEvent bossEvent =
-            new ServerBossEvent(this.uuid, Component.literal("Thanos"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_12);
+            new ServerBossEvent(this.uuid, Component.literal("Thanos"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_12);
 
 
     public boolean isPowered() {

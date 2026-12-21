@@ -1,9 +1,12 @@
 package atom.marvelores.block.custom;
 
+import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
 import atom.marvelores.worldgen.dimension.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,18 +15,16 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Portal;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.EndPlatformFeature;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Properties;
 import java.util.Set;
 
 public class TitanPortalBlock  extends Block implements Portal {
@@ -78,8 +79,30 @@ public class TitanPortalBlock  extends Block implements Portal {
 
                 targetLevel.setBlockAndUpdate(portalPos, Blocks.OBSIDIAN.defaultBlockState());
                 targetLevel.setBlockAndUpdate(portalPos.above(), ModBlocks.TITAN_PORTAL.defaultBlockState());
-            }
 
+                Identifier arenaId = Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "arene_titan");
+                targetLevel.getStructureTemplateManager().get(arenaId).ifPresent(template -> {
+                    Vec3i size = template.getSize();
+
+                    BlockPos arenaOrigin = new BlockPos(
+                            platformCenter.getX() - size.getX() - 6,
+                            platformCenter.getY(),
+                            platformCenter.getZ() - (size.getZ() / 2)
+                    );
+
+                    StructurePlaceSettings settings = new StructurePlaceSettings()
+                            .setIgnoreEntities(false);
+
+                    template.placeInWorld(
+                            targetLevel,
+                            arenaOrigin,
+                            arenaOrigin,
+                            settings,
+                            targetLevel.getRandom(),
+                            Block.UPDATE_CLIENTS
+                    );
+                });
+            }
             yRot = Direction.WEST.toYRot();
             xRot = 0f;
             relatives = Relative.union(Relative.DELTA, Set.of(Relative.X_ROT));

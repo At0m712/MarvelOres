@@ -13,36 +13,24 @@
             "erosion": 0.0,
             "humidity": 0.0,
             "offset": 0.0,
-            "temperature": 0.0,
+            "temperature": -0.3,
             "weirdness": 0.0
           }
         },
         {
           "biome": "minecraft:badlands",
           "parameters": {
-            "continentalness": 0.1,
+            "continentalness": 0.0,
             "depth": 0.0,
-            "erosion": 0.1,
-            "humidity": 0.2,
+            "erosion": 0.0,
+            "humidity": 0.0,
             "offset": 0.0,
             "temperature": 0.3,
-            "weirdness": 0.0
-          }
-        },
-        {
-          "biome": "minecraft:eroded_badlands",
-          "parameters": {
-            "continentalness": 0.2,
-            "depth": 0.0,
-            "erosion": 0.2,
-            "humidity": 0.4,
-            "offset": 0.0,
-            "temperature": 0.6,
             "weirdness": 0.0
           }
         }
       ]
     },
-    "settings": "minecraft:overworld"
+    "settings": "marvelores:titandim_noise"
   }
 }

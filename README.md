@@ -2,7 +2,7 @@
 
 TODO :
 
-implement LongRangeAttack for thanos with animation, disable Helmet Model when, <= 50% Health
+implement LongRangeAttack for thanos with animation
 
 Absorption effect with BlackPanther armor (HARD TOO)\
 Fly and shot with IronMan armor (VERY LOT HARD)\
