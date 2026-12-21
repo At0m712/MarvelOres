@@ -32,6 +32,7 @@ public class MarvelOresDataGenerator implements DataGeneratorEntrypoint {
 
 		registryBuilder.add(Registries.LEVEL_STEM, ModDimensions::bootstrapStem);
 		registryBuilder.add(Registries.DIMENSION_TYPE, ModDimensions::bootstrapType);
+		registryBuilder.add(Registries.NOISE_SETTINGS, ModDimensions::bootstrapNoise);
 	}
 }
 
