@@ -106,7 +106,7 @@ public class ThanosEntity extends Monster {
         }
             if (this.isPlayingThrowHelmet) {
                 this.throwHelmetTicks++;
-                if (this.throwHelmetTicks == 20) {
+                if (this.throwHelmetTicks == 70) {
                     this.setHasHelmet(false);
                     this.isPlayingThrowHelmet = false;
                 }
