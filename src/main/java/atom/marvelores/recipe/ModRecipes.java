@@ -2,6 +2,7 @@ package atom.marvelores.recipe;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.recipe.custom.CrusherRecipe;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -48,6 +49,9 @@ public class ModRecipes {
             new RecipeSerializer<>(AdamantiumSmeltingRecipe.MAP_CODEC, AdamantiumSmeltingRecipe.STREAM_CODEC));
 
     public static void registerModRecipes() {
+
+        RecipeSynchronization.synchronizeRecipeSerializer(CRUSHER_SERIALIZER);
+
         MarvelOres.LOGGER.info("Registering Custom Recipes for " + MarvelOres.MOD_ID);
     }
 }
