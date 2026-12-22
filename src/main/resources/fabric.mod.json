@@ -24,7 +24,10 @@
 		],
 		"client": [
 			"atom.marvelores.MarvelOresClient"
-		]
+		],
+		"jei_mod_plugin": [
+			"atom.marvelores.compat.JEIMarvelOresPlugin"
+			]
 	},
 	"mixins": [
 		"marvelores.mixins.json"
