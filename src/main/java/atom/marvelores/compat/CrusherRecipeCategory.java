@@ -37,7 +37,7 @@ public class CrusherRecipeCategory implements IRecipeCategory<RecipeHolder<Crush
 
     @Override
     public Component getTitle() {
-        return Component.translatable("block.marvelOres.crusher");
+        return Component.translatable("block.marvelores.crusher");
     }
 
     @Override

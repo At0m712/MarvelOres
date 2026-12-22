@@ -2,6 +2,8 @@ package atom.marvelores.block.custom;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
+import atom.marvelores.entity.ModEntities;
+import atom.marvelores.entity.custom.ThanosEntity;
 import atom.marvelores.worldgen.dimension.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -101,8 +104,20 @@ public class TitanPortalBlock  extends Block implements Portal {
                             targetLevel.getRandom(),
                             Block.UPDATE_CLIENTS
                     );
+                    ThanosEntity thanos = ModEntities.THANOS.create(targetLevel, EntitySpawnReason.STRUCTURE);
+                    if (thanos != null) {
+                        thanos.setPos(
+                                arenaOrigin.getX() + size.getX() / 2.0,
+                                arenaOrigin.getY() + 20,
+                                arenaOrigin.getZ() + size.getZ() / 2.0
+                        );
+                        thanos.setPersistenceRequired();
+                        targetLevel.addFreshEntity(thanos);
+                    }
                 });
             }
+
+
             yRot = Direction.WEST.toYRot();
             xRot = 0f;
             relatives = Relative.union(Relative.DELTA, Set.of(Relative.X_ROT));
