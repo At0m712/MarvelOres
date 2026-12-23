@@ -62,7 +62,7 @@ public class IronManArmorModel extends HumanoidModel<LivingEntity> {
                 PartPose.offset(0.0F, 0.0F, 0.0F)
         );
 
-        head.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+        root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
 
         head.addOrReplaceChild(
                 "helmet_crest",
