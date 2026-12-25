@@ -187,6 +187,13 @@ public class ModItems {
     public static final Item THANOS_GAUNTLET = registerItem("thanos_gauntlet",
             properties -> new ThanosGauntletItem(ModToolMaterials.URU, 7, -1.4f, properties));
 
+    public static final Item RED_STONE = registerItem("red_stone", Item::new);
+    public static final Item BLUE_STONE = registerItem("blue_stone", Item::new);
+    public static final Item GREEN_STONE = registerItem("green_stone", Item::new);
+    public static final Item YELLOW_STONE = registerItem("yellow_stone", Item::new);
+    public static final Item VIOLET_STONE = registerItem("violet_stone", Item::new);
+    public static final Item ORANGE_STONE = registerItem("orange_stone", Item::new);
+
     public static ResourceKey<Item> getRK(Item item) {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();
     }

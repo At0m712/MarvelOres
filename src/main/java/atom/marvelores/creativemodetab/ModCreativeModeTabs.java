@@ -101,6 +101,13 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.THANOS_GAUNTLET);
 
+                        output.accept(ModItems.RED_STONE);
+                        output.accept(ModItems.BLUE_STONE);
+                        output.accept(ModItems.GREEN_STONE);
+                        output.accept(ModItems.YELLOW_STONE);
+                        output.accept(ModItems.VIOLET_STONE);
+                        output.accept(ModItems.ORANGE_STONE);
+
 
 
                     }).build());

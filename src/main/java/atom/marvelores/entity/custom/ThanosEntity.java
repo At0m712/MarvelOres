@@ -219,7 +219,7 @@ public class ThanosEntity extends Monster {
         private static final double MIN_DISTANCE = 6.0D * 6.0D;
         private static final double MAX_DISTANCE = 20.0D * 20.0D;
         private static final int ANIMATION_DURATION = 40;
-        private static final int IMPACT_TICK = 20;
+        private static final int IMPACT_TICK = 10;
 
         public ThanosRangedAttackGoal(ThanosEntity thanos) {
             this.thanos = thanos;
