@@ -3,7 +3,7 @@
 ## TODO :
 
 ### Thanos Update (1.1.0) :
-+ implement LongRangeAttack for thanos with animation
++ Improve textures beam, fix beam timing
 + Improve Titan Arena
 + Thanos Gauntlet
 

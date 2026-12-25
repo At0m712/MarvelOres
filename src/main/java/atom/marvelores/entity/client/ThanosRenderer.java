@@ -86,14 +86,26 @@ public class ThanosRenderer extends MobRenderer<ThanosEntity, ThanosRenderState,
         float minV = -1.0F + texVOff;
         float maxV = minV + length * 2.5F;
         submitNodeCollector.submitCustomGeometry(poseStack, BEAM_RENDER_TYPE, (pose, buffer) -> {
-            vertex(buffer, pose, wx, length, wz, red, green, blue, 0.4999F, maxV);
-            vertex(buffer, pose, wx, 0.0F, wz, red, green, blue, 0.4999F, minV);
-            vertex(buffer, pose, ex, 0.0F, ez, red, green, blue, 0.0F, minV);
-            vertex(buffer, pose, ex, length, ez, red, green, blue, 0.0F, maxV);
-            vertex(buffer, pose, nx, length, nz, red, green, blue, 0.4999F, maxV);
-            vertex(buffer, pose, nx, 0.0F, nz, red, green, blue, 0.4999F, minV);
-            vertex(buffer, pose, sx, 0.0F, sz, red, green, blue, 0.0F, minV);
-            vertex(buffer, pose, sx, length, sz, red, green, blue, 0.0F, maxV);
+            vertex(buffer, pose, wnx, length, wnz, red, green, blue, 0.4999F, maxV);
+            vertex(buffer, pose, wnx, 0.0F, wnz, red, green, blue, 0.4999F, minV);
+            vertex(buffer, pose, enx, 0.0F, enz, red, green, blue, 0.0F, minV);
+            vertex(buffer, pose, enx, length, enz, red, green, blue, 0.0F, maxV);
+
+            vertex(buffer, pose, enx, length, enz, red, green, blue, 0.4999F, maxV);
+            vertex(buffer, pose, enx, 0.0F, enz, red, green, blue, 0.4999F, minV);
+            vertex(buffer, pose, esx, 0.0F, esz, red, green, blue, 0.0F, minV);
+            vertex(buffer, pose, esx, length, esz, red, green, blue, 0.0F, maxV);
+
+            vertex(buffer, pose, esx, length, esz, red, green, blue, 0.4999F, maxV);
+            vertex(buffer, pose, esx, 0.0F, esz, red, green, blue, 0.4999F, minV);
+            vertex(buffer, pose, wsx, 0.0F, wsz, red, green, blue, 0.0F, minV);
+            vertex(buffer, pose, wsx, length, wsz, red, green, blue, 0.0F, maxV);
+
+            vertex(buffer, pose, wsx, length, wsz, red, green, blue, 0.4999F, maxV);
+            vertex(buffer, pose, wsx, 0.0F, wsz, red, green, blue, 0.4999F, minV);
+            vertex(buffer, pose, wnx, 0.0F, wnz, red, green, blue, 0.0F, minV);
+            vertex(buffer, pose, wnx, length, wnz, red, green, blue, 0.0F, maxV);
+
             float vBase = Mth.floor(timeInTicks) % 2 == 0 ? 0.5F : 0.0F;
             vertex(buffer, pose, wnx, length, wnz, red, green, blue, 0.5F, vBase + 0.5F);
             vertex(buffer, pose, enx, length, enz, red, green, blue, 1.0F, vBase + 0.5F);
