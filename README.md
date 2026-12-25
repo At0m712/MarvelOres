@@ -1,11 +1,29 @@
 # MarvelOres
 
-TODO :
+## TODO :
 
-implement LongRangeAttack for thanos with animation
+### Thanos Update (1.1.0) :
++ implement LongRangeAttack for thanos with animation
++ Improve Titan Arena
++ Thanos Gauntlet
 
-Absorption effect with BlackPanther armor (HARD TOO)\
-Fly and shot with IronMan armor (VERY LOT HARD)\
-New dimension with boss (dimension good but add arena in middle for the fight with anti destruction zone)\
-Add grappling hook arrow (HARD) \
+
+### BlackPanther Update (1.2.0) :
++ Absorption effect with BlackPanther armor (HARD TOO)
++ New 3d armor model
+
+
+### IronMan Update (1.3.0) :
++ Fly and shot with IronMan armor (VERY LOT HARD)
++ Special Crafting table for IronMan variants armor with energy
+
+
+### SpiderMan Update (1.4.0) :
++ Spiderman Suit
++ Web Shooter
++ Add grappling hook arrow (HARD) 
+
+## OTHERS:
++ Flight with StormBreaker and Mjolnir
++ New 3d and Gui textures for StormB reaker
 
