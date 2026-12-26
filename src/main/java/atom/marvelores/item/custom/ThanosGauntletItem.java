@@ -49,6 +49,17 @@ public class ThanosGauntletItem extends Item {
             }
             return InteractionResult.SUCCESS;
         }
-        return super.use(level,user,hand);
+
+        ModDataComponents.InfinityStones stone = itemStack.getOrDefault(
+                ModDataComponents.STONES, ModDataComponents.InfinityStones.TIME);
+
+        return switch (stone){
+            case TIME -> InfinityStonePowers.useTimeStone(level, user, itemStack);
+            case POWER -> InfinityStonePowers.usePowerStone(level, user, itemStack);
+            case SPACE -> InfinityStonePowers.useSpaceStone(level, user, itemStack);
+            case REALITY -> InfinityStonePowers.useRealityStone(level, user, itemStack);
+            case SOUL -> InfinityStonePowers.useSoulStone(level, user, itemStack);
+            case MIND -> InfinityStonePowers.useMindStone(level, user, itemStack);
+        };
     }
 }
