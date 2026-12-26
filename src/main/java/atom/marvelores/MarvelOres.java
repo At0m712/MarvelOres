@@ -4,6 +4,7 @@ import atom.marvelores.block.ModBlocks;
 import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.creativemodetab.ModCreativeModeTabs;
 import atom.marvelores.custom.ModMenuTypes;
+import atom.marvelores.data.ModDataComponents;
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.entity.custom.ThanosEntity;
 import atom.marvelores.item.ModItems;
@@ -38,6 +39,8 @@ public class MarvelOres implements ModInitializer {
 		ModRecipes.registerModRecipes();
 
 		ModEntities.registerModEntities();
+
+		ModDataComponents.registerDataComponents();
 
 		PlayerBlockBreakEvents.BEFORE.register(new HammerUsageEvent());
 

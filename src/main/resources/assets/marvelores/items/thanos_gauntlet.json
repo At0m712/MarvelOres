@@ -12,16 +12,66 @@
       }
     ],
     "fallback": {
-      "type": "minecraft:condition",
-      "property": "minecraft:using_item",
-      "on_true": {
-        "type": "minecraft:model",
-        "model": "marvelores:item/vibranium_shield_blocking"
-      },
-      "on_false": {
-        "type": "minecraft:model",
-        "model": "marvelores:item/thanos_gauntlet_3d"
-      }
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "marvelores:item/thanos_gauntlet_3d"
+        },
+        {
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "marvelores:stones",
+          "cases": [
+            {
+              "when": "time",
+              "model": {
+                "type": "minecraft:model",
+                "model": "marvelores:item/thanos_gauntlet_glow_time"
+              }
+            },
+            {
+              "when": "power",
+              "model": {
+                "type": "minecraft:model",
+                "model": "marvelores:item/thanos_gauntlet_glow_power"
+              }
+            },
+            {
+              "when": "space",
+              "model": {
+                "type": "minecraft:model",
+                "model": "marvelores:item/thanos_gauntlet_glow_space"
+              }
+            },
+            {
+              "when": "reality",
+              "model": {
+                "type": "minecraft:model",
+                "model": "marvelores:item/thanos_gauntlet_glow_reality"
+              }
+            },
+            {
+              "when": "soul",
+              "model": {
+                "type": "minecraft:model",
+                "model": "marvelores:item/thanos_gauntlet_glow_soul"
+              }
+            },
+            {
+              "when": "mind",
+              "model": {
+                "type": "minecraft:model",
+                "model": "marvelores:item/thanos_gauntlet_glow_mind"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "marvelores:item/thanos_gauntlet_glow_time"
+          }
+        }
+      ]
     }
   }
 }
