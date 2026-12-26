@@ -1,0 +1,6 @@
+{
+  "parent": "marvelores:item/thanos_gauntlet_glow",
+  "textures": {
+    "0": "marvelores:item/green_stone_light"
+  }
+}
