@@ -47,12 +47,12 @@ public class ThanosRenderer extends MobRenderer<ThanosEntity, ThanosRenderState,
             float texVOff = state.ageInTicks * 0.5F % 1.0F;
             poseStack.pushPose();
             poseStack.translate(0.0F, state.eyeHeight, 0.0F);
-            renderBeam(poseStack, submitNodeCollector, targetPosition.subtract(state.eyePosition), state.ageInTicks,texVOff);
+            renderBeam(poseStack, submitNodeCollector, targetPosition.subtract(state.eyePosition), state.ageInTicks,texVOff, 0.282F);
             poseStack.popPose();
         }
     }
 
-    private static void renderBeam(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, Vec3 beamVector, final float timeInTicks, final float texVOff) {
+    public static void renderBeam(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, Vec3 beamVector, final float timeInTicks, final float texVOff, final float radius) {
         float length = (float)(beamVector.length() + (double)1.0F);
         beamVector = beamVector.normalize();
         float xRot = (float)Math.acos(beamVector.y);
@@ -64,15 +64,15 @@ public class ThanosRenderer extends MobRenderer<ThanosEntity, ThanosRenderState,
         int green = 30;
         int blue = 255;
         float rr1 = 0.2F;
-        float rr2 = 0.282F;
-        float wnx = Mth.cos((double)(rot + 2.3561945F)) * 0.282F;
-        float wnz = Mth.sin((double)(rot + 2.3561945F)) * 0.282F;
-        float enx = Mth.cos((double)(rot + ((float)Math.PI / 4F))) * 0.282F;
-        float enz = Mth.sin((double)(rot + ((float)Math.PI / 4F))) * 0.282F;
-        float wsx = Mth.cos((double)(rot + 3.926991F)) * 0.282F;
-        float wsz = Mth.sin((double)(rot + 3.926991F)) * 0.282F;
-        float esx = Mth.cos((double)(rot + 5.4977875F)) * 0.282F;
-        float esz = Mth.sin((double)(rot + 5.4977875F)) * 0.282F;
+        float rr2 = radius;
+        float wnx = Mth.cos((double)(rot + 2.3561945F)) * radius;
+        float wnz = Mth.sin((double)(rot + 2.3561945F)) * radius;
+        float enx = Mth.cos((double)(rot + ((float)Math.PI / 4F))) * radius;
+        float enz = Mth.sin((double)(rot + ((float)Math.PI / 4F))) * radius;
+        float wsx = Mth.cos((double)(rot + 3.926991F)) * radius;
+        float wsz = Mth.sin((double)(rot + 3.926991F)) * radius;
+        float esx = Mth.cos((double)(rot + 5.4977875F)) * radius;
+        float esz = Mth.sin((double)(rot + 5.4977875F)) * radius;
         float wx = Mth.cos((double)(rot + (float)Math.PI)) * 0.2F;
         float wz = Mth.sin((double)(rot + (float)Math.PI)) * 0.2F;
         float ex = Mth.cos((double)(rot + 0.0F)) * 0.2F;

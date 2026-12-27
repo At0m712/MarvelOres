@@ -2,6 +2,7 @@ package atom.marvelores.item.custom;
 
 import atom.marvelores.data.ModDataComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -10,9 +11,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.Level;
 import net.minecraft.network.chat.Component;
+
+import static atom.marvelores.data.ModDataComponents.InfinityStones.POWER;
 
 public class ThanosGauntletItem extends Item {
     public ThanosGauntletItem(ToolMaterial material, float attackDamage, float attackSpeed, Item.Properties properties) {
@@ -31,6 +35,72 @@ public class ThanosGauntletItem extends Item {
             }
         }
         super.hurtEnemy(stack, target, attacker);
+    }
+
+    @Override
+    public int getUseDuration(final ItemStack itemStack, final LivingEntity user) {
+        return 40;
+    }
+
+    @Override
+    public ItemUseAnimation getUseAnimation(final ItemStack itemStack) {
+        return ItemUseAnimation.NONE;
+    }
+
+
+    @Override
+    public boolean releaseUsing(final ItemStack itemStack, final Level level, final LivingEntity entity, final int remainingTime) {
+
+        ModDataComponents.InfinityStones current = itemStack.getOrDefault(
+                ModDataComponents.STONES, ModDataComponents.InfinityStones.TIME);
+
+        if (current == POWER) {
+            this.stopUsing(entity);
+            if (entity instanceof Player player) {
+                player.getCooldowns().addCooldown(itemStack, InfinityStonePowers.ticks);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
+        ModDataComponents.InfinityStones current = itemStack.getOrDefault(
+                ModDataComponents.STONES, ModDataComponents.InfinityStones.TIME);
+
+        if (current == POWER) {
+            this.stopUsing(entity);
+            if (entity instanceof Player player) {
+                player.getCooldowns().addCooldown(itemStack, InfinityStonePowers.ticks);
+            }
+        }
+        return super.finishUsingItem(itemStack, level, entity);
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining) {
+        super.onUseTick(level, livingEntity, itemStack, ticksRemaining);
+
+        ModDataComponents.InfinityStones current = itemStack.getOrDefault(
+                ModDataComponents.STONES, ModDataComponents.InfinityStones.TIME);
+
+        if (current == POWER && livingEntity instanceof Player player) {
+            InfinityStonePowers.tickPowerStone(level, player, itemStack, ticksRemaining);
+        }
+    }
+
+    public static boolean isFiringPowerBeam(LivingEntity entity) {
+        if (!entity.isUsingItem()) {
+            return false;
+        }
+        ItemStack stack = entity.getUseItem();
+        return stack.getItem() instanceof ThanosGauntletItem
+                && stack.getOrDefault(ModDataComponents.STONES, ModDataComponents.InfinityStones.TIME) == POWER;
+    }
+
+    private void stopUsing(final LivingEntity entity) {
+        entity.playSound(SoundEvents.SPYGLASS_STOP_USING, 1.0F, 1.0F);
     }
 
     @Override
@@ -55,7 +125,7 @@ public class ThanosGauntletItem extends Item {
 
         return switch (stone){
             case TIME -> InfinityStonePowers.useTimeStone(level, user, itemStack);
-            case POWER -> InfinityStonePowers.usePowerStone(level, user, itemStack);
+            case POWER -> InfinityStonePowers.usePowerStone(level, user, itemStack, hand);
             case SPACE -> InfinityStonePowers.useSpaceStone(level, user, itemStack);
             case REALITY -> InfinityStonePowers.useRealityStone(level, user, itemStack);
             case SOUL -> InfinityStonePowers.useSoulStone(level, user, itemStack);
