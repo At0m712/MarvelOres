@@ -3,14 +3,16 @@
 ## TODO :
 
 ### Thanos Update (1.1.0) :
-+ Improve textures beam, fix beam timing
++ Improve ThanosGauntlet beam
 + Improve Titan Arena
-+ Thanos Gauntlet
++ Thanos Gauntlet (Finish Stone power (Mind, Power), Create Stone power (Time, Reality, Soul))
++ Add Thanos Gauntlet Right click animation
 
 
 ### BlackPanther Update (1.2.0) :
 + Absorption effect with BlackPanther armor (HARD TOO)
 + New 3d armor model
++ New armor item textures
 
 
 ### IronMan Update (1.3.0) :
@@ -25,5 +27,5 @@
 
 ## OTHERS:
 + Flight with StormBreaker and Mjolnir
-+ New 3d and Gui textures for StormB reaker
++ New 3d and Gui textures for StormBreaker
 
