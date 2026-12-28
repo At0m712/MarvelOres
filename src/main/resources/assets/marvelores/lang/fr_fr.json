@@ -130,5 +130,12 @@
 
   "block.marvelores.titan_portal": "Portail vers Titan",
   "item.marvelores.thanos_spawn_egg": "Oeuf d'apparition de Thanos",
-  "item.marvelores.thanos_gauntlet": "Gant de Thanos"
+  "item.marvelores.thanos_gauntlet": "Gant de Thanos",
+
+  "item.marvelores.green_stone": "Pierre du Temps",
+  "item.marvelores.violet_stone": "Pierre du Pouvoir",
+  "item.marvelores.blue_stone": "Pierre de l'Espace",
+  "item.marvelores.red_stone": "Pierre de la Realité",
+  "item.marvelores.orange_stone": "Pierre de l'Âme",
+  "item.marvelores.yellow_stone": "Pierre de l'Esprit"
 }

@@ -130,5 +130,12 @@
 
   "block.marvelores.titan_portal": "Portal to Titan",
   "item.marvelores.thanos_spawn_egg": "Thanos Spawn Egg",
-  "item.marvelores.thanos_gauntlet": "Thanos Gauntlet"
+  "item.marvelores.thanos_gauntlet": "Thanos Gauntlet",
+
+  "item.marvelores.green_stone": "Time Stone",
+  "item.marvelores.violet_stone": "Power Stone",
+  "item.marvelores.blue_stone": "Space Stone",
+  "item.marvelores.red_stone": "Reality Stone",
+  "item.marvelores.orange_stone": "Soul Stone",
+  "item.marvelores.yellow_stone": "Mind Stone"
 }
