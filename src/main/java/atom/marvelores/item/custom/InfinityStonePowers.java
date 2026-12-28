@@ -32,7 +32,7 @@ public class InfinityStonePowers {
             }
 
             if (elapsedTicks % 5 == 0) {
-                HitResult hit = pickBeamHit(level, user, 20.0D, 1.0F);
+                HitResult hit = pickBeamHit(level, user, 50.0D, 1.0F);
 
                 if (hit instanceof EntityHitResult entityHit) {
                     entityHit.getEntity().hurtServer(serverLevel, user.damageSources().magic(), 20.0F);
