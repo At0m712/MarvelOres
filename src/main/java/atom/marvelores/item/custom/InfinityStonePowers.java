@@ -70,14 +70,12 @@ public class InfinityStonePowers {
         return InteractionResult.CONSUME;
     }
 
-    public static InteractionResult useSpaceStone(Level level, Player user, ItemStack stack){
+    public static InteractionResult useSpaceStone(Level level, Player user, ItemStack stack,InteractionHand hand){
 
+        user.startUsingItem(hand);
         if(!level.isClientSide()){
             HitResult hit = user.pick(50.0D, 1.0F, false);
             Vec3 targetPos = hit.getLocation();
-
-
-
 
 
             if (hit.getType() == HitResult.Type.BLOCK){
@@ -98,9 +96,9 @@ public class InfinityStonePowers {
         return InteractionResult.PASS;
     }
 
-    public static InteractionResult useMindStone(Level level, Player user, ItemStack stack){
+    public static InteractionResult useMindStone(Level level, Player user, ItemStack stack, InteractionHand hand){
 
-
+        user.startUsingItem(hand);
         if(!level.isClientSide()){
         Vec3 from = user.getEyePosition();
         Vec3 to = from.add(user.getLookAngle().scale(20.0D));
