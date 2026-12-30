@@ -8,12 +8,13 @@ import atom.marvelores.data.ModDataComponents;
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.entity.custom.ThanosEntity;
 import atom.marvelores.item.ModItems;
+import atom.marvelores.item.custom.InfinityStonePowers;
 import atom.marvelores.loot.ModLootTableModifiers;
 import atom.marvelores.recipe.ModRecipes;
 import atom.marvelores.util.HammerUsageEvent;
 import atom.marvelores.worldgen.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
-
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -47,5 +48,9 @@ public class MarvelOres implements ModInitializer {
 		LootTableEvents.MODIFY.register(ModLootTableModifiers::modifyLootTables);
 
 		FabricDefaultAttributeRegistry.register(ModEntities.THANOS, ThanosEntity.createAttributes());
+
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			InfinityStonePowers.tick(server);
+		});
 	}
 }

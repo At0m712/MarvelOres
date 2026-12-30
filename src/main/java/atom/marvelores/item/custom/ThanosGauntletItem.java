@@ -124,7 +124,7 @@ public class ThanosGauntletItem extends Item {
                 ModDataComponents.STONES, ModDataComponents.InfinityStones.TIME);
 
         return switch (stone){
-            case TIME -> InfinityStonePowers.useTimeStone(level, user, itemStack);
+            case TIME -> InfinityStonePowers.useTimeStone(level, user, itemStack, hand);
             case POWER -> InfinityStonePowers.usePowerStone(level, user, itemStack, hand);
             case SPACE -> InfinityStonePowers.useSpaceStone(level, user, itemStack, hand);
             case REALITY -> InfinityStonePowers.useRealityStone(level, user, itemStack);
