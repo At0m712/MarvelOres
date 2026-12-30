@@ -1,0 +1,9 @@
+{
+  "parent": "marvelores:item/thanos_gauntlet_glow_power",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [-76.11, 6.05, 5.41],
+      "translation": [0.5, 0, -7.75]
+    }
+  }
+}
