@@ -1,5 +1,6 @@
 package atom.marvelores.item.custom;
 
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,6 +23,8 @@ public class InfinityStonePowers {
 
     public static int ticks = 60;
     public static final int POWER_BEAM_RANGE = 40;
+
+    private static int frozenTicksRemaining = 0;
 
     public static void tickPowerStone(Level level, Player user, ItemStack stack, int remainingUseTicks) {
         int elapsedTicks = stack.getUseDuration(user) - remainingUseTicks;
@@ -61,8 +64,34 @@ public class InfinityStonePowers {
         return blockHit;
     }
 
-    public static InteractionResult useTimeStone(Level level, Player user, ItemStack stack){
-        return InteractionResult.PASS;
+    public static void publistartTimeStop(MinecraftServer server, int durationTicks){
+        if (!server.tickRateManager().isFrozen()){
+            frozenTicksRemaining = durationTicks;
+            server.tickRateManager().setFrozen(true);
+        }
+    }
+
+    public static void tick(MinecraftServer server){
+        if(frozenTicksRemaining > 0){
+            frozenTicksRemaining--;
+            if(frozenTicksRemaining == 0){
+                server.tickRateManager().setFrozen(false);
+            }
+        }
+    }
+
+    public static InteractionResult useTimeStone(Level level, Player user, ItemStack stack, InteractionHand hand){
+        user.startUsingItem(hand);
+
+        if(!level.isClientSide() && level instanceof ServerLevel serverLevel){
+            if(!serverLevel.getServer().tickRateManager().isFrozen()){
+                publistartTimeStop(serverLevel.getServer(), 200);
+                user.getCooldowns().addCooldown(stack, 400);
+            }else {
+                return InteractionResult.PASS;
+            }
+        }
+        return InteractionResult.SUCCESS;
     }
 
     public static InteractionResult usePowerStone(Level level, Player user, ItemStack stack, InteractionHand hand){

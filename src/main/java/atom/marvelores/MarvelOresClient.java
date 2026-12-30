@@ -10,9 +10,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.minecraft.core.WritableRegistry;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.Identifier;
 
 public class MarvelOresClient implements ClientModInitializer {
     @Override
@@ -39,6 +42,12 @@ public class MarvelOresClient implements ClientModInitializer {
                 ModItems.TITANE_CHESTPLATE,
                 ModItems.TITANE_LEGGINGS,
                 ModItems.TITANE_BOOTS
+        );
+
+        HudElementRegistry.attachElementAfter(
+                VanillaHudElements.MISC_OVERLAYS,
+                Identifier.fromNamespaceAndPath(MarvelOres.MOD_ID, "time_stop_overlay"),
+                TimeStopClientEffect::render
         );
     }
 }
