@@ -156,7 +156,7 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
                     .pushReaction(PushReaction.POPPED)));
 
     public static final Block TITAN_PORTAL = registerBlock("titan_portal",
-            properties -> new TitanPortalBlock(properties.strength(3f)));
+            properties -> new TitanPortalBlock(properties.strength(3f)), Component.translatable("tooltip.marvelores.titan_portal"));
 
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();

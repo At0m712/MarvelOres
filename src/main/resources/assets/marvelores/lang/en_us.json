@@ -129,6 +129,8 @@
   "item.marvelores.heartshaped_plant": "Heart-Shaped Plant",
 
   "block.marvelores.titan_portal": "Portal to Titan",
+  "tooltip.marvelores.titan_portal": "§eRight Click§r to teleport on Titan !",
+
   "item.marvelores.thanos_spawn_egg": "Thanos Spawn Egg",
   "item.marvelores.thanos_gauntlet": "Thanos Gauntlet",
 
