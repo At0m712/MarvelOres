@@ -21,6 +21,7 @@ public class MarvelOresDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModRegistryDataProvider::new);
 		pack.addProvider(ModEquipmentAssetProvider::new);
+		pack.addProvider(ModEntityLootTableProvider::new);
 	}
 
 	@Override

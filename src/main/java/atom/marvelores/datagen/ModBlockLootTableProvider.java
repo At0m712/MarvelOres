@@ -50,6 +50,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         add(ModBlocks.URU_ORE, createOreDrop(ModBlocks.URU_ORE, ModItems.RAW_URU));
 
+        add(ModBlocks.URU_ORE, createOreDrop(ModBlocks.URU_ORE, ModItems.RAW_URU));
+
         dropSelf(ModBlocks.MAPLE_LOG);
         dropSelf(ModBlocks.MAPLE_WOOD);
         dropSelf(ModBlocks.MAPLE_PLANKS);
