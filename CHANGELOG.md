@@ -1,5 +1,9 @@
 ## MARVELORES UPDATE !!
+# THANOS UPDATE !!! (1.1.0)
 
-+ Add Heart Shaped Plant and Heart Shaped Soup, no more effect with BlackPanther armor.
 
-_And a lot more coming soon !_
++ Thanos Boss
++ Titan Arena
++ Infinity Gauntlet
+
+### _BlackPanther Update and a lot more coming soon !_
