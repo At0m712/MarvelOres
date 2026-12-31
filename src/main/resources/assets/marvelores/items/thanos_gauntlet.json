@@ -115,7 +115,7 @@
                 },
                 {
                   "type": "minecraft:model",
-                  "model": "marvelores:item/thanos_gauntlet_soul_use"
+                  "model": "marvelores:item/thanos_gauntlet_glow_soul_use"
                 }
               ]
             }
