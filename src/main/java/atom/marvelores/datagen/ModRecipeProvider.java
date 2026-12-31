@@ -640,6 +640,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('P', ModItems.HEARTSHAPED_PLANT)
                         .unlockedBy(getHasName(ModItems.VIBRANIUM), has(ModItems.VIBRANIUM))
                         .save(output);
+
+                shaped(RecipeCategory.MISC, ModBlocks.TITAN_PORTAL)
+                        .pattern("UUU")
+                        .pattern("UCU")
+                        .pattern("UUU")
+                        .define('C', ModItems.VIBRANIUM_CORE)
+                        .define('U', ModBlocks.URU_BLOCK)
+                        .unlockedBy(getHasName(ModItems.URU), has(ModItems.URU))
+                        .save(output);
             }
 
             public void offerVibraniumSmelting(List<ItemLike> inputs, RecipeCategory category, ItemLike outputItem, float experience, int cookingTime, String group) {
