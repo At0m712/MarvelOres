@@ -48,7 +48,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(ModBlocks.URU_BLOCK);
         blockModelGenerators.createTrivialCube(ModBlocks.URU_ORE);
 
-        blockModelGenerators.createTrivialCube(ModBlocks.TITAN_PORTAL);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.TITAN_PORTAL);
 
         blockModelGenerators.family(ModBlocks.MAPLE_PLANKS)
                 .stairs(ModBlocks.MAPLE_STAIRS)

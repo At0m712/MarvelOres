@@ -3,10 +3,9 @@
 ## TODO :
 
 ### Thanos Update (1.1.0) :
-+ Improve ThanosGauntlet beam
 + Improve Titan Arena
 + Thanos Gauntlet (Finish Stone power (Mind, Power), Create Stone power (Time, Reality, Soul))
-+ Add Thanos Gauntlet Right click animation
++ Improve Thanos Gauntlet Right click animation
 
 
 ### BlackPanther Update (1.2.0) :
