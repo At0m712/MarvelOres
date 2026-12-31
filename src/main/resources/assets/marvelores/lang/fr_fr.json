@@ -129,6 +129,8 @@
   "item.marvelores.heartshaped_plant": "Herbe en forme de coeur",
 
   "block.marvelores.titan_portal": "Portail vers Titan",
+  "tooltip.marvelores.titan_portal": "§eClick droit§r pour se téléporter vers Titan !",
+
   "item.marvelores.thanos_spawn_egg": "Oeuf d'apparition de Thanos",
   "item.marvelores.thanos_gauntlet": "Gant de Thanos",
 
