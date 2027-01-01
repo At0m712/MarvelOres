@@ -133,6 +133,7 @@
 
   "item.marvelores.thanos_spawn_egg": "Oeuf d'apparition de Thanos",
   "item.marvelores.thanos_gauntlet": "Gant de Thanos",
+  "tooltip.marvelores.thanos_gauntlet": "§eShift§r + §eClick droit§r pour changer de Pierre",
 
   "item.marvelores.green_stone": "Pierre du Temps",
   "item.marvelores.violet_stone": "Pierre du Pouvoir",

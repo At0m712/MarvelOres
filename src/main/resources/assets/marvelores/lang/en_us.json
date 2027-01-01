@@ -133,6 +133,7 @@
 
   "item.marvelores.thanos_spawn_egg": "Thanos Spawn Egg",
   "item.marvelores.thanos_gauntlet": "Thanos Gauntlet",
+  "tooltip.marvelores.thanos_gauntlet": "§eShift§r + §eRight click§r for switching Stones",
 
   "item.marvelores.green_stone": "Time Stone",
   "item.marvelores.violet_stone": "Power Stone",
