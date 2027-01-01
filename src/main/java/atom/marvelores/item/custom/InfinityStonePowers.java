@@ -1,6 +1,7 @@
 package atom.marvelores.item.custom;
 
-import net.minecraft.network.chat.Component;
+import atom.marvelores.entity.custom.ThanosEntity;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -9,18 +10,23 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.UUID;
 
 import static net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult;
 
@@ -31,6 +37,8 @@ public class InfinityStonePowers {
     public static final int POWER_BEAM_RANGE = 40;
 
     private static int frozenTicksRemaining = 0;
+
+    private static final List<TransformedMob> TRANSFORMED_MOBS = new ArrayList<>();
 
     public static void tickPowerStone(Level level, Player user, ItemStack stack, int remainingUseTicks) {
         int elapsedTicks = stack.getUseDuration(user) - remainingUseTicks;
@@ -84,7 +92,46 @@ public class InfinityStonePowers {
                 server.tickRateManager().setFrozen(false);
             }
         }
+        tickRealityStone();
     }
+
+    private static class TransformedMob {
+        Chicken chicken;
+        EntityType<?> oldType;
+        int ticksLeft;
+
+        TransformedMob(Chicken chicken, EntityType<?> oldType, int ticksLeft) {
+            this.chicken = chicken;
+            this.oldType = oldType;
+            this.ticksLeft = ticksLeft;
+        }
+    }
+
+    private static void tickRealityStone() {
+        for (int i = TRANSFORMED_MOBS.size() - 1; i >= 0; i--) {
+            TransformedMob mob = TRANSFORMED_MOBS.get(i);
+            mob.ticksLeft--;
+
+            if (!mob.chicken.isAlive()) {
+                TRANSFORMED_MOBS.remove(i);
+                continue;
+            }
+
+            if (mob.ticksLeft <= 0) {
+                if (mob.chicken.level() instanceof ServerLevel level) {
+                    Entity oldMob = mob.oldType.create(level, EntitySpawnReason.CONVERSION);
+                    if (oldMob instanceof LivingEntity living) {
+                        living.snapTo(mob.chicken.getX(), mob.chicken.getY(), mob.chicken.getZ(), mob.chicken.getYRot(), mob.chicken.getXRot());
+                        living.setHealth(Math.min(mob.chicken.getHealth(), living.getMaxHealth()));
+                        mob.chicken.discard();
+                        level.addFreshEntity(living);
+                    }
+                }
+                TRANSFORMED_MOBS.remove(i);
+            }
+        }
+    }
+
 
     public static InteractionResult useTimeStone(Level level, Player user, ItemStack stack, InteractionHand hand){
         user.startUsingItem(hand);
@@ -123,7 +170,36 @@ public class InfinityStonePowers {
         return InteractionResult.SUCCESS;
     }
 
-    public static InteractionResult useRealityStone(Level level, Player user, ItemStack stack){
+    public static InteractionResult useRealityStone(Level level, Player user, ItemStack stack) {
+        if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
+            HitResult hit = pickBeamHit(level, user, 25.0D, 1.0F);
+
+            if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target) {
+                if (target instanceof Player || target instanceof Chicken || target instanceof EnderDragon || target instanceof WitherBoss || target instanceof ThanosEntity) {
+                    return InteractionResult.PASS;
+                }
+
+                Chicken chicken = EntityTypes.CHICKEN.create(serverLevel, EntitySpawnReason.CONVERSION);
+                if (chicken != null) {
+
+                    chicken.snapTo(target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
+
+                    AttributeInstance maxHealth = chicken.getAttribute(Attributes.MAX_HEALTH);
+                    if (maxHealth != null) {
+                        maxHealth.setBaseValue(target.getMaxHealth());
+                    }
+                    chicken.setHealth(target.getHealth());
+
+                    target.discard();
+                    serverLevel.addFreshEntity(chicken);
+                    TRANSFORMED_MOBS.add(new TransformedMob(chicken, target.getType(), 200));
+
+                    user.getCooldowns().addCooldown(stack, ticks);
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
+
         return InteractionResult.PASS;
     }
 
