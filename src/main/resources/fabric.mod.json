@@ -8,10 +8,11 @@
 		"atom"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/At0m712/MarvelOres"
+		"homepage": "https://github.com/At0m712/MarvelOres",
+		"sources": "https://github.com/At0m712/MarvelOres",
+		"issues": "https://github.com/At0m712/MarvelOres/issues"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/marvelores/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -23,6 +24,9 @@
 		],
 		"client": [
 			"atom.marvelores.MarvelOresClient"
+		],
+		"jei_mod_plugin": [
+			"atom.marvelores.compat.JEIMarvelOresPlugin"
 		]
 	},
 	"mixins": [

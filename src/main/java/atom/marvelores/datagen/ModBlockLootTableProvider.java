@@ -1,10 +1,13 @@
 package atom.marvelores.datagen;
 
 import atom.marvelores.block.ModBlocks;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
 import atom.marvelores.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -55,5 +58,10 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(ModBlocks.MAPLE_TRAPDOOR);
 
         add(ModBlocks.MAPLE_LEAVES, block -> createLeavesDrops(block, ModBlocks.MAPLE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(ModBlocks.TITAN_PORTAL);
+
+        LootItemBlockStatePropertyCondition.Builder heartshapedCond = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.HEARTSHAPED_CROP)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HeartshapedCropBlock.AGE, HeartshapedCropBlock.MAX_AGE));
+        add(ModBlocks.HEARTSHAPED_CROP, createCropDrops(ModBlocks.HEARTSHAPED_CROP, ModItems.HEARTSHAPED_PLANT, ModItems.HEARTSHAPED_SEEDS, heartshapedCond));
     }
 }

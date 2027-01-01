@@ -12,6 +12,8 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -27,13 +29,19 @@ public class MarvelOresClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MAPLE_DOOR, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MAPLE_TRAPDOOR, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MAPLE_LEAVES, RenderType.cutoutMipped());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HEARTSHAPED_CROP, RenderType.cutout());
 
         EntityRendererRegistry.register(ModEntities.MJOLNIR, MjolnirProjectileRenderer::new);
         EntityRendererRegistry.register(ModEntities.STORMBREAKER, StormBreakerProjectileRenderer::new);
+        EntityRendererRegistry.register(ModEntities.THANOS, ThanosRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(MjolnirProjectileModel.MJOLNIR, MjolnirProjectileModel::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(StormBreakerProjectileModel.STORMBREAKER, StormBreakerProjectileModel::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(IronManArmorModel.IRON_MAN_ARMOR, IronManArmorModel::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayerLocations.THANOS, ThanosModel::createBodyLayer);
+
+        WorldRenderEvents.AFTER_ENTITIES.register(GauntletBeamRenderer::render);
+        HudRenderCallback.EVENT.register(TimeStopClientEffect::render);
 
         ArmorRenderer.register(
                 new IronManArmorRenderer(),
@@ -47,7 +55,8 @@ public class MarvelOresClient implements ClientModInitializer {
             pluginContext.addModels(
                     ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_hammer_3d"),
                     ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_axe_3d"),
-                    ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d")
+                    ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d"),
+                    ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/thanos_gauntlet_3d")
             );
         });
 

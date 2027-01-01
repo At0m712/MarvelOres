@@ -40,6 +40,9 @@ public abstract class ItemRendererMixin {
             if (stack.is(ModItems.URU_DOUBLESWORD)) {
                 return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d"), "standalone"));
             }
+            if (stack.is(ModItems.THANOS_GAUNTLET)) {
+                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/thanos_gauntlet_3d"), "standalone"));
+            }
         }
         return bakedModel;
     }

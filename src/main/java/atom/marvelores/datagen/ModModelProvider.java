@@ -1,6 +1,8 @@
 package atom.marvelores.datagen;
 
+import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
 import atom.marvelores.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
@@ -8,6 +10,7 @@ import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.model.ModelTemplates;
 import net.minecraft.data.models.model.TexturedModel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 
 public class ModModelProvider extends FabricModelProvider {
@@ -49,6 +52,9 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModelGenerators.createTrivialBlock(ModBlocks.MAPLE_LEAVES, TexturedModel.LEAVES);
         blockModelGenerators.createPlant(ModBlocks.MAPLE_SAPLING, ModBlocks.POTTED_MAPLE_SAPLING, BlockModelGenerators.TintState.NOT_TINTED);
+        blockModelGenerators.createCropBlock(ModBlocks.HEARTSHAPED_CROP, HeartshapedCropBlock.AGE, 0, 1, 2, 3);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.TITAN_PORTAL);
+        blockModelGenerators.delegateItemModel(ModBlocks.TITAN_PORTAL, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "block/titan_portal"));
     }
 
     @Override
@@ -72,6 +78,16 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.RAW_URU, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.GOLD_PLATE, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.HEARTSHAPEDSOUP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.HEARTSHAPED_PLANT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.THANOS_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.RED_STONE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.BLUE_STONE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.GREEN_STONE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.YELLOW_STONE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.VIOLET_STONE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.ORANGE_STONE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.VIBRANIUM_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.VIBRANIUM_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);

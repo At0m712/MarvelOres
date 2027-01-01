@@ -1,16 +1,18 @@
-// 1.21.1	2026-11-30T00:40:33.9050764	MarvelOres/Block Loot Tables
+// 1.21.1	2027-01-01T16:06:48.8995139	MarvelOres/Block Loot Tables
 87903bcf8a4f64150a296851511858b053d65627 data\marvelores\loot_table\blocks\adamantium_ore.json
 cd2cf1495abb754cfd7a9fb02e242770e8876aa8 data\marvelores\loot_table\blocks\maple_stairs.json
 b915b7f77e0d0ed0d12306011ac3be262a2eac37 data\marvelores\loot_table\blocks\maple_wall.json
 03c8d1ebbfd214a999da8d2f8e528f1c51099a68 data\marvelores\loot_table\blocks\uru_block.json
 6b5dcb0361e55ca9b50347fac8a047807a75e1ac data\marvelores\loot_table\blocks\maple_fence.json
 2c57121bc5b230c74fee0deae6c0605e253371aa data\marvelores\loot_table\blocks\maple_trapdoor.json
+048094915bddaa7a54ba83946e192ac3a6de06b6 data\marvelores\loot_table\blocks\titan_portal.json
 db5e4a992ae580f4c98dea1bfb4ebbb75e5bb59b data\marvelores\loot_table\blocks\vibranium_block.json
 338fd6b695c15e47b07b4231973443eb5d19b7ed data\marvelores\loot_table\blocks\maple_sapling.json
 8ae51149326a0ab0bc701d39be6799ab24de2a9c data\marvelores\loot_table\blocks\crusher.json
-ea7403a8710889abdb367d1712509aa236573ab9 data\marvelores\loot_table\blocks\maple_wood.json
 4ecf5c5621690b23983181268b5b0d9df838b762 data\marvelores\loot_table\blocks\maple_leaves.json
+ea7403a8710889abdb367d1712509aa236573ab9 data\marvelores\loot_table\blocks\maple_wood.json
 f6bce61a6dd10cc4b956af6ff12e8b1f171b7758 data\marvelores\loot_table\blocks\vibranium_deepslate_ore.json
+cf4285558429a53d23ef4b996b04474531f6dc8c data\marvelores\loot_table\blocks\heartshaped_crop.json
 07fec42510587f2d1c07d2ae28037c9183cbe7db data\marvelores\loot_table\blocks\potted_maple_sapling.json
 db456dd171107e9b9df406ddbd5cd5a5fa365558 data\marvelores\loot_table\blocks\titane_deepslate_ore.json
 4c21df8643614ad1b683cd181d935453cd677a4a data\marvelores\loot_table\blocks\vibranium_furnace.json

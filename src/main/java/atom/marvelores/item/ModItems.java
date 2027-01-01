@@ -1,10 +1,14 @@
 package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
+import atom.marvelores.block.ModBlocks;
+import atom.marvelores.entity.ModEntities;
+import atom.marvelores.food.ModFoods;
 import atom.marvelores.item.custom.ExplosiveArrowItem;
 import atom.marvelores.item.custom.HammerItem;
 import atom.marvelores.item.custom.ModArmorItem;
 import atom.marvelores.item.custom.StormBreakerItem;
+import atom.marvelores.item.custom.ThanosGauntletItem;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -155,6 +159,29 @@ public class ModItems {
 
     public static final Item EXPLOSIVE_ARROW = registerItem("explosive_arrow",
             new ExplosiveArrowItem(new Item.Properties().stacksTo(64)));
+
+    public static final Item HEARTSHAPEDSOUP = registerItem("heartshapedsoup",
+            new Item(new Item.Properties().food(ModFoods.HEARTSHAPEDSOUP).stacksTo(8)));
+
+    public static final Item HEARTSHAPED_PLANT = registerItem("heartshaped_plant",
+            new Item(new Item.Properties()));
+
+    public static final Item HEARTSHAPED_SEEDS = registerItem("heartshaped_seeds",
+            new ItemNameBlockItem(ModBlocks.HEARTSHAPED_CROP, new Item.Properties()));
+
+    public static final Item THANOS_SPAWN_EGG = registerItem("thanos_spawn_egg",
+            new SpawnEggItem(ModEntities.THANOS, 0x4A2B6E, 0xD4AF37, new Item.Properties()));
+
+    public static final Item THANOS_GAUNTLET = registerItem("thanos_gauntlet",
+            new ThanosGauntletItem(ModToolMaterials.URU, new Item.Properties()
+                    .attributes(AxeItem.createAttributes(ModToolMaterials.URU, 7.0f, -1.4f))));
+
+    public static final Item RED_STONE = registerItem("red_stone", new Item(new Item.Properties()));
+    public static final Item BLUE_STONE = registerItem("blue_stone", new Item(new Item.Properties()));
+    public static final Item GREEN_STONE = registerItem("green_stone", new Item(new Item.Properties()));
+    public static final Item YELLOW_STONE = registerItem("yellow_stone", new Item(new Item.Properties()));
+    public static final Item VIOLET_STONE = registerItem("violet_stone", new Item(new Item.Properties()));
+    public static final Item ORANGE_STONE = registerItem("orange_stone", new Item(new Item.Properties()));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, name), item);

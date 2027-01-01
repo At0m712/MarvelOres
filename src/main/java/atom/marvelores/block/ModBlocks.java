@@ -3,6 +3,8 @@ package atom.marvelores.block;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.custom.AdamantiumFurnaceBlock;
 import atom.marvelores.block.custom.CrusherBlock;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
+import atom.marvelores.block.custom.TitanPortalBlock;
 import atom.marvelores.block.custom.VibraniumFurnaceBlock;
 import atom.marvelores.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.Registry;
@@ -141,6 +143,14 @@ public class ModBlocks {
 
     public static final Block MAPLE_TRAPDOOR = registerBlock("maple_trapdoor",
             new TrapDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().strength(3f).noOcclusion()));
+
+    public static final Block HEARTSHAPED_CROP = registerBlockWithoutBlockItem("heartshaped_crop",
+            new HeartshapedCropBlock(BlockBehaviour.Properties.of().noCollission().randomTicks().instabreak()
+                    .sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+
+    public static final Block TITAN_PORTAL = registerBlock("titan_portal",
+            new TitanPortalBlock(BlockBehaviour.Properties.of().strength(3f)),
+            Component.translatable("tooltip.marvelores.titan_portal"));
 
     private static Block registerBlock(String name, Block block, Component... tooltips) {
         registerBlockItem(name, block, tooltips);
