@@ -82,6 +82,17 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.URU_DOUBLESWORD.get());
 
                         output.accept(ModItems.GOLD_PLATE.get());
+                        output.accept(ModItems.HEARTSHAPEDSOUP.get());
+                        output.accept(ModItems.HEARTSHAPED_PLANT.get());
+                        output.accept(ModItems.HEARTSHAPED_SEEDS.get());
+                        output.accept(ModItems.THANOS_SPAWN_EGG.get());
+                        output.accept(ModItems.THANOS_GAUNTLET.get());
+                        output.accept(ModItems.BLUE_STONE.get());
+                        output.accept(ModItems.GREEN_STONE.get());
+                        output.accept(ModItems.ORANGE_STONE.get());
+                        output.accept(ModItems.RED_STONE.get());
+                        output.accept(ModItems.VIOLET_STONE.get());
+                        output.accept(ModItems.YELLOW_STONE.get());
                     }).build());
 
     public static final RegistryObject<CreativeModeTab> VIBRANIUM_BLOCK_TAB = CREATIVE_MODE_TABS.register("vibranium_blocks",
@@ -124,6 +135,7 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModBlocks.URU_BLOCK.get());
                         output.accept(ModBlocks.URU_ORE.get());
+                        output.accept(ModBlocks.TITAN_PORTAL.get());
                     }).build());
 
     public static void register(IEventBus eventBus) {

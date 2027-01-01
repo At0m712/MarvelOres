@@ -1,11 +1,16 @@
 package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
+import atom.marvelores.block.ModBlocks;
+import atom.marvelores.entity.ModEntities;
+import atom.marvelores.food.ModFoods;
 import atom.marvelores.item.custom.ExplosiveArrowItem;
 import atom.marvelores.item.custom.HammerItem;
 import atom.marvelores.item.custom.ModArmorItem;
 import atom.marvelores.item.custom.StormBreakerItem;
+import atom.marvelores.item.custom.ThanosGauntletItem;
 import net.minecraft.world.item.*;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -121,6 +126,26 @@ public class ModItems {
 
     public static final RegistryObject<Item> EXPLOSIVE_ARROW = ITEMS.register("explosive_arrow",
             () -> new ExplosiveArrowItem(new Item.Properties().stacksTo(64)));
+
+    public static final RegistryObject<Item> HEARTSHAPEDSOUP = ITEMS.register("heartshapedsoup",
+            () -> new Item(new Item.Properties().food(ModFoods.HEARTSHAPEDSOUP)));
+    public static final RegistryObject<Item> HEARTSHAPED_PLANT = ITEMS.register("heartshaped_plant",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> HEARTSHAPED_SEEDS = ITEMS.register("heartshaped_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.HEARTSHAPED_CROP.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> THANOS_SPAWN_EGG = ITEMS.register("thanos_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.THANOS, 0x6B2C8A, 0xF0C040, new Item.Properties()));
+
+    public static final RegistryObject<Item> THANOS_GAUNTLET = ITEMS.register("thanos_gauntlet",
+            () -> new ThanosGauntletItem(ModToolMaterials.URU, 6.0f, -2.4f, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> BLUE_STONE = ITEMS.register("blue_stone", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> GREEN_STONE = ITEMS.register("green_stone", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ORANGE_STONE = ITEMS.register("orange_stone", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RED_STONE = ITEMS.register("red_stone", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> VIOLET_STONE = ITEMS.register("violet_stone", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> YELLOW_STONE = ITEMS.register("yellow_stone", () -> new Item(new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

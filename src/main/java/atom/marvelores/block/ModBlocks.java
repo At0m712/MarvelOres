@@ -3,6 +3,8 @@ package atom.marvelores.block;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.custom.AdamantiumFurnaceBlock;
 import atom.marvelores.block.custom.CrusherBlock;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
+import atom.marvelores.block.custom.TitanPortalBlock;
 import atom.marvelores.block.custom.VibraniumFurnaceBlock;
 import atom.marvelores.item.ModItems;
 import atom.marvelores.worldgen.tree.ModTreeGrowers;
@@ -137,6 +139,12 @@ public class ModBlocks {
 
     public static final RegistryObject<Block> MAPLE_TRAPDOOR = registerBlock("maple_trapdoor",
             () -> new TrapDoorBlock(BlockBehaviour.Properties.of().strength(3f).noOcclusion(), BlockSetType.OAK));
+
+    public static final RegistryObject<Block> HEARTSHAPED_CROP = BLOCKS.register("heartshaped_crop",
+            () -> new HeartshapedCropBlock(BlockBehaviour.Properties.of().noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+
+    public static final RegistryObject<Block> TITAN_PORTAL = registerBlock("titan_portal",
+            () -> new TitanPortalBlock(BlockBehaviour.Properties.of().strength(5.0f).noOcclusion().requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);

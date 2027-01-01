@@ -25,9 +25,6 @@ import java.util.function.Consumer;
 public class ModArmorItem extends ArmorItem {
     private static final Map<ArmorMaterial, List<MobEffectInstance>> MATERIAL_TO_EFFECT_MAP =
             (new ImmutableMap.Builder<ArmorMaterial, List<MobEffectInstance>>())
-                    .put(ModArmorMaterials.VIBRANIUM,
-                            List.of(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 0, false, false),
-                                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0, false, false)))
                     .put(ModArmorMaterials.ADAMANTIUM,
                             List.of(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 1, false, false),
                                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 1, false, false)))

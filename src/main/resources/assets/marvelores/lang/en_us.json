@@ -10,6 +10,7 @@
   "item.marvelores.vibranium_shovel": "Vibranium Shovel",
   "item.marvelores.vibranium_axe": "Vibranium Axe",
   "item.marvelores.vibranium_hoe": "Vibranium Hoe",
+  "item.marvelores.vibranium_spear": "Vibranium Spear",
 
   "item.marvelores.vibranium_shield": "Captain America Shield",
 
@@ -108,17 +109,29 @@
   "item.marvelores.uru_hoe": "Uru Hoe",
   "item.marvelores.uru_hammer": "Mjolnir",
   "item.marvelores.uru_doublesword": "Uru DoubleSword",
-
-
-  /* "item.marvelores.uru_helmet": "Uru Helmet",
-  "item.marvelores.uru_chestplate": "Uru Chestplate",
-  "item.marvelores.uru_leggings": "Uru Leggings",
-  "item.marvelores.uru_boots": "Uru Boots", */
-
-  "block.marvelores.uru_block": "Block of Uru",
+  "item.marvelores.uru_spear": "Gungnir Spear",
+"block.marvelores.uru_block": "Block of Uru",
 
   "block.marvelores.uru_ore": "Uru Ore",
   "block.marvelores.uru_deepslate_ore": "Deepslate Uru Ore",
 
-  "item.marvelores.gold_plate": "Gold Plate"
+  "item.marvelores.gold_plate": "Gold Plate",
+
+  "item.marvelores.heartshapedsoup": "Heart-Shaped Soup",
+  "item.marvelores.heartshaped_seeds": "Heart-Shaped Seeds",
+  "item.marvelores.heartshaped_plant": "Heart-Shaped Plant",
+
+  "block.marvelores.titan_portal": "Portal to Titan",
+  "tooltip.marvelores.titan_portal": "§eRight Click§r to teleport on Titan !",
+
+  "item.marvelores.thanos_spawn_egg": "Thanos Spawn Egg",
+  "item.marvelores.thanos_gauntlet": "Thanos Gauntlet",
+  "tooltip.marvelores.thanos_gauntlet": "§eShift§r + §eRight click§r for switching Stones",
+
+  "item.marvelores.green_stone": "Time Stone",
+  "item.marvelores.violet_stone": "Power Stone",
+  "item.marvelores.blue_stone": "Space Stone",
+  "item.marvelores.red_stone": "Reality Stone",
+  "item.marvelores.orange_stone": "Soul Stone",
+  "item.marvelores.yellow_stone": "Mind Stone"
 }
