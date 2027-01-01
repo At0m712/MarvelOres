@@ -3,7 +3,13 @@ package atom.marvelores.block;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.custom.AdamantiumFurnaceBlock;
 import atom.marvelores.block.custom.CrusherBlock;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
+import atom.marvelores.block.custom.TitanPortalBlock;
 import atom.marvelores.block.custom.VibraniumFurnaceBlock;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import java.util.List;
 import atom.marvelores.item.ModItems;
 import atom.marvelores.worldgen.tree.ModTreeGrowers;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -142,9 +148,25 @@ public class ModBlocks {
     public static final DeferredBlock<Block> MAPLE_TRAPDOOR = registerBlock("maple_trapdoor",
             () -> new TrapDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().strength(3f).noOcclusion()));
 
-    private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
+    public static final DeferredBlock<Block> HEARTSHAPED_CROP = BLOCKS.register("heartshaped_crop",
+            () -> new HeartshapedCropBlock(BlockBehaviour.Properties.of().noCollission().randomTicks().instabreak()
+                    .sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<Block> TITAN_PORTAL = registerBlock("titan_portal",
+            () -> new TitanPortalBlock(BlockBehaviour.Properties.of().strength(3f)),
+            Component.translatable("tooltip.marvelores.titan_portal"));
+
+    private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block, Component... tooltips) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-        ModItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
+        ModItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()) {
+            @Override
+            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+                for (Component tooltip : tooltips) {
+                    tooltipComponents.add(tooltip);
+                }
+                super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+            }
+        });
         return toReturn;
     }
 

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "marvelores:vibranium_core"
+    },
+    "U": {
+      "item": "marvelores:uru_block"
+    }
+  },
+  "pattern": [
+    "UUU",
+    "UCU",
+    "UUU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "marvelores:titan_portal"
+  }
+}

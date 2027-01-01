@@ -1,10 +1,15 @@
 package atom.marvelores.item;
 
 import atom.marvelores.MarvelOres;
+import atom.marvelores.block.ModBlocks;
+import atom.marvelores.entity.ModEntities;
+import atom.marvelores.food.ModFoods;
 import atom.marvelores.item.custom.ExplosiveArrowItem;
 import atom.marvelores.item.custom.HammerItem;
 import atom.marvelores.item.custom.ModArmorItem;
 import atom.marvelores.item.custom.StormBreakerItem;
+import atom.marvelores.item.custom.ThanosGauntletItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -156,6 +161,29 @@ public class ModItems {
 
     public static final DeferredItem<ExplosiveArrowItem> EXPLOSIVE_ARROW = ITEMS.register("explosive_arrow",
             () -> new ExplosiveArrowItem(new Item.Properties().stacksTo(64)));
+
+    public static final DeferredItem<Item> HEARTSHAPEDSOUP = ITEMS.register("heartshapedsoup",
+            () -> new Item(new Item.Properties().food(ModFoods.HEARTSHAPEDSOUP).stacksTo(8)));
+
+    public static final DeferredItem<Item> HEARTSHAPED_PLANT = ITEMS.register("heartshaped_plant",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> HEARTSHAPED_SEEDS = ITEMS.register("heartshaped_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.HEARTSHAPED_CROP.get(), new Item.Properties()));
+
+    public static final DeferredItem<Item> THANOS_SPAWN_EGG = ITEMS.register("thanos_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.THANOS, 0x4A2B6E, 0xD4AF37, new Item.Properties()));
+
+    public static final DeferredItem<ThanosGauntletItem> THANOS_GAUNTLET = ITEMS.register("thanos_gauntlet",
+            () -> new ThanosGauntletItem(ModToolMaterials.URU, new Item.Properties()
+                    .attributes(AxeItem.createAttributes(ModToolMaterials.URU, 7.0f, -1.4f))));
+
+    public static final DeferredItem<Item> RED_STONE = ITEMS.register("red_stone", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> BLUE_STONE = ITEMS.register("blue_stone", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> GREEN_STONE = ITEMS.register("green_stone", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> YELLOW_STONE = ITEMS.register("yellow_stone", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> VIOLET_STONE = ITEMS.register("violet_stone", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ORANGE_STONE = ITEMS.register("orange_stone", () -> new Item(new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

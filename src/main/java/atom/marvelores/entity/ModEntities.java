@@ -3,6 +3,7 @@ package atom.marvelores.entity;
 import atom.marvelores.MarvelOres;
 import atom.marvelores.entity.custom.MjolnirProjectileEntity;
 import atom.marvelores.entity.custom.StormBreakerProjectileEntity;
+import atom.marvelores.entity.custom.ThanosEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -22,6 +23,10 @@ public class ModEntities {
     public static final Supplier<EntityType<StormBreakerProjectileEntity>> STORMBREAKER = ENTITY_TYPES.register("uru_axe",
             () -> EntityType.Builder.<StormBreakerProjectileEntity>of(StormBreakerProjectileEntity::new, MobCategory.MISC)
                     .sized(0.5f, 1.15f).build("uru_axe"));
+
+    public static final Supplier<EntityType<ThanosEntity>> THANOS = ENTITY_TYPES.register("thanos",
+            () -> EntityType.Builder.of(ThanosEntity::new, MobCategory.CREATURE)
+                    .sized(1.75f, 2.8f).build("thanos"));
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);

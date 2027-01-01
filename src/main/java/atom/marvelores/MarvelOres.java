@@ -4,6 +4,7 @@ import atom.marvelores.block.ModBlocks;
 import atom.marvelores.block.entity.ModBlockEntities;
 import atom.marvelores.creativemodetab.ModCreativeModeTabs;
 import atom.marvelores.custom.ModMenuTypes;
+import atom.marvelores.data.ModDataComponents;
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.item.ModArmorMaterials;
 import atom.marvelores.item.ModItems;
@@ -29,6 +30,7 @@ public class MarvelOres {
         ModMenuTypes.register(modEventBus);
         ModRecipes.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModDataComponents.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }
