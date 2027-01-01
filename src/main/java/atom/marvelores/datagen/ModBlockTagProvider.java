@@ -83,5 +83,14 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(BlockTags.CROPS)
                 .add(ModBlocks.getRK(ModBlocks.HEARTSHAPED_CROP));
+
+        tag(ModTags.Blocks.INCORRECT_FOR_VIBRANIUM_TOOL)
+                .forceAddTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+        tag(ModTags.Blocks.INCORRECT_FOR_ADAMANTIUM_TOOL)
+                .forceAddTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+        tag(ModTags.Blocks.INCORRECT_FOR_TITANE_TOOL)
+                .forceAddTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+        tag(ModTags.Blocks.INCORRECT_FOR_URU_TOOL)
+                .forceAddTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
     }
 }
