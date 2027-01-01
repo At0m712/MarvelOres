@@ -94,6 +94,18 @@ public class ModItemGroups {
 
                         entries.add(ModItems.GOLD_PLATE);
 
+                        entries.add(ModItems.HEARTSHAPEDSOUP);
+                        entries.add(ModItems.HEARTSHAPED_PLANT);
+                        entries.add(ModItems.HEARTSHAPED_SEEDS);
+                        entries.add(ModItems.THANOS_SPAWN_EGG);
+                        entries.add(ModItems.THANOS_GAUNTLET);
+                        entries.add(ModItems.GREEN_STONE);
+                        entries.add(ModItems.VIOLET_STONE);
+                        entries.add(ModItems.BLUE_STONE);
+                        entries.add(ModItems.RED_STONE);
+                        entries.add(ModItems.ORANGE_STONE);
+                        entries.add(ModItems.YELLOW_STONE);
+
                     }).build());
 
     public static final ItemGroup MARVELORES_BLOCKS_GROUP = Registry.register(Registries.ITEM_GROUP,
@@ -141,6 +153,8 @@ public class ModItemGroups {
 
                         entries.add(ModBlocks.URU_BLOCK);
                         entries.add(ModBlocks.URU_ORE);
+
+                        entries.add(ModBlocks.TITAN_PORTAL);
                     }).build());
 
 

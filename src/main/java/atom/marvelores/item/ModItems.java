@@ -1,9 +1,13 @@
 package atom.marvelores.item;
 
+import atom.marvelores.block.ModBlocks;
+import atom.marvelores.entity.ModEntities;
+import atom.marvelores.food.ModFoods;
 import atom.marvelores.item.custom.ExplosiveArrowItem;
 import atom.marvelores.item.custom.HammerItem;
 import atom.marvelores.item.custom.ModArmorItem;
 import atom.marvelores.item.custom.StormBreakerItem;
+import atom.marvelores.item.custom.ThanosGauntletItem;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import atom.marvelores.MarvelOres;
 import net.minecraft.component.DataComponentTypes;
@@ -178,6 +182,27 @@ public class ModItems {
 
     public static final Item EXPLOSIVE_ARROW = registerItem("explosive_arrow",
             settings -> new ExplosiveArrowItem(settings.maxCount(64)));
+
+    public static final Item HEARTSHAPEDSOUP = registerItem("heartshapedsoup",
+            settings -> new Item(settings.food(ModFoods.HEARTSHAPEDSOUP, ModFoods.HEARTSHAPEDSOUP_CONSUMABLE).maxCount(8)));
+
+    public static final Item HEARTSHAPED_PLANT = registerItem("heartshaped_plant", Item::new);
+
+    public static final Item HEARTSHAPED_SEEDS = registerItem("heartshaped_seeds",
+            settings -> new BlockItem(ModBlocks.HEARTSHAPED_CROP, settings.useItemPrefixedTranslationKey()));
+
+    public static final Item THANOS_SPAWN_EGG = registerItem("thanos_spawn_egg",
+            settings -> new SpawnEggItem(settings.spawnEgg(ModEntities.THANOS)));
+
+    public static final Item THANOS_GAUNTLET = registerItem("thanos_gauntlet",
+            settings -> new ThanosGauntletItem(ModToolMaterials.URU, 7, -1.4f, settings));
+
+    public static final Item RED_STONE = registerItem("red_stone", Item::new);
+    public static final Item BLUE_STONE = registerItem("blue_stone", Item::new);
+    public static final Item GREEN_STONE = registerItem("green_stone", Item::new);
+    public static final Item YELLOW_STONE = registerItem("yellow_stone", Item::new);
+    public static final Item VIOLET_STONE = registerItem("violet_stone", Item::new);
+    public static final Item ORANGE_STONE = registerItem("orange_stone", Item::new);
 
 
 

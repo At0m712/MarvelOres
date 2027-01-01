@@ -1,6 +1,7 @@
 package atom.marvelores.recipe;
 
 import atom.marvelores.MarvelOres;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.recipe.AbstractCookingRecipe;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.RecipeType;
@@ -45,6 +46,7 @@ public class ModRecipes {
             new AbstractCookingRecipe.Serializer<>(AdamantiumSmeltingRecipe::new, 100));
 
     public static void registerRecipes() {
+        RecipeSynchronization.synchronizeRecipeSerializer(CRUSHER_SERIALIZER);
         MarvelOres.LOGGER.info("Registering Custom Recipes for " + MarvelOres.MOD_ID);
     }
 }

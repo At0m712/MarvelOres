@@ -2,6 +2,8 @@ package atom.marvelores.block;
 
 import atom.marvelores.block.custom.AdamantiumFurnaceBlock;
 import atom.marvelores.block.custom.CrusherBlock;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
+import atom.marvelores.block.custom.TitanPortalBlock;
 import atom.marvelores.block.custom.VibraniumFurnaceBlock;
 import atom.marvelores.block.custom.ModSaplingBlock;
 import atom.marvelores.world.tree.ModSaplingGenerators;
@@ -13,6 +15,11 @@ import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.text.Text;
+import net.minecraft.component.type.TooltipDisplayComponent;
+import java.util.function.Consumer;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -132,19 +139,38 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
             properties -> new DoorBlock(BlockSetType.OAK, properties.strength(2f).nonOpaque()));
     public static final Block MAPLE_TRAPDOOR = registerBlock("maple_trapdoor",
             properties -> new TrapdoorBlock(BlockSetType.OAK, properties.strength(2f).nonOpaque()));
-    
-    private static Block registerBlock(String name, Function<AbstractBlock.Settings, Block> function) {
+
+    public static final Block HEARTSHAPED_CROP = registerBlockWithoutBlockItem("heartshaped_crop",
+            properties -> new HeartshapedCropBlock(properties.noCollision().ticksRandomly().breakInstantly()
+                    .sounds(BlockSoundGroup.CROP).pistonBehavior(PistonBehavior.DESTROY)));
+
+    public static final Block TITAN_PORTAL = registerBlock("titan_portal",
+            properties -> new TitanPortalBlock(properties.strength(3f)),
+            Text.translatable("tooltip.marvelores.titan_portal"));
+
+    private static Block registerBlock(String name, Function<AbstractBlock.Settings, Block> function, Text... tooltips) {
         Block toRegister = function.apply(AbstractBlock.Settings.create().registryKey(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MarvelOres.MOD_ID, name))));
-        registerBlockItem(name, toRegister);
+        registerBlockItem(name, toRegister, tooltips);
         return Registry.register(Registries.BLOCK, Identifier.of(MarvelOres.MOD_ID, name), toRegister);
     }
 
+    private static Block registerBlockWithoutBlockItem(String name, Function<AbstractBlock.Settings, Block> function) {
+        return Registry.register(Registries.BLOCK, Identifier.of(MarvelOres.MOD_ID, name),
+                function.apply(AbstractBlock.Settings.create().registryKey(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MarvelOres.MOD_ID, name)))));
+    }
 
-
-    private static void registerBlockItem(String name, Block block) {
+    private static void registerBlockItem(String name, Block block, Text... tooltips) {
         Registry.register(Registries.ITEM, Identifier.of(MarvelOres.MOD_ID, name),
                 new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey()
-                        .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MarvelOres.MOD_ID, name)))));
+                        .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MarvelOres.MOD_ID, name)))) {
+                    @Override
+                    public void appendTooltip(ItemStack stack, TooltipContext context, TooltipDisplayComponent displayComponent, Consumer<Text> textConsumer, TooltipType type) {
+                        for (Text tooltip : tooltips) {
+                            textConsumer.accept(tooltip);
+                        }
+                        super.appendTooltip(stack, context, displayComponent, textConsumer, type);
+                    }
+                });
     }
 
     public static void registerModBlocks() {

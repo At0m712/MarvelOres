@@ -579,6 +579,24 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .input('V', ModBlocks.VIBRANIUM_FURNACE)
                         .criterion(hasItem(ModBlocks.ADAMANTIUM_BLOCK), conditionsFromItem(ModBlocks.ADAMANTIUM_BLOCK))
                         .offerTo(exporter);
+
+                createShaped(RecipeCategory.MISC, ModItems.HEARTSHAPEDSOUP)
+                        .pattern("PPP")
+                        .pattern("PBP")
+                        .pattern("PPP")
+                        .input('B', Items.BOWL)
+                        .input('P', ModItems.HEARTSHAPED_PLANT)
+                        .criterion(hasItem(ModItems.VIBRANIUM), conditionsFromItem(ModItems.VIBRANIUM))
+                        .offerTo(exporter);
+
+                createShaped(RecipeCategory.MISC, ModBlocks.TITAN_PORTAL)
+                        .pattern("UUU")
+                        .pattern("UCU")
+                        .pattern("UUU")
+                        .input('C', ModItems.VIBRANIUM_CORE)
+                        .input('U', ModBlocks.URU_BLOCK)
+                        .criterion(hasItem(ModItems.URU), conditionsFromItem(ModItems.URU))
+                        .offerTo(exporter);
             }
 
             public void offerVibraniumSmelting(List<ItemConvertible> inputs, RecipeCategory category, ItemConvertible output, float experience, int cookingTime, String group) {

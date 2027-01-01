@@ -2,6 +2,7 @@ package atom.marvelores.datagen;
 
 import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
+import atom.marvelores.block.custom.HeartshapedCropBlock;
 import atom.marvelores.item.ModArmorMaterials;
 import atom.marvelores.item.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -55,6 +56,9 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerSingleton(ModBlocks.MAPLE_LEAVES, TexturedModel.LEAVES);
         blockStateModelGenerator.registerTintableCrossBlockState(ModBlocks.MAPLE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerCrop(ModBlocks.HEARTSHAPED_CROP, HeartshapedCropBlock.AGE, 0, 1, 2, 3);
+        blockStateModelGenerator.registerSimpleState(ModBlocks.TITAN_PORTAL);
+        blockStateModelGenerator.registerParentedItemModel(ModBlocks.TITAN_PORTAL, Identifier.of(MarvelOres.MOD_ID, "block/titan_portal"));
     }
 
     @Override
@@ -79,6 +83,16 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.RAW_URU, Models.GENERATED);
 
         itemModelGenerator.register(ModItems.GOLD_PLATE, Models.GENERATED);
+
+        itemModelGenerator.register(ModItems.HEARTSHAPEDSOUP, Models.GENERATED);
+        itemModelGenerator.register(ModItems.HEARTSHAPED_PLANT, Models.GENERATED);
+        itemModelGenerator.register(ModItems.THANOS_SPAWN_EGG, Models.GENERATED);
+        itemModelGenerator.register(ModItems.RED_STONE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.BLUE_STONE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.GREEN_STONE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.YELLOW_STONE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.VIOLET_STONE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.ORANGE_STONE, Models.GENERATED);
 
         itemModelGenerator.register(ModItems.VIBRANIUM_SWORD, Models.HANDHELD);
         itemModelGenerator.register(ModItems.VIBRANIUM_PICKAXE, Models.HANDHELD);

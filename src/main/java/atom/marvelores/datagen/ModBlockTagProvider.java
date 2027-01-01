@@ -34,7 +34,8 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.TITANE_DEEPSLATE_ORE)
 
                 .add(ModBlocks.URU_BLOCK)
-                .add(ModBlocks.URU_ORE);
+                .add(ModBlocks.URU_ORE)
+                .add(ModBlocks.TITAN_PORTAL);
 
         valueLookupBuilder(BlockTags.AXE_MINEABLE)
                 .add(ModBlocks.MAPLE_FENCE)
@@ -65,7 +66,8 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.TITANE_DEEPSLATE_ORE)
 
                 .add(ModBlocks.URU_BLOCK)
-                .add(ModBlocks.URU_ORE);
+                .add(ModBlocks.URU_ORE)
+                .add(ModBlocks.TITAN_PORTAL);
 
        valueLookupBuilder(BlockTags.LOGS_THAT_BURN)
                .add(ModBlocks.MAPLE_LOG)

@@ -111,16 +111,28 @@
   "item.marvelores.uru_doublesword": "Epee Double Uru ",
   "item.marvelores.uru_spear": "Lance de Gungnir",
 
-
-  /* "item.marvelores.uru_helmet": "Uru Helmet",
-  "item.marvelores.uru_chestplate": "Uru Chestplate",
-  "item.marvelores.uru_leggings": "Uru Leggings",
-  "item.marvelores.uru_boots": "Uru Boots", */
-
   "block.marvelores.uru_block": "Bloc d'Uru",
 
   "block.marvelores.uru_ore": "Minerai d'Uru",
   "block.marvelores.uru_deepslate_ore": "Minerai d'Uru des Abîmes",
 
-  "item.marvelores.gold_plate": "Plaque d'Or"
+  "item.marvelores.gold_plate": "Plaque d'Or",
+
+  "item.marvelores.heartshapedsoup": "Soupe d'herbe en forme de coeur",
+  "item.marvelores.heartshaped_seeds": "Graine d'herbe en forme de coeur",
+  "item.marvelores.heartshaped_plant": "Herbe en forme de coeur",
+
+  "block.marvelores.titan_portal": "Portail vers Titan",
+  "tooltip.marvelores.titan_portal": "§eClick droit§r pour se téléporter vers Titan !",
+
+  "item.marvelores.thanos_spawn_egg": "Oeuf d'apparition de Thanos",
+  "item.marvelores.thanos_gauntlet": "Gant de Thanos",
+  "tooltip.marvelores.thanos_gauntlet": "§eShift§r + §eClick droit§r pour changer de Pierre",
+
+  "item.marvelores.green_stone": "Pierre du Temps",
+  "item.marvelores.violet_stone": "Pierre du Pouvoir",
+  "item.marvelores.blue_stone": "Pierre de l'Espace",
+  "item.marvelores.red_stone": "Pierre de la Realité",
+  "item.marvelores.orange_stone": "Pierre de l'Âme",
+  "item.marvelores.yellow_stone": "Pierre de l'Esprit"
 }

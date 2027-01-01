@@ -21,11 +21,6 @@ import java.util.Map;
 public class ModArmorItem extends Item {
     private static final Map<ArmorMaterial, List<StatusEffectInstance>> MATERIAL_TO_EFFECT_MAP =
             (new ImmutableMap.Builder<ArmorMaterial, List<StatusEffectInstance>>())
-                    .put(ModArmorMaterials.VIBRANIUM_ARMOR_MATERIAL,
-                            List.of(new StatusEffectInstance(StatusEffects.HASTE,
-                                            400, 0, false, false),
-                                    new StatusEffectInstance(StatusEffects.SPEED,
-                                            400, 0, false, false)))
                     .put(ModArmorMaterials.ADAMANTIUM_ARMOR_MATERIAL,
                             List.of(new StatusEffectInstance(StatusEffects.HASTE,
                                             400, 1, false, false),
