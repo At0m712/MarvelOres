@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.network.chat.Component;
 
 import static atom.marvelores.data.ModDataComponents.InfinityStones.POWER;
+import static atom.marvelores.data.ModDataComponents.InfinityStones.REALITY;
 
 public class ThanosGauntletItem extends Item {
     public ThanosGauntletItem(ToolMaterial material, float attackDamage, float attackSpeed, Item.Properties properties) {
