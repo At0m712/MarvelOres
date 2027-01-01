@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -32,16 +31,16 @@ public abstract class ItemRendererMixin {
     public BakedModel marvelores$swap3dModels(BakedModel bakedModel, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) ItemDisplayContext displayContext) {
         if (displayContext != ItemDisplayContext.GUI) {
             if (stack.is(ModItems.URU_HAMMER)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_hammer_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_hammer_3d"));
             }
             if (stack.is(ModItems.URU_AXE)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_axe_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_axe_3d"));
             }
             if (stack.is(ModItems.URU_DOUBLESWORD)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/uru_doublesword_3d"));
             }
             if (stack.is(ModItems.THANOS_GAUNTLET)) {
-                return this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/thanos_gauntlet_3d"), "standalone"));
+                return this.itemModelShaper.getModelManager().getModel(ResourceLocation.fromNamespaceAndPath(MarvelOres.MOD_ID, "item/thanos_gauntlet_3d"));
             }
         }
         return bakedModel;
