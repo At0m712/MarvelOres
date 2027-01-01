@@ -152,7 +152,7 @@ public static final Block VIBRANIUM_DEEPSLATE_ORE = registerBlock("vibranium_dee
                     .noOcclusion()));
 
     public static final Block HEARTSHAPED_CROP = registerBlockWithoutBlockItem("heartshaped_crop",
-            properties -> new HeartshapedCropBlock(properties.noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+            properties -> new HeartshapedCropBlock(properties.noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED)));
 
     public static final Block TITAN_PORTAL = registerBlock("titan_portal",

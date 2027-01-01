@@ -3,14 +3,14 @@ package atom.marvelores.entity.client;
 import atom.marvelores.item.custom.InfinityStonePowers;
 import atom.marvelores.item.custom.ThanosGauntletItem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.phys.Vec3;
 
 public class GauntletBeamRenderer {
 
-    public static void render(LevelRenderContext context) {
+    public static void render(LevelSubmitContext context) {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null) return;
 

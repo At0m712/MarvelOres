@@ -1,12 +1,11 @@
 package atom.marvelores.entity.client;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class TimeStopClientEffect {
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker){
+    public static void render(GuiGraphicsExtractor graphics){
         Minecraft client = Minecraft.getInstance();
         if(client.level == null || !client.level.tickRateManager().isFrozen()){
             return;

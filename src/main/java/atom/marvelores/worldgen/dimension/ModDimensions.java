@@ -97,7 +97,6 @@ public class ModDimensions {
 
         NoiseGeneratorSettings settings = new NoiseGeneratorSettings(
                 NoiseSettings.create(0, 256),
-                Blocks.SANDSTONE.defaultBlockState(),
                 Blocks.AIR.defaultBlockState(),
                 router,
                 context.lookup(Registries.MATERIAL_RULE).getOrThrow(OverworldMaterialRules.OVERWORLD),
