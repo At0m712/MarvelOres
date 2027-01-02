@@ -4,6 +4,7 @@ import atom.marvelores.MarvelOres;
 import atom.marvelores.block.ModBlocks;
 import atom.marvelores.entity.ModEntities;
 import atom.marvelores.entity.custom.ThanosEntity;
+import atom.marvelores.sound.ModSounds;
 import atom.marvelores.worldgen.dimension.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

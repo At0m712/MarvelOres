@@ -11,6 +11,7 @@ import atom.marvelores.item.ModItems;
 import atom.marvelores.item.custom.InfinityStonePowers;
 import atom.marvelores.loot.ModLootTableModifiers;
 import atom.marvelores.recipe.ModRecipes;
+import atom.marvelores.sound.ModSounds;
 import atom.marvelores.util.HammerUsageEvent;
 import atom.marvelores.worldgen.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
@@ -52,5 +53,7 @@ public class MarvelOres implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			InfinityStonePowers.tick(server);
 		});
+
+		ModSounds.registerSounds();
 	}
 }

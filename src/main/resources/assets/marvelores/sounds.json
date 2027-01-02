@@ -1,0 +1,37 @@
+{
+  "thanos_ambient": {
+    "subtitle": "sounds.marvelores.thanos_ambient",
+    "sounds": [
+      "marvelores:thanos_ambient_1",
+      "marvelores:thanos_ambient_4"
+    ]
+  },
+  "thanos_hurt": {
+    "subtitle": "sounds.marvelores.thanos_hurt",
+    "sounds": [
+      "marvelores:thanos_hurt_1",
+      "marvelores:thanos_hurt_2",
+      "marvelores:thanos_hurt_3"
+    ]
+  },
+  "thanos_death": {
+    "subtitle": "sounds.marvelores.thanos_death",
+    "sounds": [
+      "marvelores:thanos_death_1",
+      "marvelores:thanos_death_2"
+    ]
+  },
+  "thanos_melee": {
+    "subtitle": "sounds.marvelores.thanos_melee",
+    "sounds": [
+      "marvelores:thanos_melee_1",
+      "marvelores:thanos_melee_2"
+    ]
+  },
+  "thanos_spawn": {
+    "subtitle": "sounds.marvelores.thanos_spawn",
+    "sounds": [
+      "marvelores:thanos_spawn_laugh"
+    ]
+  }
+}

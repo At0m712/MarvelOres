@@ -1,5 +1,6 @@
 package atom.marvelores.entity.custom;
 
+import atom.marvelores.sound.ModSounds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -37,6 +38,8 @@ public class ThanosEntity extends Monster {
     public final AnimationState attack2AnimationState = new AnimationState();
     public final AnimationState throwHelmetAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
+
+    private boolean hasPlayedSpawnSound = false;
 
 
 
@@ -115,15 +118,15 @@ public class ThanosEntity extends Monster {
     }
 
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.ZOMBIE_AMBIENT;
+        return ModSounds.THANOS_AMBIENT;
     }
 
     protected SoundEvent getHurtSound(final DamageSource source) {
-        return SoundEvents.ZOMBIE_HURT;
+        return ModSounds.THANOS_HURT;
     }
 
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ZOMBIE_DEATH;
+        return ModSounds.THANOS_DEATH;
     }
 
     protected SoundEvent getStepSound() {
@@ -156,7 +159,8 @@ public class ThanosEntity extends Monster {
 
     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
         level.broadcastEntityEvent(this, (byte)4);
-        this.playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 10.0F, this.getVoicePitch());
+        this.playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 3.0F, 1.0F);
+        this.playSound(ModSounds.THANOS_MELEE, 2.0F, 1.0F);
         return super.doHurtTarget(level, target);
     }
 
@@ -197,6 +201,10 @@ public class ThanosEntity extends Monster {
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
         this.bossEvent.addPlayer(player);
+        if (!this.hasPlayedSpawnSound) {
+            this.hasPlayedSpawnSound = true;
+            this.playSound(ModSounds.THANOS_SPAWN, 4.0F, 1.0F);
+        }
     }
 
     @Override
